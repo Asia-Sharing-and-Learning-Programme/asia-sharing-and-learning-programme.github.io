@@ -3625,7 +3625,7 @@ function pageConsole(a, b) {
   // CWG members and contact persons (signed in with the CWG's PIN) get only their own territory: no updates, PINs, access or other settings
   const memberOnly = acctKind(v) === "member";
   const canUpd = memberOnly ? Object.keys(PGROUPS).some(canGroupPost) : ((v.post_cwgs || []).length || (v.submit_cwgs || []).length || Object.keys(PGROUPS).some(canGroupPost));
-  const secs = [["cc-welcome", "Welcome"], canUpd && ["cc-updates", "Updates"], toggleIds.length && ["cc-units", "Regions and countries"], cwgs.length && ["cc-members", "CWG members"], (terrIds.length || unitIds.length) && ["cc-terr", "Territory profiles"], groups.length && ["cc-groups", "ASLP Groups"], v.is_full_admin && ["cc-pages", "Pages and newsletter"], v.is_full_admin && ["cc-access", "Access"], !memberOnly && guideHtml(v).length && ["cc-guide", "Member guide"], !memberOnly && ["cc-pin", pinApprover(v) || v.ro || acctKind(v) === "lead" ? "PINs" : acctKind(v) === "member" ? "How you sign in" : "My PIN"]].filter(Boolean);
+  const secs = [["cc-welcome", "Welcome"], canUpd && ["cc-updates", "Updates"], toggleIds.length && ["cc-units", "Regions and countries"], cwgs.length && ["cc-members", "CWG members"], (terrIds.length || unitIds.length) && ["cc-terr", "Territory profiles"], groups.length && ["cc-groups", "ASLP Groups"], v.is_full_admin && ["cc-pages", "Pages and newsletter"], v.is_full_admin && ["cc-access", "Access"], (!memberOnly || v.apsg_lead) && guideHtml(v).length && ["cc-guide", "Member guide"], !memberOnly && ["cc-pin", pinApprover(v) || v.ro || acctKind(v) === "lead" ? "PINs" : acctKind(v) === "member" ? "How you sign in" : "My PIN"]].filter(Boolean);
   return head + `<div class="wrap page-body">
     ${secs.length > 1 ? `<nav class="con-sub" role="tablist" aria-label="Console sections">${secs.map(([id, l]) => `<button type="button" role="tab" data-jump="${id}">${l}</button>`).join("")}</nav>` : ""}
     ${welcomeHtml(v, secs)}
@@ -3648,7 +3648,7 @@ function pageConsole(a, b) {
       <div id="grp-editor"></div></section>` : ""}
     ${v.is_full_admin ? `<section class="console-card" id="cc-pages"><h2 class="h2">Pages and newsletter</h2><div id="pages-editor"></div></section>
     <section class="console-card" id="cc-access"><h2 class="h2">Access</h2><div id="access-editor">${loader("Loading access settings…")}</div></section>` : ""}
-    ${!memberOnly && guideHtml(v).length ? `<section class="console-card" id="cc-guide"><h2 class="h2">Member guide</h2>
+    ${(!memberOnly || v.apsg_lead) && guideHtml(v).length ? `<section class="console-card" id="cc-guide"><h2 class="h2">Member guide</h2>
       <p class="small">A short walk-through of the website for ${guideHtml(v).length > 1 ? "CWG members and APSG members" : guideHtml(v)[0] === "apsg" ? "APSG members" : "your CWG's members"}, with moving examples of each page. In your meeting, share your screen on this page, select <b>Present full screen</b> and use the arrow keys to go through it. Each slide has a link to open the real page if you want to show it live.</p>
       <div id="gd-root"></div></section>` : ""}
     ${acctKind(v) === "member" ? "" : `<section class="console-card" id="cc-pin">
