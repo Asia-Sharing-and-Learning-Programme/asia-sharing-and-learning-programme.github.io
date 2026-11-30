@@ -4756,7 +4756,7 @@ function updateEditor(u, redraw) {
         <div id="ue-photos"></div><label class="btn sm" style="justify-self:start;cursor:pointer;margin-top:6px">Add photos<input type="file" id="ue-ph-in" accept="image/*" multiple hidden></label></div>
     </div>
     <div class="wc" id="ue-check" hidden></div>
-    <div class="ed-actions"><button type="button" class="btn fill sm" id="ue-save">${st.id ? "Save changes" : "Publish the update"}</button><button type="button" class="btn sm" id="ue-chk">Check my writing</button><button type="button" class="btn sm" id="ue-cancel">Cancel</button><button type="button" class="btn sm" id="ue-stop" hidden>Stop uploading</button><span class="ed-msg" id="ue-msg" role="status"></span></div></div>`;
+    <div class="ed-actions"><button type="button" class="btn fill sm" id="ue-save">${st.id ? "Save changes" : "Publish the update"}</button><button type="button" class="btn sm" id="ue-prev">Preview</button><button type="button" class="btn sm" id="ue-chk">Check my writing</button><button type="button" class="btn sm" id="ue-cancel">Cancel</button><button type="button" class="btn sm" id="ue-stop" hidden>Stop uploading</button><span class="ed-msg" id="ue-msg" role="status"></span></div></div>`;
   const msg = (t, c = "") => { const m = $("ue-msg"); m.className = "ed-msg " + c; m.innerHTML = t; };
   if (u.kind === "pptx" && !Array.isArray(u.sections) && !(u.body || "").trim() && (u.slides || []).length) $("ue-body").value = slidesToSections(u.slides).intro;
   const dkey = `upd:${st.id || "new"}`; box.dataset.draft = dkey;
@@ -4769,7 +4769,7 @@ function updateEditor(u, redraw) {
   box.oninput = keep; box.onchange = keep;
   const drawKind = () => {
     box.querySelectorAll("[data-kind]").forEach(b => { b.classList.toggle("on", b.dataset.kind === st.kind); b.setAttribute("aria-checked", b.dataset.kind === st.kind); });
-    const comp = st.kind === "article" || st.kind === "text";
+    const comp = st.kind === "article" || st.kind === "text"; if ($("ue-prev")) $("ue-prev").hidden = !comp;
     $("ue-body").closest("label").hidden = comp; $("ue-title").closest("label").hidden = comp; $("ue-photos").closest(".ed-field").hidden = comp && !st.photos.length;
     $("ue-body-l").innerHTML = st.kind === "text" ? `Your post <span class="ed-hint">A short update. Leave a blank line between paragraphs. Start a line with "-" to make a list. For a longer piece with headings and pictures, choose "Write an article".</span>` : st.kind === "pdf" ? `Short introduction <span class="ed-hint">optional, shown above the pages</span>` : `Introduction <span class="ed-hint">the opening paragraph of the article</span>`;
     $("ue-body").rows = st.kind === "text" ? 10 : st.kind === "pptx" ? 4 : 3;
@@ -4986,6 +4986,18 @@ function updateEditor(u, redraw) {
     it.ignored = true; st.checkedText = checkText(checkParts()); keep(); drawCheck();
   });
   $("ue-chk").onclick = () => runCheck();
+  // preview: the update exactly as it will look once published, with its opening motion
+  $("ue-prev").onclick = () => {
+    if (st.kind !== "article" && st.kind !== "text") return msg("Pick a template first: the preview shows the article or post as it will look.", "err");
+    const P = artProps(), T = tplOf(st.art.tpl), d = st.art.doc || {};
+    const page = () => artPage({ tpl: st.art.tpl, photos: st.art.photos, title: P.title || "Your title here", date: P.date, src: P.src, html: sanitizeArt(artDocHtml(d, st.art.tpl)), facts: factsBox(factsOf(T, d)), fv: d.facts || {} });
+    const dlg = document.createElement("dialog"); dlg.className = "pv-dlg"; dlg.setAttribute("aria-label", "Preview");
+    dlg.innerHTML = `<div class="pv-bar"><b>Preview</b><span>This is how your ${st.kind === "text" ? "post" : "article"} will look once it's published. Nothing has been published yet.</span><button type="button" class="btn sm" data-pv-again>Play again</button><button type="button" class="btn fill sm" data-pv-close>Back to editing</button></div><div class="pv-body"><div class="wrap" style="padding:24px 0 48px"><div class="art-wrap" id="pv-art">${page()}</div></div></div>`;
+    document.body.appendChild(dlg); dlg.showModal();
+    dlg.querySelectorAll(".pv-body a, .pv-body button").forEach(a => a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); }));
+    dlg.querySelector("[data-pv-again]").onclick = () => { $("pv-art").innerHTML = page(); dlg.querySelector(".pv-body").scrollTop = 0; dlg.scrollTop = 0; };
+    dlg.querySelector("[data-pv-close]").onclick = () => dlg.close(); dlg.addEventListener("close", () => dlg.remove());
+  };
   function drawSections() {
     const box2 = $("ue-secs"); if (!box2) return; const n = st.sections.length;
     box2.innerHTML = n ? st.sections.map((x, i) => `<div class="sec-ed" data-si="${i}">
