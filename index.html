@@ -1387,6 +1387,7 @@
   .gd-grp { font-size: 5cqh; font-weight: 900; color: #7a3fb0; }
   .gd-slide.cover .gd-title { font-size: 7cqh; margin-bottom: 1.2cqh; } .gd-sub { font-size: 3cqh; color: var(--ink-2); margin: 0 0 3cqh; font-weight: 600; }
   .gd-agenda { margin: 0; padding-left: 1.2em; font-size: 2.4cqh; line-height: 1.35; } .gd-agenda li { margin: .6cqh 0; }
+  .gd-callout { margin: 1.6cqh 0 0; padding: 1.4cqh 1.8cqh; border-radius: 1.2cqh; background: #fff6d6; border-left: .7cqh solid #f5c400; color: #3a3000; font-size: 2.1cqh; line-height: 1.4; animation: gdIn .5s .7s both; }
   .gd-mock { min-width: 0; min-height: 0; height: 100%; display: flex; align-items: center; }
   .gd-ctl { display: flex; align-items: center; gap: 1.2cqw; padding: 0 4cqw 2.2cqh; }
   .gd-nav { width: 5.6cqh; height: 5.6cqh; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 3.6cqh; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 .4cqh; }
@@ -1459,6 +1460,20 @@
   .gm-badge2 { justify-self: start; background: #f5c400; font-size: .64em; font-weight: 900; padding: .2em .7em; border-radius: 999px; } .gm-ex { font-size: .92em; font-style: italic; color: #777; font-weight: 500; }
   .gm-ph { height: 4.2em; border: 1.5px dashed #9bb4d9; border-radius: .5em; display: grid; place-items: center; background: #f1f5fb; font-size: .74em; font-weight: 800; color: #3b67a8; transition: all .5s; } .gm-ph.on { background: linear-gradient(135deg, #ffd0a8, #f08a5d 60%, #c8573a); border-style: solid; color: transparent; }
   .gm-thumb { display: block; aspect-ratio: 4 / 3; background: linear-gradient(#eee 0 18%, #fff 18% 22%, #e6eefb 22% 55%, #fff 55% 60%, #eee 60%); border-radius: .3em; border: 1px solid #e5e5e5; } .gm-card.tp { padding: .35em; }
+  .gm-flow { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: .6em; height: calc(100% - 3.2em); padding: 1em; box-sizing: border-box; }
+  .gm-col { display: grid; gap: .6em; } .gm-node { font-size: .74em; font-weight: 800; padding: .55em .7em; border-radius: .6em; border: 1.5px solid #ddd; background: #fafafa; color: #999; transition: all .4s; text-align: center; }
+  .gm-node.src.on { border-color: #0a84ff; background: #eef5ff; color: #0a5ad6; } .gm-node.dst.on { border-color: #1f8a4c; background: #eaf8ef; color: #1f7a45; }
+  .gm-mid { position: relative; display: grid; place-items: center; height: 100%; }
+  .gm-hub { position: relative; z-index: 1; display: grid; place-items: center; text-align: center; width: 6.4em; height: 6.4em; border-radius: 50%; background: #f1f1f1; color: #888; transition: all .5s; padding: .4em; box-sizing: border-box; }
+  .gm-hub b { font-size: .82em; line-height: 1.1; } .gm-hub small { font-size: .5em; font-weight: 700; } .gm-hub.on { background: linear-gradient(135deg, #0a84ff, #5b3aa6); color: #fff; box-shadow: 0 0 0 .5em rgba(10,132,255,.15); animation: gmPulse 2.4s ease-in-out infinite; }
+  .gm-flowline { position: absolute; top: 50%; height: 2px; width: 50%; background: repeating-linear-gradient(90deg, #cfd8e6 0 6px, transparent 6px 10px); } .gm-flowline.l { left: -12%; } .gm-flowline.r { right: -12%; }
+  .gm-flowline em { position: absolute; top: -.2em; width: .45em; height: .45em; border-radius: 50%; background: #f5c400; animation: gmDot 2.2s linear infinite; } .gm-flowline em:nth-child(2) { animation-delay: .73s; } .gm-flowline em:nth-child(3) { animation-delay: 1.46s; }
+  .gm-flowline.r em { background: #1f8a4c; }
+  @keyframes gmDot { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+  .gm-note { position: absolute; left: 1em; right: 1em; bottom: .8em; background: #fff6d6; border: 1.5px solid #f5c400; color: #3a3000; font-size: .72em; font-weight: 800; padding: .55em .8em; border-radius: .6em; text-align: center; }
+  .gm-feat { display: grid; grid-template-columns: 1fr 1fr; gap: .55em; padding: 0 1em; } .gm-ft { display: flex; align-items: center; gap: .55em; border: 1.5px solid #e6e6e6; border-radius: .7em; padding: .6em .7em; background: #fafafa; transition: all .35s; }
+  .gm-ft i { flex: none; width: 1.7em; height: 1.7em; border-radius: .5em; background: hsl(var(--h) 70% 88%); transition: transform .35s; } .gm-ft b { font-size: .74em; line-height: 1.2; color: #888; transition: color .35s; }
+  .gm-ft.on { border-color: #111; background: #fff; box-shadow: 0 .4em 1em rgba(0,0,0,.08); } .gm-ft.on i { transform: rotate(-8deg) scale(1.1); background: hsl(var(--h) 75% 62%); } .gm-ft.on b { color: #111; }
   .gm-cur { position: absolute; left: 0; top: 0; z-index: 5; transition: transform .7s cubic-bezier(.45,.05,.25,1); pointer-events: none; } .gm-cur svg { display: block; width: 1.3em; height: 1.3em; position: relative; z-index: 1; }
   .gm-ring { position: absolute; left: -.55em; top: -.55em; width: 1.3em; height: 1.3em; border-radius: 50%; background: rgba(10,132,255,.4); opacity: 0; } .gm-cur.clk .gm-ring { animation: gmRing .45s ease-out; }
   @keyframes gmRing { from { transform: scale(.3); opacity: 1; } to { transform: scale(2.2); opacity: 0; } } @keyframes gmBlink { 50% { opacity: 0; } } @keyframes gmFade { from { opacity: 0; } } @keyframes gmPulse { 50% { transform: scale(.82); } }
@@ -3221,6 +3236,13 @@ const gmCon = (tab, role) => `<div class="gm-bar"><span class="gm-logo"><b>ASLP<
   <div class="gm-tabs">${["Welcome", ...tab[0]].map(t => `<span class="gm-tab${t === tab[1] ? " on" : ""}" data-g="t-${t.toLowerCase().replace(/\W+/g, "")}">${esc(t)}</span>`).join("")}</div>`;
 const gmChips = (list, g) => `<div class="gm-chips">${list.map((x, i) => `<span class="gm-chip" data-g="${g}${i}">${esc(x)}</span>`).join("")}</div>`;
 const GM = {
+  purpose: { url: "/", html: c => `<div class="gm-flow"><div class="gm-col">${c.srcs.map((x, i) => `<span class="gm-node src" data-g="t${i}">${esc(x)}</span>`).join("")}</div>
+      <div class="gm-mid"><span class="gm-hub" data-g="hub"><b>ASLP website</b><small>Updates · Profiles · Activities</small></span><i class="gm-flowline l"><em></em><em></em><em></em></i><i class="gm-flowline r"><em></em><em></em><em></em></i></div>
+      <div class="gm-col">${["Territories and CWGs", "ASC and APSG", "Partners and supporters"].map((x, i) => `<span class="gm-node dst" data-g="s${i}">${x}</span>`).join("")}</div></div>
+      <div class="gm-note gm-pop" data-g="nt">For communication and transparency only. No formal records or sensitive data.</div>`,
+    script: () => [["wait", 300], ["on", "t0"], ["wait", 350], ["on", "t1"], ["wait", 350], ["on", "t2"], ["wait", 500], ["on", "hub"], ["wait", 600], ["on", "s0"], ["wait", 250], ["on", "s1"], ["wait", 250], ["on", "s2"], ["wait", 500], ["show", "nt"], ["wait", 2400]] },
+  features: { url: "/#/console", html: c => `${gmBar(1)}<div class="gm-h">What you can do</div><div class="gm-feat">${c.feats.map((f, i) => `<span class="gm-ft" data-g="f${i}"><i style="--h:${i * 47}"></i><b>${esc(f)}</b></span>`).join("")}</div>`,
+    script: c => [["wait", 300], ...c.feats.flatMap((f, i) => [["move", `f${i}`], ["on", `f${i}`], ["wait", 350]]), ["wait", 1800]] },
   home: { url: "/", html: c => `${gmBar()}<div class="gm-hero"><small>Asia-Pacific</small><b>Sharing &amp; Learning Programme</b><span>Listen. Learn. Lead.</span></div>
       <div class="gm-grid4">${["SPEA 1", "SPEA 2", "SASIA 1", "SASIA 2"].map((x, i) => `<span class="gm-card${x === c.cwg ? " me" : ""}" data-g="c${i}"><b>${x}</b><small>Cluster Working Group</small></span>`).join("")}</div>`,
     script: c => { const i = ["SPEA 1", "SPEA 2", "SASIA 1", "SASIA 2"].indexOf(c.cwg); return [["wait", 500], ["move", "c0"], ["move", "c1"], ["move", "c2"], ["move", "c3"], ["move", `c${Math.max(0, i)}`], ["on", `c${Math.max(0, i)}`], ["wait", 900]]; } },
@@ -3305,11 +3327,17 @@ const GM = {
 };
 // the slides: [scene, title, points, notes for the presenter, link]
 function guideSlides(kind, c) {
+  const why = ["purpose", "Why this website", ["An interactive communication package for the ASLP", kind === "apsg" ? "The APSG and territories share their own updates directly" : "Territories share their own updates directly: you drive what's shown", "Everyone involved can see what the ASLP is doing", "Open and transparent about ASLP activities"],
+    "It's how the ASLP communicates: territories, CWGs, the ASC and APSG, and partners can all follow what's happening without waiting for reports.", null,
+    "<b>For communication and transparency only.</b> No formal records, budgets, personal data or other sensitive information are kept here. Formal reporting stays in the usual channels."];
+  const can = ["features", "What you can do", kind === "apsg" ? ["<b>Post APSG updates</b> using the standard templates", "Keep the <b>APSG page</b> and its members current", "Add APSG meetings to the <b>Calendar</b>", "Support territories with <b>MEAL</b>, and see their profiles"]
+      : ["Keep your <b>territory's profile</b> up to date", "Show your <b>strengths</b> and the <b>support</b> you can offer", "Find territories to <b>learn from</b>", "Update your <b>CD Strategy</b>, see the <b>Calendar</b>, ask about <b>funding</b>"],
+    "The next slides show each of these step by step.", null];
   const W = "What's on the website", menu = ["menu", W, ["<b>Home</b>: what the ASLP is and the latest news", "<b>Cluster Working Groups</b>: every CWG and its territories", "<b>Updates</b>: news from CWGs and the ASLP groups", "<b>ASLP Activities</b>, <b>CD Strategies</b> and the <b>Calendar</b>"],
     "Anyone can look around without signing in. Point out the Menu button at the top of every page.", ["Open the website", "#/"]];
   if (kind === "apsg") return [
-    ["home", "Using the ASLP website", ["What's on the website", "Signing in", "The APSG page", "Posting APSG updates", "The Calendar", "Supporting territories with MEAL"], "Welcome everyone. This takes about 15 minutes; we'll try each part together afterwards.", null],
-    menu,
+    ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "The APSG page", "Posting APSG updates", "The Calendar", "Supporting territories with MEAL"], "Welcome everyone. This takes about 15 minutes; we'll try each part together afterwards.", null],
+    why, can, menu,
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and the <b>APSG PIN</b>", "Your email must be listed on the APSG page", "You can change APSG things only"], `Share the APSG PIN privately, not in the meeting chat. If you change the PIN, the old one stops working.`, ["Sign in", "#/console"]],
     ["group", "The APSG page", ["In the console, open <b>ASLP Groups</b>", "Update what the APSG does", "Add or update members and their roles", "Select <b>Save</b>: it's live straight away"], "Members' emails don't show on the website; they only let people sign in.", ["See the APSG page", "#/group/apsg"]],
     ["post", "Posting an APSG update", ["In the console, open <b>Updates</b> › <b>Post an update</b>", "<b>Write a post</b>: Quick Note or Megaphone for announcements", "<b>Write an article</b>: General, or Activity for APSG activities", "Or upload a PDF or PowerPoint"], "Pick the template that matches what you're sharing. Every group uses the same templates, so updates look consistent.", ["Open Updates", "#/programmatic"]],
@@ -3318,8 +3346,8 @@ function guideSlides(kind, c) {
     ["fund", "Supporting territories with MEAL", ["Territories can get ASLP funding for six activities", "<b>MEAL</b> is set up in collaboration with the APSG", "Territories will contact you to plan it", "Use territory profiles and CD Strategies to prepare"], "Show the Funding for territories section on ASLP Activities.", ["Open ASLP Activities", "#/activities"]],
     ["help", "Need help?", [`Ask ${esc(c.leadName)}, ${esc(c.leadTitle)}`, "Can't sign in? Check your email is on the APSG page", "Forgot the PIN? Ask the APSG lead"], "Close by asking each member to sign in once this week.", null]];
   return [
-    ["home", "Using the ASLP website", ["What's on the website", "Signing in", "Your territory's profile", "CD Strategies and the Calendar", "Funding for your territory"], `Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.`, null],
-    menu,
+    ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Your territory's profile", "CD Strategies and the Calendar", "Funding for your territory"], `Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.`, null],
+    why, can, menu,
     ["cwg", `Your CWG and others`, ["Every CWG, with its territories, commands and regions", "Group them by <b>thematic area</b>, <b>strength</b> or <b>technical support</b>", "Find who works on the same things", "Open any territory to see its profile and contacts"], `Use "By technical support" to show who can help with what: territories write it in their profiles.`, ["Open the CWGs page", "#/cwgs"]],
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", `Use your email and the <b>${esc(c.cwg)} PIN</b>`, "Your email must be registered for your territory", "You see and edit your own territory only"], `Share the ${c.cwg} PIN privately after the meeting. If you change it, the old one stops working, so share the new one.`, ["Sign in", "#/console"]],
     ["profile", "Your territory's profile", ["In the console, open <b>Territory profiles</b>", "Where you work, thematic areas and strengths", "The technical support you can offer others", "This is how other territories find you"], "Ask everyone to check their profile before the next CWG meeting.", ["Sign in to edit", "#/console"]],
@@ -3337,7 +3365,10 @@ function guideCtx(kind, cwg) {
   return { cwg: kind === "apsg" ? "APSG" : cwg, terr, role: kind === "apsg" ? "APSG member" : `${cwg} CWG member`, pinWord: kind === "apsg" ? "the APSG PIN" : `the ${cwg} PIN`,
     email: kind === "apsg" ? "jane@salvationarmy.org" : "maria@salvationarmy.org", leadName: name, leadFirst: ld.name ? (ld.name.replace(/^((Lt|Lieut|Capt|Cpt|Maj|Major|Col|Lt-Col|Lt\. Col|Comm|Commissioner|Colonel|Captain|Lieutenant|Envoy|Mr|Mrs|Ms|Miss|Dr|Sr|Br)\.?\s+)+/i, "").split(" ")[0] || ld.name) : name,
     leadTitle: ld.groupRole || ld.title || (kind === "apsg" ? "APSG lead" : "CWG lead"), fundHi: kind === "apsg" ? 1 : 4, fundAsk: kind === "apsg" ? "Contact the APSG" : "Contact your CWG lead",
-    calAct: "Suggest a change", calDone: "Sent to your CWG lead to approve", terrNames: x => terrs().filter(t => t.cwg === x).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)) };
+    calAct: "Suggest a change", calDone: "Sent to your CWG lead to approve",
+    srcs: kind === "apsg" ? ["APSG members", "Territories", "CWG leads"] : terrs().filter(t => t.cwg === cwg).slice(0, 3).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)).concat(["Regions and commands", "CWG members"]).slice(0, 3),
+    feats: kind === "apsg" ? ["Post APSG updates", "Keep the APSG page current", "Add APSG meetings to the Calendar", "Support territories with MEAL", "See every CWG and territory", "Find who offers what support"]
+      : ["Update your territory's profile", "Show your strengths and support", "Find territories to learn from", "Update your CD Strategy", "See your CWG's Calendar", "Ask about funding"], terrNames: x => terrs().filter(t => t.cwg === x).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)) };
 }
 // play one scene in a loop until the slide changes
 async function gmPlay(host, sc, ctx, tok) {
@@ -3378,7 +3409,7 @@ function mountGuide(v) {
   const draw = () => {
     if (S.tok) S.tok.stop = true;
     const c = guideCtx(S.kind, S.cwg), slides = guideSlides(S.kind, c), n = slides.length; S.i = Math.max(0, Math.min(n - 1, S.i));
-    const [sc, title, pts, notes, link] = slides[S.i], cover = S.i === 0, art = S.kind === "cwg" ? ART(S.cwg) : null;
+    const [sc, title, pts, notes, link, callout] = slides[S.i], cover = S.i === 0, art = S.kind === "cwg" ? ART(S.cwg) : null;
     const off = adm && ((S.kind === "cwg" && on.cwg === false) || (S.kind === "apsg" && on.apsg === false));
     root.innerHTML = `<div class="gd-pick">${kinds.length > 1 ? `<div class="seg" role="radiogroup" aria-label="Which guide">${kinds.map(k => `<button type="button" role="radio" aria-checked="${S.kind === k}" class="${S.kind === k ? "on" : ""}" data-gk="${k}">${k === "cwg" ? "For CWG members" : "For APSG members"}</button>`).join("")}</div>` : ""}
         ${S.kind === "cwg" && myCwgs.length > 1 ? `<label class="gd-cwg">CWG <select id="gd-cwg">${myCwgs.map(x => `<option${x === S.cwg ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></label>` : ""}
@@ -3387,7 +3418,7 @@ function mountGuide(v) {
         <div class="gd-slide${cover ? " cover" : ""}">
           <div class="gd-text">${cover ? `<div class="gd-logos"><img src="brand/lockup-v1.webp" alt="Asia-Pacific Sharing & Learning Programme">${art ? `<img src="${art.h}" alt="${esc(S.cwg)} Cluster Working Group">` : `<b class="gd-grp">APSG</b>`}</div>
               <h3 class="gd-title">${esc(title)}</h3><p class="gd-sub">A walk-through for ${S.kind === "cwg" ? esc(S.cwg) : "APSG"} members</p><ol class="gd-agenda">${pts.map(p => `<li>${p}</li>`).join("")}</ol>`
-            : `<span class="gd-k">${S.i} of ${n - 1}</span><h3 class="gd-title">${title}</h3><ul class="gd-pts">${pts.map((p, j) => `<li style="--d:${j}">${p}</li>`).join("")}</ul>${link ? `<a class="gd-link" href="${esc(link[1])}" target="_blank" rel="noopener">${esc(link[0])} ↗</a>` : ""}`}</div>
+            : `<span class="gd-k">${S.i} of ${n - 1}</span><h3 class="gd-title">${title}</h3><ul class="gd-pts">${pts.map((p, j) => `<li style="--d:${j}">${p}</li>`).join("")}</ul>${callout ? `<p class="gd-callout">${callout}</p>` : ""}${link ? `<a class="gd-link" href="${esc(link[1])}" target="_blank" rel="noopener">${esc(link[0])} ↗</a>` : ""}`}</div>
           <div class="gd-mock" id="gd-mock"></div></div>
         <div class="gd-ctl"><button type="button" class="gd-nav" data-gd="-1" ${S.i ? "" : "disabled"} aria-label="Previous slide">‹</button>
           <div class="gd-dots">${slides.map((x, j) => `<button type="button" class="${j === S.i ? "on" : ""}" data-gdi="${j}" aria-label="Slide ${j + 1}: ${esc(x[1].replace(/<[^>]+>/g, ""))}"></button>`).join("")}</div>
