@@ -795,7 +795,10 @@
   .hi-mission .statement { max-width: none; font-size: clamp(26px, 2.7vw, 36px); }
   .hm-r { display: grid; gap: var(--g3); } .hm-r p { max-width: none; opacity: .92; }
   @media (max-width: 860px) { .hi-mission { grid-template-columns: 1fr; } }
-  .hi-four { display: flex; flex-wrap: wrap; gap: var(--g2); } .hi-four span { background: #fff; color: var(--wc); font-weight: 900; font-stretch: 112%; font-size: 20px; padding: 5px 16px; border-radius: 999px; }
+  /* four words in an even 2 × 2 grid, each filled with its own colour */
+  .hi-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 460px; }
+  .hi-four span { background: var(--wc); color: #fff; font-weight: 900; font-stretch: 108%; font-size: clamp(17px, 1.6vw, 21px); letter-spacing: -.01em; padding: 12px 14px; border-radius: 16px; text-align: center; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+  .hi-four span:nth-child(3) { color: #111; }
   .hi-next { display: flex; flex-wrap: wrap; gap: var(--g2); margin-top: var(--g6); }
   footer { background: #000; color: #fff; padding: var(--g7) 0 var(--g6); }
   footer .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--g5); align-items: end; }
