@@ -3504,7 +3504,7 @@ function welcomeHtml(v, tabs, roSteps, roRoles) {
   if (v.ro && !roSteps) return welcomeRo(v, tabs, roles, go);
   let steps = [["explore", "Look around", "Use the menu at the top to visit every page. You see the website as everyone does, plus what your access lets you change.", `<a class="btn sm" href="#/">Home</a>`]];
   if (kind === "lead" || kind === "admin") {
-    steps.push(["pinset", kind === "lead" ? "Set and share your CWG's PIN" : "Set CWG PINs", `Open <b>PINs</b> and choose a 6 to 12 digit PIN for ${kind === "lead" ? esc(cwgsTxt) : "each CWG"}. Share it with the CWG's members and its territories' contact persons. If you change it, the old one stops working, so share the new one.`, go("cc-pin")]);
+    steps.push(["pinset", kind === "lead" ? "Set and share your CWG's PIN" : "Set CWG PINs", `Open <b>PINs</b> and choose a 6-number PIN for ${kind === "lead" ? esc(cwgsTxt) : "each CWG"}. Share it with the CWG's members and its territories' contact persons. If you change it, the old one stops working, so share the new one.`, go("cc-pin")]);
     if (has("cc-members") || has("cc-terr")) steps.push(["reg", "Register who can sign in", `Add each CWG member's email under <b>CWG members</b>, and each territory's contact persons (up to 2) in its profile, ticking <b>CWG member</b> for those who are. Only registered emails can use the CWG's PIN, and only for their own territory.`, go(has("cc-members") ? "cc-members" : "cc-terr")]);
   }
   if ((v.post_cwgs || []).length || (v.post_groups || []).length) steps.push(["write", "Post an update",
@@ -3631,7 +3631,7 @@ const TOURS = {
     { title: "Done", text: "In a real run the CWG page shows the new members, grouped by territory." } ],
   pinset: () => [
     { tab: "cc-pin", el: "#cwg-pins", title: "Your CWG's PIN", text: "Each CWG has one PIN. Its members and its territories' contact persons sign in with their registered email and this PIN." },
-    { el: () => findEl("#cwg-pins .cwgpin-f input"), before: () => fillIn("#cwg-pins .cwgpin-f input", "987654"), title: "Choose it", text: "Type 6 to 12 numbers. We've typed a sample one for this test run." },
+    { el: () => findEl("#cwg-pins .cwgpin-f input"), before: () => fillIn("#cwg-pins .cwgpin-f input", "987654"), title: "Choose it", text: "Type 6 numbers. We've typed a sample one for this test run." },
     { el: () => findEl("#cwg-pins .cwgpin-f button"), wait: "click", delay: 900, title: "Set it", text: "Select <b>Set PIN</b> or <b>Change PIN</b>. In this test run nothing is saved." },
     { title: "Share it", text: "Send the PIN to your CWG members and contact persons, for example in your group chat. If you change it later, the old one stops working straight away." } ],
   reg: () => TOURS.people(),
@@ -3731,8 +3731,8 @@ function pageConsole(a, b) {
       <p class="small">You sign in with your email and PIN on this website, the Calendar and CD Strategies. Change it here any time. You're signed in, so no approval is needed.</p>
       <h3 class="h3" style="margin-top:var(--g4)">Change your PIN</h3>
       <form id="my-pin" class="ed-grid" autocomplete="off" style="max-width:560px">
-        <label><span>New PIN</span><input type="password" id="mp-a" autocomplete="new-password" data-ro-ok placeholder="At least 6 characters"></label>
-        <label><span>Type it again</span><input type="password" id="mp-b" autocomplete="new-password" data-ro-ok></label>
+        <label><span>New PIN</span><input type="password" id="mp-a" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" data-ro-ok placeholder="6 numbers"></label>
+        <label><span>Type it again</span><input type="password" id="mp-b" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" data-ro-ok></label>
         <div class="ed-actions full"><button type="submit" class="btn fill" id="mp-save" data-ro-ok>Change my PIN</button><span class="ed-msg" id="mp-msg" role="status"></span></div>
       </form>` : `<h2 class="h2">How you sign in</h2><div class="pin-how"><div class="wel-ic">${WICON.pinset}</div><p class="small">You sign in with your registered email${myTerrs(v).length ? ` (registered for ${esc(myTerrs(v).join(" and "))})` : ""} and your CWG's PIN. There's no PIN of your own to set up or change. If your CWG lead changes the PIN, they'll give you the new one; if it stops working, ask them for the current one.</p></div>`}</section>`}
   </div>`;
@@ -5099,7 +5099,7 @@ async function pinConsole() {
   if (f) f.addEventListener("submit", async e => {
     e.preventDefault(); const a = $("mp-a").value, b = $("mp-b").value, m = $("mp-msg");
     m.className = "ed-msg err";
-    if (a.length < 6) return m.textContent = "Your PIN needs at least 6 characters.";
+    if (!/^\d{6}$/.test(a)) return m.textContent = "Your PIN needs exactly 6 numbers.";
     if (/^(\d)\1+$/.test(a) || /^(012345|123456|234567|345678|456789|654321|password)/i.test(a)) return m.textContent = "That PIN is too easy to guess. Please choose another.";
     if (a !== b) return m.textContent = "The two PINs don't match.";
     $("mp-save").disabled = true; m.className = "ed-msg"; m.textContent = "Saving…";
@@ -5135,11 +5135,11 @@ async function cwgPins(box) {
   if (error) { box.innerHTML = `<p class="small">Couldn't load the CWG PINs. ${esc(error.message || "")}</p>`; return; }
   const when = d => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   box.innerHTML = (Array.isArray(xs) ? xs : []).map(x => `<div class="cwgpin"><div><b>${esc(x.cwg)}</b><small>${x.set ? `PIN set ${esc(when(x.set_at))}${x.set_by ? ` by ${esc(x.set_by)}` : ""}` : "No PIN yet: its members and contact persons can't sign in"} · ${x.people} registered ${x.people === 1 ? "email" : "emails"}</small></div>
-    ${`<form class="cwgpin-f" data-cwg="${esc(x.cwg)}" autocomplete="off"><input type="password" inputmode="numeric" autocomplete="new-password" placeholder="${x.set ? "New PIN" : "Choose a PIN"} (6–12 numbers)" aria-label="${esc(x.cwg)} PIN">
+    ${`<form class="cwgpin-f" data-cwg="${esc(x.cwg)}" autocomplete="off"><input type="password" inputmode="numeric" autocomplete="new-password" placeholder="${x.set ? "New PIN" : "Choose a PIN"} (6 numbers)" maxlength="6" pattern="[0-9]{6}" aria-label="${esc(x.cwg)} PIN">
       <button class="btn fill sm">${x.set ? "Change" : "Set"} PIN</button><span class="ed-msg" role="status"></span></form>`}</div>`).join("") || `<p class="small">No CWGs.</p>`;
   box.querySelectorAll(".cwgpin-f").forEach(f => f.addEventListener("submit", async e => {
     e.preventDefault(); const i = f.querySelector("input"), m = f.querySelector(".ed-msg"), pin = i.value.trim();
-    if (!/^\d{6,12}$/.test(pin)) { m.className = "ed-msg err"; m.textContent = "Use 6 to 12 numbers."; return; }
+    if (!/^\d{6}$/.test(pin)) { m.className = "ed-msg err"; m.textContent = "Use exactly 6 numbers."; return; }
     f.querySelector("button").disabled = true; m.className = "ed-msg"; m.textContent = "Saving…";
     const { error: e2 } = await db.rpc("aslp_set_cwg_pin", { p_cwg: f.dataset.cwg, p_pin: pin });
     f.querySelector("button").disabled = false;
@@ -5154,11 +5154,11 @@ async function groupPins(box) {
   if (error) { box.innerHTML = `<p class="small">Couldn't load the group PINs. ${esc(error.message || "")}</p>`; return; }
   const when = d => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   box.innerHTML = (Array.isArray(xs) ? xs : []).map(x => `<div class="cwgpin"><div><b>${esc(x.short)}</b><small>${x.set ? `PIN set ${esc(when(x.set_at))}${x.set_by ? ` by ${esc(x.set_by)}` : ""}` : "No PIN yet: its members can't sign in"} · ${x.people} member${x.people === 1 ? "" : "s"} with an email</small></div>
-    <form class="cwgpin-f" data-grp="${esc(x.key)}" autocomplete="off"><input type="password" inputmode="numeric" autocomplete="new-password" placeholder="${x.set ? "New PIN" : "Choose a PIN"} (6–12 numbers)" aria-label="${esc(x.short)} PIN">
+    <form class="cwgpin-f" data-grp="${esc(x.key)}" autocomplete="off"><input type="password" inputmode="numeric" autocomplete="new-password" placeholder="${x.set ? "New PIN" : "Choose a PIN"} (6 numbers)" maxlength="6" pattern="[0-9]{6}" aria-label="${esc(x.short)} PIN">
       <button class="btn fill sm">${x.set ? "Change" : "Set"} PIN</button><span class="ed-msg" role="status"></span></form></div>`).join("") || `<p class="small">No groups use a PIN.</p>`;
   box.querySelectorAll(".cwgpin-f").forEach(f => f.addEventListener("submit", async e => {
     e.preventDefault(); const i = f.querySelector("input"), m = f.querySelector(".ed-msg"), pin = i.value.trim();
-    if (!/^\d{6,12}$/.test(pin)) { m.className = "ed-msg err"; m.textContent = "Use 6 to 12 numbers."; return; }
+    if (!/^\d{6}$/.test(pin)) { m.className = "ed-msg err"; m.textContent = "Use exactly 6 numbers."; return; }
     f.querySelector("button").disabled = true; m.className = "ed-msg"; m.textContent = "Saving…";
     const { error: e2 } = await db.rpc("aslp_set_group_pin", { p_key: f.dataset.grp, p_pin: pin });
     f.querySelector("button").disabled = false;
@@ -5256,7 +5256,7 @@ function signinDemo(box) {
         act: [["send"], ["show", "tick"], ["show", "bub"], ["wait", 900]] },
       { cap: "Sign in with your email and your own PIN.", html: signin(EM),
         act: [["type", "pin", DOTS], ["click", "in"]] },
-      { cap: "In the console, open PINs and set your CWG's PIN.", html: `<div class="sd-k">Console · PINs</div><div class="sd-pinrow"><b>SPEA 2</b><span>No PIN yet</span></div>` + field("cp", "Choose a PIN (6 to 12 numbers)", "Choose a PIN", "") + `<div class="sd-go"><span class="sd-btn" data-t="set">Set PIN</span></div>`,
+      { cap: "In the console, open PINs and set your CWG's PIN.", html: `<div class="sd-k">Console · PINs</div><div class="sd-pinrow"><b>SPEA 2</b><span>No PIN yet</span></div>` + field("cp", "Choose a PIN (6 numbers)", "Choose a PIN", "") + `<div class="sd-go"><span class="sd-btn" data-t="set">Set PIN</span></div>`,
         act: [["type", "cp", "987654"], ["click", "set"]] },
       { cap: "Register your members' and contact persons' emails, then share the PIN with them.", html: `<div class="sd-k">Console · CWG members</div><div class="sd-reg"><span data-t="r1">Jo Tan · jo.tan@salvationarmy.org · Philippines</span><span data-t="r2">Ana Cruz · ana.cruz@salvationarmy.org · Indonesia</span></div>` + flow("Your CWG", "CW", "CWG PIN: 987654"),
         act: [["show", "r1"], ["show", "r2"], ["send"], ["show", "tick"], ["show", "bub"], ["wait", 1000]] },
