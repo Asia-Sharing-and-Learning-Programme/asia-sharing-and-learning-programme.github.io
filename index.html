@@ -1450,7 +1450,7 @@
   .gm-trow { display: flex; gap: .6em; align-items: center; margin: .4em 1em; padding: .6em .8em; border: 1px solid #eee; border-radius: .6em; } .gm-trow b { flex: 1; font-size: .85em; }
   .gm-pill { font-size: .68em; font-weight: 800; padding: .25em .7em; border-radius: 999px; background: #fff3cd; color: #8a6400; transition: all .3s; } .gm-pill.on { background: #d9f5e3; color: #1f7a45; }
   .gm-opts { display: grid; border: 1px solid #ddd; border-radius: .45em; overflow: hidden; } .gm-opts span { font-size: .74em; padding: .35em .6em; } .gm-opts span + span { border-top: 1px solid #f0f0f0; }
-  .gm-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: .25em; padding: .5em 1em; } .gm-dh { font-size: .64em; font-weight: 800; color: #888; }
+  .gm-pg .gm-cal { flex: 1; grid-auto-rows: auto; grid-template-rows: auto repeat(4, 1fr); padding-bottom: 1em; } .gm-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: .25em; padding: .5em 1em; } .gm-dh { font-size: .64em; font-weight: 800; color: #888; }
   .gm-day { min-height: 2.7em; border: 1px solid #eee; border-radius: .35em; padding: .2em; display: grid; align-content: start; gap: .15em; min-width: 0; } .gm-day small { font-size: .58em; color: #999; }
   .gm-ev { font-style: normal; font-size: .58em; font-weight: 800; padding: .15em .35em; border-radius: .3em; background: #e8f1ff; color: #1f5fbf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gm-ev.me { background: #0a84ff; color: #fff; } .gm-ev.a { background: #ffe9a8; color: #7a5b00; } .gm-ev.b { background: #e9ddff; color: #5b3aa6; }
   .gm-fund { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; padding: 0 1em; } .gm-fd { border: 1px solid #eee; border-radius: .6em; padding: .5em .6em; display: grid; gap: .2em; background: #fafafa; align-content: start; transition: all .25s; }
@@ -1473,6 +1473,65 @@
   .gm-flowline { position: absolute; top: 50%; height: 2px; width: 50%; background: repeating-linear-gradient(90deg, #cfd8e6 0 6px, transparent 6px 10px); } .gm-flowline.l { left: -12%; } .gm-flowline.r { right: -12%; }
   .gm-flowline em { position: absolute; top: -.2em; width: .45em; height: .45em; border-radius: 50%; background: #f5c400; animation: gmDot 2.2s linear infinite; } .gm-flowline em:nth-child(2) { animation-delay: .73s; } .gm-flowline em:nth-child(3) { animation-delay: 1.46s; }
   .gm-flowline.r em { background: #1f8a4c; }
+  /* mocks that copy the real pages */
+  .gm-pg { display: flex; flex-direction: column; height: 100%; }
+  .gm-lk { height: 1.7em; width: auto; display: block; }
+  .gm-bar .gm-btn { font-size: .7em; }
+  .gm-crumb { font-size: .56em; color: #555; padding: .75em 1.8em 0; } .gm-crumb i { font-style: normal; color: #aaa; margin: 0 .45em; } .gm-crumb em { font-style: normal; color: #888; }
+  .gm-ch { display: flex; align-items: flex-end; gap: .7em; flex-wrap: wrap; padding: .15em 1em .4em; } .gm-ch b { font-size: 1.5em; font-weight: 900; letter-spacing: -.03em; line-height: 1; } .gm-ch small { font-size: .56em; color: #666; padding-bottom: .2em; }
+  .gm-wd { margin: 0 1em; border-bottom: 1px solid #e6e6e6; font-size: .6em; font-weight: 800; } .gm-wd span { display: inline-block; padding: .25em .7em .45em; border-bottom: 2px solid #e14b1e; }
+  .gm-pg .gm-tabs, .gm-scr > .gm-tabs { border-bottom: 0; padding: .5em 1em .2em; }
+  .gm-wel { margin: .5em 1em .2em; background: #f4f4f2; border-radius: .8em; padding: .7em 1em; } .gm-wel i { font-style: normal; font-size: .6em; font-weight: 900; } .gm-wel i span:nth-child(1) { color: #0a84ff; } .gm-wel i span:nth-child(2) { color: #e0a800; } .gm-wel i span:nth-child(3) { color: #e14b1e; }
+  .gm-wel b { display: block; font-size: 1.6em; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; } .gm-wel small { font-size: .58em; color: #444; }
+  .gm-hm { display: grid; grid-template-columns: 1.05fr 1fr; gap: 1.1em; align-items: center; padding: .9em 1.1em .9em; }
+  .gm-hm img { width: 100%; height: auto; display: block; }
+  .gm-hm b { display: block; font-size: 1.1em; font-weight: 400; line-height: 1.12; letter-spacing: -.01em; } .gm-hm b strong { font-weight: 900; }
+  .gm-hm small { display: block; font-size: .54em; color: #444; margin: .5em 0 .7em; line-height: 1.45; } .gm-hm .gm-btn { font-size: .56em; }
+  .gm-zones { display: grid; grid-template-columns: 1fr 1fr; flex: 1; min-height: 0; }
+  .gm-zone { color: #fff; padding: .75em 1em; display: flex; flex-direction: column; gap: .1em; position: relative; overflow: hidden; } .gm-zone > * { position: relative; }
+  .gm-zone.SPEA { background: #1a5cba; } .gm-zone.SASIA { background: #e24a1b; }
+  .gm-zone > b { font-size: 2.2em; font-weight: 900; letter-spacing: -.04em; line-height: .9; } .gm-zone > small { font-size: .46em; letter-spacing: .22em; margin-bottom: .5em; }
+  .gm-zone img.zm { position: absolute; right: -6%; top: 0; height: 100%; width: auto; opacity: .3; }
+  .gm-zc { display: grid; grid-template-columns: 4em 1fr; gap: .5em; border-top: 1px solid rgba(255,255,255,.45); padding: .5em .3em .35em; align-items: baseline; border-radius: .2em; transition: background .25s; } .gm-zc b { font-size: .8em; font-weight: 850; } .gm-zc span { font-size: .5em; line-height: 1.35; }
+  .gm-zc.on { background: rgba(255,255,255,.22); }
+  .gm-cb { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .8em; padding: .8em 1.1em; margin-top: .55em; background: #e9f0fb; } .gm-cb.SASIA { background: #fdece5; }
+  .gm-cb img { height: 4.8em; width: auto; display: block; }
+  .gm-lead { background: #fff; border-radius: .55em; border-left: .3em solid #1f5fbf; padding: .5em .8em; display: grid; font-size: .6em; max-width: 16em; box-shadow: 0 .3em 1em rgba(0,0,0,.06); } .gm-lead small { color: #777; } .gm-lead b { font-size: 1.12em; } .gm-cb.SASIA .gm-lead { border-left-color: #e24a1b; }
+  .gm-cp { font-size: .56em; color: #333; padding: .8em 1.8em 0; max-width: 44em; line-height: 1.5; margin: 0; }
+  .gm-th { display: flex; justify-content: space-between; align-items: flex-end; gap: .5em; margin: .6em 1em 0; padding-bottom: .3em; border-bottom: 2px solid #111; } .gm-th > b { font-size: 1.05em; font-weight: 900; letter-spacing: -.02em; }
+  .gm-th .gm-seg { padding: 0; } .gm-th .gm-seg span { font-size: .56em; }
+  .gm-tl3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1em; padding: .3em 1em; } .gm-tl3 span { font-size: .58em; font-weight: 800; padding: .45em 0; border-bottom: 1px solid #eee; }
+  .gm-gh { margin: .55em 1em 0; border-radius: .9em; padding: .9em 1.2em; color: #fff; position: relative; overflow: hidden; } .gm-gh b { display: block; font-size: 3em; font-weight: 900; letter-spacing: -.045em; line-height: .85; } .gm-gh span { display: block; font-size: .7em; font-weight: 650; margin-top: .4em; }
+  .gm-gh::after { content: "✷"; position: absolute; right: .3em; top: -.25em; font-size: 3.4em; line-height: 1; opacity: .95; }
+  .gm-g2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1em; padding: .8em 1em; align-items: start; } .gm-g2 h5 { margin: 0 0 .3em; font-size: 1.05em; font-weight: 900; letter-spacing: -.02em; } .gm-g2 p { margin: 0 0 .4em; font-size: .56em; color: #333; line-height: 1.5; }
+  .gm-mem { background: #f4f4f2; border-radius: .7em; padding: .6em .7em; display: grid; gap: .35em; } .gm-mem > b { font-size: .7em; } .gm-mem .gm-person { background: #fff; font-size: .62em; }
+  .gm-pane.pg { height: 100%; } .gm-pane.pg.show { animation: gmSlide .65s cubic-bezier(.2,.7,.2,1); }
+  .gm-dg { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3em; } .gm-dg .gm-in { text-align: center; padding: .25em 0; font-weight: 900; min-height: 1.8em; } .gm-sign .gm-auto { font-size: .62em; color: #1f7a45; font-weight: 700; }
+  .gm-up i { background-size: cover !important; background-position: center !important; }
+  .gm-fd small.d { color: #666; font-weight: 500; }
+  /* purpose: a hub that everyone feeds and everyone sees */
+  .gm-tr { margin: .7em 1em 0; background: #111; color: #fff; border-radius: .7em; padding: .6em .9em; display: grid; grid-template-columns: 1fr auto; gap: .1em .8em; align-items: center; } .gm-tr b { color: #f5c400; font-size: .74em; } .gm-tr small { font-size: .54em; opacity: .85; grid-column: 1; } .gm-tr .gm-btn { grid-row: 1 / 3; grid-column: 2; font-size: .6em; }
+  .gm-ph2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: .5em; } .gm-ph2 .gm-ph { height: 5.4em; }
+  .gm-links { display: flex; gap: .4em; flex-wrap: wrap; } .gm-links span { font-size: .62em; font-weight: 800; padding: .35em .8em; border-radius: 999px; border: 1.5px solid #111; }
+  .gm-foot { margin-top: auto; background: #111; color: #fff; padding: .9em 1.1em; display: flex; flex-wrap: wrap; gap: .45em 1.3em; font-size: .58em; font-weight: 700; }
+  .gm-pur { display: flex; flex-direction: column; height: 100%; padding: .7em 1em .7em; box-sizing: border-box; gap: .45em; }
+  .gm-steps { display: flex; gap: .35em; justify-content: center; flex-wrap: wrap; } .gm-steps span { font-size: .6em; font-weight: 800; padding: .35em .85em; border-radius: 999px; background: #f1f1f1; color: #9a9a9a; transition: all .35s; } .gm-steps span.on { background: #111; color: #fff; }
+  .gm-orb { position: relative; flex: 1; min-height: 0; container-type: size; }
+  .gm-spk { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .gm-spk line { stroke: #d3dbe7; stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; transition: stroke .4s; }
+  .gm-orb.on .gm-spk line { stroke: #9fd3b2; }
+  .gm-hw { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; } .gm-hw .gm-hub { width: 30cqh; height: 30cqh; min-width: 5.6em; min-height: 5.6em; }
+  .gm-on { position: absolute; transform: translate(-50%, -50%); max-width: 26cqw; font-size: .58em; font-weight: 800; text-align: center; padding: .45em .75em; border-radius: .7em; border: 1.5px solid #ddd; background: #fafafa; color: #999; transition: all .4s; z-index: 1; line-height: 1.2; }
+  .gm-on.on { border-color: #0a84ff; background: #eef5ff; color: #0a5ad6; } .gm-on.aud { border-style: dashed; }
+  .gm-orb.on .gm-on { border: 1.5px solid #1f8a4c; background: #eaf8ef; color: #1f7a45; }
+  .gm-fly { position: absolute; left: 50%; top: 50%; width: 1em; height: 1em; margin: -.5em; border-radius: 50%; background: #f5c400; opacity: 0; pointer-events: none; }
+  .gm-on.on .gm-fly { animation: gmFly .9s ease-in forwards; } .gm-orb.on .gm-fly { background: #1f8a4c; animation: gmFlyOut 1.1s ease-out forwards; }
+  .gm-rip { position: absolute; left: 50%; top: 50%; width: 30cqh; height: 30cqh; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #1f8a4c; opacity: 0; pointer-events: none; }
+  .gm-orb.on .gm-rip { animation: gmRip 1.8s ease-out 2; } .gm-orb.on .gm-rip + .gm-rip { animation-delay: .6s; }
+  .gm-pur .gm-note { position: static; font-size: .66em; }
+  @keyframes gmFly { 0% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+  @keyframes gmFlyOut { 0% { opacity: 0; transform: translate(var(--dx), var(--dy)); } 12% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: none; } }
+  @keyframes gmRip { from { opacity: .7; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -50%) scale(3.4); } }
+  @keyframes gmSlide { from { opacity: 0; transform: translateX(12%); } }
   @keyframes gmDot { from { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
   .gm-note { position: absolute; left: 1em; right: 1em; bottom: .8em; background: #fff6d6; border: 1.5px solid #f5c400; color: #3a3000; font-size: .72em; font-weight: 800; padding: .55em .8em; border-radius: .6em; text-align: center; }
   .gm-feat { display: grid; grid-template-columns: 1fr 1fr; gap: .55em; padding: 0 1em; } .gm-ft { display: flex; align-items: center; gap: .55em; border: 1.5px solid #e6e6e6; border-radius: .7em; padding: .6em .7em; background: #fafafa; transition: all .35s; }
@@ -3235,17 +3294,41 @@ const myTerrs = v => (v.can_edit || []).map(terrName).filter(Boolean);
 // each slide has an animated mock of the real page: a cursor moves, clicks and types, then the scene loops
 const GM_CUR = `<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 11-7 1-3.5 7z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const gmFrame = (url, inner) => `<div class="gm"><div class="gm-chrome"><i></i><i></i><i></i><span class="gm-url">asia-sharing-and-learning-programme.github.io${esc(url)}</span></div><div class="gm-scr">${inner}<span class="gm-cur" aria-hidden="true">${GM_CUR}<span class="gm-ring"></span></span></div></div>`;
-const gmBar = signed => `<div class="gm-bar"><span class="gm-logo"><b>ASLP</b><small>Listen. Learn. Lead.</small></span><span class="gm-sp"></span><span class="gm-btn gm-o" data-g="menu">Menu</span><span class="gm-btn gm-y" data-g="console">${signed ? "Console" : "Sign in"}</span></div>`;
-const gmCon = (tab, role) => `<div class="gm-bar"><span class="gm-logo"><b>ASLP</b><small>Console</small></span><span class="gm-sp"></span><span class="gm-badge">Signed in · ${esc(role)}</span></div>
+const gmBar = signed => `<div class="gm-bar"><img class="gm-lk" src="brand/fullname-h.webp" alt=""><span class="gm-sp"></span><span class="gm-btn gm-o" data-g="menu">Menu</span><span class="gm-btn gm-y" data-g="console">${signed ? "Console" : "Sign in"}</span></div>`;
+const gmCrumb = (...a) => `<div class="gm-crumb">${a.map((x, i) => i === a.length - 1 ? `<em>${esc(x)}</em>` : `${esc(x)}<i>/</i>`).join("")}</div>`;
+const gmCon = (tab, role) => `${gmBar(1)}${gmCrumb("Home", "Console")}<div class="gm-ch"><b>Console</b><small>${esc(role)}</small></div><div class="gm-wd"><span>Website details</span></div>
   <div class="gm-tabs">${["Welcome", ...tab[0]].map(t => `<span class="gm-tab${t === tab[1] ? " on" : ""}" data-g="t-${t.toLowerCase().replace(/\W+/g, "")}">${esc(t)}</span>`).join("")}</div>`;
+const ZLBL = { SPEA: "South Pacific East Asia Zones", SASIA: "South Asia Zones" };
+// the real home page: lockup, strapline, then the SPEA and SASIA tiles with every CWG and its territories
+const gmHomePg = () => { const cl = cwgList();
+  return `<div class="gm-pg">${gmBar()}<div class="gm-hm"><img src="brand/lockup-v1.webp" alt=""><div><b><strong>Sharing</strong> what works. <strong>Learning</strong> from each other.</b><small>Salvation Army territories and regions across South Pacific and East Asia (SPEA) and South Asia (SASIA), listening to communities and leading change together.</small><span class="gm-acts"><span class="gm-btn gm-k">Meet our Cluster Working Groups</span><span class="gm-btn gm-o">About ASLP</span></span></div></div>
+    <div class="gm-zones">${["SPEA", "SASIA"].map(z => `<div class="gm-zone ${z}"><b>${z}</b><small>${ZLBL[z]}</small>${cl.map((c, i) => zoneOf(c) === z ? `<span class="gm-zc" data-g="zc${i}"><b>${esc(c.replace(/\s+/, ""))}</b><span>${esc(terrsOf(c).map(t => shortName(t.name)).join(", "))}</span></span>` : "").join("")}</div>`).join("")}</div></div>`; };
+// a CWG's own page: banner with its branding and lead, then its territories
+const gmCwgPg = cwg => { const a = ART(cwg), ld = leadOf(cwg) || {}, z = zoneOf(cwg), ts = terrsOf(cwg);
+  return `<div class="gm-pg">${gmBar()}${gmCrumb("Home", "Cluster Working Groups", z === "SASIA" ? "South Asia" : "South Pacific and East Asia", cwg)}
+    <div class="gm-cb ${z}">${a ? `<img src="${a.h}" alt="">` : `<b>${esc(cwg)}</b>`}<span class="gm-lead"><small>CWG lead</small><b>${esc(ld.name || "CWG lead")}</b><small>${esc(ld.title || "")}</small></span></div>
+    <p class="gm-cp">${esc(cwg)} is one of four Cluster Working Groups. Its members meet online through the year and in person every two years to share what works, build their teams' skills and shape their territories' Community Development Strategies.</p>
+    <div class="gm-th"><b>${ts.length} territories and regions</b><span class="gm-seg"><span class="on">Territories</span><span>By thematic area</span><span>By strength</span></span></div>
+    <div class="gm-tl3">${ts.map(t => `<span>${esc(t.name)}</span>`).join("")}</div>
+    <div class="gm-th"><b>Latest from ${esc(cwg)}</b></div><div class="gm-grid3" style="padding-top:.5em">${[["Round the Table", `${cwg} meeting`, "2025-plenary"], ["Passport Stamp", "P2P learning visit", "2025-group-work"], ["Skill Up", "MEAL training", "2018-workshop"]].map(([t, x, ph]) => `<span class="gm-up"><i style="background:url(photos/${ph}.webp)"></i><small>${t}</small><b>${esc(x)}</b></span>`).join("")}</div></div>`; };
+// an ASLP group's own page (ASC, APSG)
+const gmGrpPg = k => { const gi = (data.groups || []).findIndex(g => g.key === k), g = (data.groups || [])[gi] || {}, sh = g.short || k.toUpperCase(), mem = (g.members || []).slice(0, 3);
+  return `<div class="gm-pg">${gmBar()}${gmCrumb("Home", "ASLP Groups", sh)}<div class="gm-gh" style="background:${GBG[Math.max(0, gi) % 4]};${Math.max(0, gi) % 4 === 2 ? "color:#000" : ""}"><b>${esc(sh)}</b><span>${esc(g.name || sh)}</span></div>
+    <div class="gm-g2"><div><h5>About the ${esc(sh)}</h5><p>${esc(String(g.about || g.desc || (k === "asc" ? "The ASLP Steering Committee oversees the programme as a whole, keeps it on track and adjusts plans as the programme learns." : "The APSG guides, supports and quality-assures a coherent, values-based Asia Pacific Community Development Strategy.")).replace(/<[^>]+>/g, "").slice(0, 230))}</p></div>
+    <div class="gm-mem"><b>Members</b>${(mem.length ? mem : [{ name: "Member", groupRole: `${sh} member` }, { name: "Member", groupRole: `${sh} member` }]).map(m => `<span class="gm-person"><i></i><b>${esc(m.name || "Member")}</b><small>${esc(m.groupRole || m.role || `${sh} member`)}</small></span>`).join("")}</div></div></div>`; };
+const GM_MENU = ["Home", "About ASLP", "ASLP Activities", "Cluster Working Groups", "ASLP Groups", "CWG Updates", "Programmatic Updates", "CD Strategies", "Calendar 2027–2028"];
+const gmMenu = () => `<div class="gm-menu gm-pop" data-g="panel">${GM_MENU.map((x, i) => `<span data-g="m${i}">${x}</span>`).join("")}</div>`;
 const gmChips = (list, g) => `<div class="gm-chips">${list.map((x, i) => `<span class="gm-chip" data-g="${g}${i}">${esc(x)}</span>`).join("")}</div>`;
 const GM = {
-  purpose: { url: "/", html: c => `<div class="gm-flow"><div class="gm-col${c.srcs.length > 4 ? " many" : ""}">${c.srcs.map((x, i) => `<span class="gm-node src" data-g="t${i}">${esc(x)}</span>`).join("")}</div>
-      <div class="gm-mid"><span class="gm-hub" data-g="hub"><b>ASLP website</b><small>Updates · Profiles · Activities</small></span><i class="gm-flowline l"><em></em><em></em><em></em></i><i class="gm-flowline r"><em></em><em></em><em></em></i></div>
-      <div class="gm-col">${["Territories and CWGs", "ASC and APSG", "Partners and supporters"].map((x, i) => `<span class="gm-node dst" data-g="s${i}">${x}</span>`).join("")}</div></div>
-      <div class="gm-note gm-pop" data-g="nt">For communication and transparency only. No formal records or sensitive data.</div>`,
-    script: c => [["wait", 300], ...c.srcs.flatMap((x, i) => [["on", `t${i}`], ["wait", c.srcs.length > 4 ? 220 : 350]]), ["wait", 300], ["on", "hub"], ["wait", 600], ["on", "s0"], ["wait", 250], ["on", "s1"], ["wait", 250], ["on", "s2"], ["wait", 500], ["show", "nt"], ["wait", 2400]] },
-  features: { url: "/#/console", html: c => `${gmBar(1)}<div class="gm-h">What you can do</div><div class="gm-feat">${c.feats.map((f, i) => `<span class="gm-ft" data-g="f${i}"><i style="--h:${i * 47}"></i><b>${esc(f)}</b></span>`).join("")}</div>`,
+  purpose: { url: "/", html: c => { const all = [...c.srcs.map(x => [x, 0]), ...c.aud.map(x => [x, 1])], n = all.length;
+      const pos = all.map((_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [50 + 37 * Math.cos(t), 50 + 40 * Math.sin(t)]; });
+      return `<div class="gm-pur"><div class="gm-steps"><span data-g="st0">1 · Territories share</span><span data-g="st1">2 · One open place</span><span data-g="st2">3 · Everyone sees and learns</span></div>
+      <div class="gm-orb" data-g="orb"><svg class="gm-spk" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${pos.map(([x, y]) => `<line x1="50" y1="50" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join("")}</svg>
+      <i class="gm-rip"></i><i class="gm-rip"></i><span class="gm-hw"><span class="gm-hub" data-g="hub"><b>ASLP website</b><small>Updates · Profiles · Activities</small></span></span>
+      ${all.map(([x, a], i) => `<span class="gm-on${a ? " aud" : ""}" data-g="${a ? "a" : "t"}${i}" style="left:${pos[i][0].toFixed(1)}%;top:${pos[i][1].toFixed(1)}%">${esc(x)}<i class="gm-fly" style="--dx:${(50 - pos[i][0]).toFixed(1)}cqw;--dy:${(50 - pos[i][1]).toFixed(1)}cqh"></i></span>`).join("")}</div>
+      <div class="gm-note gm-pop" data-g="nt">For communication and transparency only. No formal records or sensitive data.</div></div>`; },
+    script: c => [["wait", 300], ["on", "st0"], ...c.srcs.flatMap((x, i) => [["on", `t${i}`], ["wait", c.srcs.length > 4 ? 260 : 420]]), ["wait", 700], ["on", "st1"], ["on", "hub"], ["wait", 1100], ["on", "st2"], ["on", "orb"], ["wait", 1600], ["show", "nt"], ["wait", 2600]] },
+  features: { url: "/#/console", html: c => `${gmBar(1)}${gmCrumb("Home", "Console")}<div class="gm-wel"><i><span>Listen. </span><span>Learn. </span><span>Lead.</span></i><b>Hi, ${c.kind === "cwg" ? "Maria" : "Jane"}.</b><small>You're signed in as ${esc(c.role)}. Here's what you can do.</small></div><div class="gm-h">What you can do</div><div class="gm-feat">${c.feats.map((f, i) => `<span class="gm-ft" data-g="f${i}"><i style="--h:${i * 47}"></i><b>${esc(f)}</b></span>`).join("")}</div><div class="gm-tr"><b>New here? Take a test run.</b><small>Each guide walks you through the real screens. Nothing you do in a test run is saved.</small><span class="gm-btn gm-y">Start the full test run</span></div>`,
     script: c => [["wait", 300], ...c.feats.flatMap((f, i) => [["move", `f${i}`], ["on", `f${i}`], ["wait", 350]]), ["wait", 1800]] },
   approve: { url: "/#/console", html: c => `${gmCon([["Updates", "ASLP Groups"], "Updates"], c.role)}
       <div class="gm-ed"><div class="gm-edh"><b>Updates</b><small>Sent in by CWG members</small></div>
@@ -3253,23 +3336,23 @@ const GM = {
       <div class="gm-sheet gm-pop" data-g="sheet"><b>P2P learning visit</b><small>SPEA 2 · sent in by a CWG member</small><span class="gm-ln"></span><span class="gm-ln s"></span><span class="gm-ln"></span><div class="gm-acts"><span class="gm-btn gm-k" data-g="ap">Approve</span><span class="gm-btn gm-o">Edit</span></div></div>
       <div class="gm-toast ok gm-pop" data-g="ok">Approved. It's on the website now.</div>`,
     script: () => [["wait", 400], ["move", "r0"], ["tap", "o0"], ["show", "sheet"], ["wait", 900], ["tap", "ap"], ["hide", "sheet"], ["set", "p0", "Published"], ["on", "p0"], ["show", "ok"], ["wait", 1500]] },
-  home: { url: "/", html: c => `${gmBar()}<div class="gm-hero"><small>Asia-Pacific</small><b>Sharing &amp; Learning Programme</b><span>Listen. Learn. Lead.</span></div>
-      <div class="gm-grid4">${["SPEA 1", "SPEA 2", "SASIA 1", "SASIA 2"].map((x, i) => `<span class="gm-card${x === c.cwg ? " me" : ""}" data-g="c${i}"><b>${x}</b><small>Cluster Working Group</small></span>`).join("")}</div>`,
-    script: c => { const i = ["SPEA 1", "SPEA 2", "SASIA 1", "SASIA 2"].indexOf(c.cwg); return [["wait", 500], ["move", "c0"], ["move", "c1"], ["move", "c2"], ["move", "c3"], ["move", `c${Math.max(0, i)}`], ["on", `c${Math.max(0, i)}`], ["wait", 900]]; } },
-  menu: { url: "/", html: () => `${gmBar()}<div class="gm-hero sm"><b>Sharing &amp; Learning Programme</b></div>
-      <div class="gm-menu gm-pop" data-g="panel">${["Home", "About ASLP", "ASLP Activities", "Cluster Working Groups", "ASLP Groups", "Updates", "CD Strategies", "Calendar 2027–2028"].map((x, i) => `<span data-g="m${i}">${x}</span>`).join("")}</div>`,
-    script: () => [["wait", 400], ["tap", "menu"], ["show", "panel"], ...[0, 2, 3, 5, 6, 7].flatMap(i => [["move", `m${i}`], ["on", `m${i}`], ["wait", 380], ["off", `m${i}`]]), ["wait", 400], ["hide", "panel"]] },
-  cwg: { url: "/#/cwgs", html: c => `${gmBar()}<div class="gm-h">Cluster Working Groups</div>
+  cover: { url: "/", html: c => `<div class="gm-pane pg show" data-g="p0">${gmHomePg()}</div><div class="gm-pane pg" data-g="p1">${c.kind === "cwg" ? gmCwgPg(c.cwg) : gmGrpPg(c.kind)}</div>${c.kind === "cwg" ? "" : gmMenu()}`,
+    script: c => { if (c.kind !== "cwg") return [["wait", 1200], ["tap", "menu"], ["show", "panel"], ["move", "m3"], ["on", "m3"], ["wait", 250], ["off", "m3"], ["tap", "m4"], ["on", "m4"], ["wait", 200], ["hide", "panel"], ["url", `/#/group/${c.kind}`], ["pane", "p", 1], ["wait", 3800]];
+      const i = Math.max(0, cwgList().indexOf(c.cwg)); return [["wait", 1200], ["move", `zc${i}`], ["on", `zc${i}`], ["wait", 350], ["tap", `zc${i}`], ["url", `/#/cwg/${cwgSlug(c.cwg)}`], ["pane", "p", 1], ["wait", 3800]]; } },
+  home: { url: "/", html: () => gmHomePg(), script: () => [["wait", 500], ...cwgList().flatMap((x, i) => [["move", `zc${i}`], ["on", `zc${i}`], ["wait", 400], ["off", `zc${i}`]]), ["wait", 900]] },
+  menu: { url: "/", html: () => `${gmHomePg()}${gmMenu()}`,
+    script: () => [["wait", 400], ["tap", "menu"], ["show", "panel"], ...[0, 2, 3, 4, 5, 7, 8].flatMap(i => [["move", `m${i}`], ["on", `m${i}`], ["wait", 380], ["off", `m${i}`]]), ["wait", 400], ["hide", "panel"]] },
+  cwg: { url: "/#/cwgs", html: c => `<div class="gm-pg">${gmBar()}${gmCrumb("Home", "Cluster Working Groups")}<div class="gm-ch"><b>Cluster Working Groups</b></div>
       <div class="gm-seg">${["By CWG", "By thematic area", "By strength", "By technical support"].map((x, i) => `<span data-g="v${i}"${i ? "" : ' class="on"'}>${x}</span>`).join("")}</div>
-      <div class="gm-pane show" data-g="p0"><div class="gm-grid2">${[c.cwg, "SPEA 2", "SASIA 1", "SASIA 2"].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).map(x => `<span class="gm-card"><b>${esc(x)}</b><small>${esc(c.terrNames(x).join(", ") || "Territories")}</small></span>`).join("")}</div></div>
-      <div class="gm-pane" data-g="p1"><div class="gm-grid2">${["WASH", "Livelihoods", "Health", "Education"].map(x => `<span class="gm-card ic"><i class="gm-ico"></i><b>${x}</b><small>4 places</small></span>`).join("")}</div></div>
-      <div class="gm-pane" data-g="p2"><div class="gm-grid2">${["Community-led approaches", "Faith and integrated mission", "Technical expertise", "Committed people and leadership"].map(x => `<span class="gm-card ic"><i class="gm-ico y"></i><b>${x}</b><small>3 places</small></span>`).join("")}</div></div>
-      <div class="gm-pane" data-g="p3"><div class="gm-grid2">${["Disasters and emergencies", "Safeguarding and protection"].map(x => `<span class="gm-card"><b>${x}</b><small>The territories that offer it, each in their own words</small></span>`).join("")}</div></div>`,
+      <div class="gm-pane show" data-g="p0"><div class="gm-grid2">${cwgList().slice(0, 4).map(x => `<span class="gm-card">${ART(x) ? `<img src="${ART(x).h}" alt="" style="height:2.3em;width:auto;justify-self:start">` : `<b>${esc(x)}</b>`}<small>${esc(c.terrNames(x).join(", ") || "Territories")}</small></span>`).join("")}</div></div>
+      <div class="gm-pane" data-g="p1"><div class="gm-grid2">${["WASH", "Livelihoods", "Health", "Education", "Disasters", "Gender"].map(x => `<span class="gm-card ic"><i class="gm-ico"></i><b>${x}</b><small>4 places</small></span>`).join("")}</div></div>
+      <div class="gm-pane" data-g="p2"><div class="gm-grid2">${["Community-led approaches", "Faith and integrated mission", "Technical expertise", "Committed people and leadership", "Partnerships", "Learning culture"].map(x => `<span class="gm-card ic"><i class="gm-ico y"></i><b>${x}</b><small>3 places</small></span>`).join("")}</div></div>
+      <div class="gm-pane" data-g="p3"><div class="gm-grid2">${["Disasters and emergencies", "Safeguarding and protection", "MEAL", "Livelihoods and savings groups"].map(x => `<span class="gm-card"><b>${x}</b><small>The territories that offer it, each in their own words</small></span>`).join("")}</div></div></div>`,
     script: () => [["wait", 500], ...[1, 2, 3, 0].flatMap(i => [["tap", `v${i}`], ["seg", "v", i], ["pane", "p", i], ["wait", 1300]])] },
-  signin: { url: "/#/console", html: c => `${gmBar()}<div class="gm-sign gm-pop" data-g="box"><b>Sign in</b><small>Use your email and ${esc(c.pinWord)}</small>
-      <label>Email<span class="gm-in" data-g="em"></span></label><label>PIN<span class="gm-in" data-g="pin"></span></label><span class="gm-btn gm-k" data-g="go">Sign in</span></div>
+  signin: { url: "/#/console", html: c => `${gmHomePg()}<div class="gm-sign gm-pop" data-g="box"><b>Sign in</b><small>Use your email and ${esc(c.pinWord)}</small>
+      <label>Email<span class="gm-in" data-g="em"></span></label><label>PIN (6 numbers)<span class="gm-dg">${[0, 1, 2, 3, 4, 5].map(i => `<span class="gm-in" data-g="d${i}"></span>`).join("")}</span></label><small class="gm-auto">Signs you in as soon as the 6th number is in.</small></div>
       <div class="gm-toast gm-pop" data-g="ok">Signed in · ${esc(c.role)}</div>`,
-    script: c => [["wait", 400], ["tap", "console"], ["show", "box"], ["tap", "em"], ["type", "em", c.email], ["tap", "pin"], ["type", "pin", "••••••"], ["tap", "go"], ["hide", "box"], ["show", "ok"], ["wait", 1400]] },
+    script: c => [["wait", 400], ["tap", "console"], ["show", "box"], ["tap", "em"], ["type", "em", c.email], ["tap", "d0"], ...[0, 1, 2, 3, 4, 5].flatMap(i => [["set", `d${i}`, "•"], ["wait", 230]]), ["wait", 350], ["hide", "box"], ["show", "ok"], ["wait", 1600]] },
   profile: { url: "/#/console", html: c => `${gmCon([["Territory profiles", "CD Strategies"], "Welcome"], c.role)}
       <div class="gm-ed"><div class="gm-edh"><b>${esc(c.terr)}</b><small>Territory profile</small></div>
       <label>Where we work<span class="gm-in tall" data-g="where"></span></label>
@@ -3284,7 +3367,9 @@ const GM = {
     script: () => [["wait", 400], ["tap", "n1"], ["type", "n1", "Maria Santos"], ["tap", "e1"], ["type", "e1", "maria@salvationarmy.org"], ["tap", "k1"], ["on", "k1"], ["show", "pp1"],
       ["tap", "n2"], ["type", "n2", "John Reyes"], ["tap", "e2"], ["type", "e2", "john@salvationarmy.org"], ["show", "pp2"], ["wait", 1400]] },
   draft: { url: "/#/console", html: c => `${gmCon([["Territory profiles", "CD Strategies"], "Territory profiles"], c.role)}
-      <div class="gm-ed"><div class="gm-edh"><b>${esc(c.terr)}</b><small>Territory profile</small></div><span class="gm-in tall filled">Community programmes in 6 provinces…</span>
+      <div class="gm-ed"><div class="gm-edh"><b>${esc(c.terr)}</b><small>Territory profile</small></div><label>Where we work<span class="gm-in tall filled">Community programmes in 6 provinces, with corps and community centres.</span></label>
+      <label>Thematic areas<div class="gm-chips">${["WASH", "Health", "Education", "Livelihoods"].map((x, i) => `<span class="gm-chip${i % 3 ? "" : " on"}">${x}</span>`).join("")}</div></label>
+      <label>Technical support we can offer<span class="gm-in filled">Disaster preparedness and response</span></label>
       <div class="gm-acts"><span class="gm-btn gm-o" data-g="sd">Save draft</span><span class="gm-btn gm-o" data-g="pv">Preview</span><span class="gm-btn gm-k" data-g="pb">Publish</span></div></div>
       <div class="gm-toast gm-pop" data-g="t1">Draft saved. Only editors can see it.</div>
       <div class="gm-sheet gm-pop" data-g="sheet"><b>${esc(c.terr)}</b><small>Preview: how everyone will see it</small><span class="gm-ln"></span><span class="gm-ln s"></span><span class="gm-ln"></span><span class="gm-btn gm-o" data-g="cl">Close preview</span></div>
@@ -3293,27 +3378,28 @@ const GM = {
   cds: { url: "/cd-strategy/", html: c => `<div class="gm-bar"><span class="gm-logo"><b>CD Strategies</b><small>ASLP</small></span><span class="gm-sp"></span><span class="gm-badge">Signed in · ${esc(c.role)}</span></div>
       <div class="gm-h">Community development strategies</div>
       <div class="gm-trow"><b>${esc(c.terr)}</b><span class="gm-pill" data-g="pill">Drafting</span><span class="gm-btn gm-o" data-g="up">Update</span></div>
+      ${terrs().map(t => shortName(t.name)).slice(0, 5).map((t, i) => `<div class="gm-trow" style="opacity:.75"><b>${esc(t)}</b><span class="gm-pill${i % 2 ? "" : " on"}">${["Being implemented", "Consulting", "Approved", "Drafting"][i % 4]}</span></div>`).join("")}
       <div class="gm-sheet gm-pop" data-g="sheet"><b>Update ${esc(c.terr)}</b><label>Status<span class="gm-in" data-g="stt">Drafting</span></label>
         <div class="gm-opts gm-pop" data-g="opts"><span data-g="o1">Consulting</span><span data-g="o2">Approved</span><span data-g="o3">Being implemented</span></div>
         <label>Progress<span class="gm-in" data-g="prog"></span></label><span class="gm-btn gm-k" data-g="sv">Save</span></div>`,
     script: () => [["wait", 400], ["tap", "up"], ["show", "sheet"], ["tap", "stt"], ["show", "opts"], ["tap", "o2"], ["set", "stt", "Approved"], ["hide", "opts"], ["tap", "prog"], ["type", "prog", "Approved by the territorial leaders in October."], ["tap", "sv"], ["hide", "sheet"], ["set", "pill", "Approved"], ["on", "pill"], ["wait", 1500]] },
-  cal: { url: "/Calendar-2027-2028/", html: c => `<div class="gm-bar"><span class="gm-logo"><b>Calendar</b><small>2027–2028</small></span><span class="gm-sp"></span><span class="gm-badge">Signed in · ${esc(c.role)}</span></div>
-      <div class="gm-cal">${["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<span class="gm-dh">${d}</span>`).join("")}${Array.from({ length: 15 }, (_, i) => `<span class="gm-day"><small>${i + 8}</small>${i === 3 ? `<i class="gm-ev me" data-g="ev">${esc(c.cwg)} meeting</i>` : i === 8 ? `<i class="gm-ev a">ASC</i>` : i === 11 ? `<i class="gm-ev b">APSG</i>` : ""}</span>`).join("")}</div>
+  cal: { url: "/Calendar-2027-2028/", html: c => `<div class="gm-pg"><div class="gm-bar"><span class="gm-logo"><b>Calendar</b><small>2027–2028</small></span><span class="gm-sp"></span><span class="gm-badge">Signed in · ${esc(c.role)}</span></div>
+      <div class="gm-ch" style="padding-top:.5em"><b>February 2027</b></div><div class="gm-cal">${["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<span class="gm-dh">${d}</span>`).join("")}${Array.from({ length: 20 }, (_, i) => `<span class="gm-day"><small>${i + 8}</small>${i === 3 ? `<i class="gm-ev me" data-g="ev">${esc(c.cwg)} meeting</i>` : i === 8 ? `<i class="gm-ev a">ASC</i>` : i === 11 ? `<i class="gm-ev b">APSG</i>` : ""}</span>`).join("")}</div></div>
       <div class="gm-sheet gm-pop" data-g="sheet"><b>${esc(c.cwg)} meeting</b><small>11 February 2027 · Online</small><span class="gm-ln"></span><span class="gm-ln s"></span><span class="gm-btn gm-o" data-g="sg">${esc(c.calAct)}</span></div>
       <div class="gm-toast ok gm-pop" data-g="ok">${esc(c.calDone)}</div>`,
     script: () => [["wait", 400], ["tap", "ev"], ["show", "sheet"], ["wait", 900], ["tap", "sg"], ["hide", "sheet"], ["show", "ok"], ["wait", 1500]] },
-  fund: { url: "/#/activities", html: c => `${gmBar(1)}<div class="gm-h">ASLP Activities</div><div class="gm-fund">${FUND.map((f, i) => `<span class="gm-fd${c.fundHi === i ? " hi" : ""}" data-g="f${i}"><b>${esc(f[0])}</b><small>Funding for territories</small></span>`).join("")}</div>
+  fund: { url: "/#/activities", html: c => `${gmBar(1)}${gmCrumb("Home", "ASLP Activities")}<div class="gm-ch"><b>ASLP Activities</b></div><p class="gm-cp" style="padding:0 1.8em .5em">What the ASLP does with territories, and the activities it can fund for them.</p><div class="gm-fund">${FUND.map((f, i) => `<span class="gm-fd${c.fundHi === i ? " hi" : ""}" data-g="f${i}"><b>${esc(f[0])}</b><small class="d">${esc(String(f[1]).replace(/<[^>]+>/g, "").slice(0, 70))}…</small><small>Funding for territories</small></span>`).join("")}</div>
       <div class="gm-sheet gm-pop" data-g="sheet"><b data-g="ft">${esc(FUND[c.fundHi || 0][0])}</b><small>${esc(String(FUND[c.fundHi || 0][1]).slice(0, 110))}…</small><span class="gm-btn gm-y" data-g="ask">Interested? ${esc(c.fundAsk)}</span></div>`,
     script: c => [["wait", 400], ...[0, 3, 4].map(i => ["move", `f${i}`]), ["tap", `f${c.fundHi || 0}`], ["show", "sheet"], ["move", "ask"], ["on", "ask"], ["wait", 1500]] },
-  updates: { url: "/#/updates", html: c => `${gmBar(1)}<div class="gm-h">CWG Updates</div><div class="gm-seg">${[c.cwg, "All CWGs"].map((x, i) => `<span${i ? "" : ' class="on"'}>${esc(x)}</span>`).join("")}</div>
-      <div class="gm-grid3">${[["Passport Stamp", "P2P learning visit"], ["Round the Table", `${c.cwg} meeting, February`], ["Skill Up", "MEAL training"]].map(([t, x], i) => `<span class="gm-up" data-g="u${i}"><i></i><small>${esc(t)}</small><b>${esc(x)}</b></span>`).join("")}</div>
+  updates: { url: "/#/updates", html: c => `${gmBar(1)}${gmCrumb("Home", "CWG Updates")}<div class="gm-ch"><b>CWG Updates</b></div><div class="gm-seg">${[c.cwg, "All CWGs"].map((x, i) => `<span${i ? "" : ' class="on"'}>${esc(x)}</span>`).join("")}</div>
+      <div class="gm-grid3">${[["Passport Stamp", "P2P learning visit", "2025-group-work"], ["Round the Table", `${c.cwg} meeting, February`, "2025-plenary"], ["Skill Up", "MEAL training", "2018-workshop"], ["Field Notes", "Visit to a savings group", "2016-myanmar"], ["Workshop", "Planning for 2027", "2025-presentation"], ["Spotlight", "A community's story", "2022-group"]].map(([t, x, ph], i) => `<span class="gm-up" data-g="u${i}"><i style="background:url(photos/${ph}.webp)"></i><small>${esc(t)}</small><b>${esc(x)}</b></span>`).join("")}</div>
       <div class="gm-toast gm-pop" data-g="tip">Have news or photos? Send them to your CWG lead.</div>`,
-    script: () => [["wait", 400], ["move", "u0"], ["on", "u0"], ["wait", 500], ["off", "u0"], ["move", "u1"], ["on", "u1"], ["wait", 500], ["off", "u1"], ["move", "u2"], ["on", "u2"], ["show", "tip"], ["wait", 1700]] },
-  help: { url: "/", html: c => `${gmBar(1)}<div class="gm-help"><span class="gm-person big"><i></i><b>${esc(c.leadName)}</b><small>${esc(c.leadTitle)}</small></span>
-      <ul><li data-g="h0">Can't sign in? Check the email you use is the one registered.</li><li data-g="h1">Forgot the PIN? Ask ${esc(c.leadFirst)}.</li><li data-g="h2">Something looks wrong? Tell ${esc(c.leadFirst)}.</li></ul></div>`,
-    script: () => [["wait", 400], ["on", "h0"], ["wait", 700], ["on", "h1"], ["wait", 700], ["on", "h2"], ["wait", 1600]] },
+    script: () => [["wait", 400], ["move", "u0"], ["on", "u0"], ["wait", 500], ["off", "u0"], ["move", "u1"], ["on", "u1"], ["wait", 500], ["off", "u1"], ["move", "u2"], ["on", "u2"], ["wait", 500], ["off", "u2"], ["move", "u4"], ["on", "u4"], ["show", "tip"], ["wait", 1700]] },
+  help: { url: "/", html: c => `${c.kind === "cwg" ? gmCwgPg(c.cwg).replace(/<p class="gm-cp">[\s\S]*$/, "") : gmGrpPg(c.kind).replace(/<div class="gm-g2">[\s\S]*$/, "")}<div class="gm-help">${c.kind === "cwg" ? "" : `<span class="gm-person big"><i></i><b>${esc(c.leadName)}</b><small>${esc(c.leadTitle)}</small></span>`}
+      <b style="font-size:1.05em">Need help?</b><ul><li data-g="h0">Can't sign in? Check the email you use is the one registered.</li><li data-g="h1">Forgot the PIN? Ask ${esc(c.leadFirst)}.</li><li data-g="h2">Something looks wrong? Tell ${esc(c.leadFirst)}.</li><li data-g="h3">5 wrong PINs lock it for 30 minutes. The message tells you whom to contact.</li></ul><div class="gm-links"><span>Sign in</span><span>Set up your PIN</span><span>${c.kind === "cwg" ? `${esc(c.cwg)} page` : `${esc(c.grp)} page`}</span></div></div><div class="gm-foot">${["About ASLP", "ASLP Activities", "Cluster Working Groups", "ASLP Groups", "CWG Updates", "Calendar 2027–2028"].map(x => `<span>${x}</span>`).join("")}</div>`,
+    script: () => [["wait", 400], ["on", "h0"], ["wait", 700], ["on", "h1"], ["wait", 700], ["on", "h2"], ["wait", 700], ["on", "h3"], ["wait", 1600]] },
   group: { url: "/#/console", html: c => `${gmCon([["Updates", "ASLP Groups"], "Welcome"], c.role)}
-      <div class="gm-ed"><div class="gm-edh"><b>${esc(c.grp)}</b><small>${esc(c.grpFull)}</small></div><label>About the group<span class="gm-in tall" data-g="ab"></span></label>
+      <div class="gm-ed"><div class="gm-edh"><b>${esc(c.grp)}</b><small>${esc(c.grpFull)}</small></div><label>About the group<span class="gm-in tall" data-g="ab"></span></label><label>Purpose<span class="gm-in filled">To guide, support and quality-assure the Asia Pacific Community Development Strategy.</span></label>
       ${c.grpPeople.map(([n, r], i) => `<div class="gm-row3"><span class="gm-in filled">${esc(n)}</span><span class="gm-in filled">${esc(r)}</span><span class="gm-tick on">Listed</span></div>`).join("")}
       <div class="gm-row3 gm-pop" data-g="nr"><span class="gm-in" data-g="nn"></span><span class="gm-in" data-g="nrl"></span><span class="gm-tick on">Listed</span></div>
       <div class="gm-acts"><span class="gm-btn gm-o" data-g="add">+ Add a member</span><span class="gm-btn gm-k" data-g="sv">Save</span></div></div><div class="gm-toast ok gm-pop" data-g="ok">Saved. The ${esc(c.grp)} page is updated.</div>`,
@@ -3321,16 +3407,18 @@ const GM = {
   post: { url: "/#/console", html: c => `${gmCon([["Updates", "ASLP Groups"], "Updates"], c.role)}
       <div class="gm-ed"><span class="gm-btn gm-k" data-g="new">Post an update</span>
       <div class="gm-pop" data-g="kinds"><div class="gm-seg">${["Write a post", "Write an article", "Upload a PDF", "Upload a PowerPoint"].map((x, i) => `<span data-g="k${i}">${x}</span>`).join("")}</div>
-      <div class="gm-grid4">${[["Quick Note", "A short post"], ["Megaphone", "Announcements"], ["General article", "Free layout"], ["Activity article", `An ${esc(c.grp)} activity`]].map(([t, d], i) => `<span class="gm-card tp" data-g="tp${i}"><i class="gm-thumb"></i><b>${t}</b><small>${d}</small></span>`).join("")}</div></div></div>`,
+      <div class="gm-grid4">${[["Quick Note", "A short post"], ["Megaphone", "Announcements"], ["General article", "Free layout"], ["Activity article", `An ${esc(c.grp)} activity`]].map(([t, d], i) => `<span class="gm-card tp" data-g="tp${i}"><i class="gm-thumb"></i><b>${t}</b><small>${d}</small></span>`).join("")}</div></div>
+      <div class="gm-edh" style="margin-top:.3em"><b>Your updates</b></div>${[[`${c.grp} planning meeting`, "Published"], ["Visit to a savings group", "Published"]].map(([x, st]) => `<div class="gm-trow" style="margin:0"><b>${esc(x)}</b><span class="gm-pill on">${st}</span></div>`).join("")}</div>`,
     script: () => [["wait", 400], ["tap", "new"], ["show", "kinds"], ["tap", "k0"], ["seg", "k", 0], ["move", "tp0"], ["move", "tp1"], ["tap", "k1"], ["seg", "k", 1], ["move", "tp2"], ["tap", "tp3"], ["on", "tp3"], ["wait", 1300]] },
   postfill: { url: "/#/console", html: c => `<div class="gm-art"><div class="gm-arth"><b>ASLP</b><span>${esc(c.grp)}</span></div><span class="gm-badge2">Activity</span>
       <label>Title<span class="gm-in big" data-g="ti"></span></label><label>Introduction<small class="gm-ex">Example: ${esc(c.pfEx)}</small><span class="gm-in" data-g="in"></span></label>
-      <div class="gm-ph" data-g="ph"><span data-g="phb">+ Add a photo</span></div>
+      <label>What happened<small class="gm-ex">Example: Who took part, what you did and what you learned.</small><span class="gm-in tall filled">Leaders from four territories shared their plans for 2027…</span></label>
+      <div class="gm-ph2"><div class="gm-ph" data-g="ph"><span data-g="phb">+ Add a photo</span></div><div class="gm-ph">+ Add a photo</div></div>
       <div class="gm-acts"><span class="gm-btn gm-o" data-g="ck">Check my writing</span><span class="gm-btn gm-k" data-g="pb">Publish the update</span></div></div>
       <div class="gm-toast gm-pop" data-g="wc">No suggestions. Your writing reads well.</div><div class="gm-toast ok gm-pop" data-g="ok">Published in Programmatic Updates · ${esc(c.grp)}</div>`,
     script: c => [["wait", 400], ["tap", "ti"], ["type", "ti", c.pfTitle], ["tap", "in"], ["type", "in", c.pfEx], ["tap", "phb"], ["on", "ph"], ["wait", 700], ["tap", "ck"], ["show", "wc"], ["wait", 1000], ["hide", "wc"], ["tap", "pb"], ["show", "ok"], ["wait", 1500]] },
-  calapsg: { url: "/Calendar-2027-2028/", html: c => `<div class="gm-bar"><span class="gm-logo"><b>Calendar</b><small>2027–2028</small></span><span class="gm-sp"></span><span class="gm-btn gm-k" data-g="add">+ Add an entry</span></div>
-      <div class="gm-cal">${["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<span class="gm-dh">${d}</span>`).join("")}${Array.from({ length: 15 }, (_, i) => `<span class="gm-day"><small>${i + 8}</small>${i === 2 ? `<i class="gm-ev a" data-g="sp">SPEA 1 workshop</i>` : i === 9 ? `<i class="gm-ev b gm-pop" data-g="new">${esc(c.grp)} meeting</i>` : ""}</span>`).join("")}</div>
+  calapsg: { url: "/Calendar-2027-2028/", html: c => `<div class="gm-pg"><div class="gm-bar"><span class="gm-logo"><b>Calendar</b><small>2027–2028</small></span><span class="gm-sp"></span><span class="gm-btn gm-k" data-g="add">+ Add an entry</span></div>
+      <div class="gm-ch" style="padding-top:.5em"><b>February 2027</b></div><div class="gm-cal">${["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<span class="gm-dh">${d}</span>`).join("")}${Array.from({ length: 20 }, (_, i) => `<span class="gm-day"><small>${i + 8}</small>${i === 2 ? `<i class="gm-ev a" data-g="sp">SPEA 1 workshop</i>` : i === 9 ? `<i class="gm-ev b gm-pop" data-g="new">${esc(c.grp)} meeting</i>` : ""}</span>`).join("")}</div></div>
       <div class="gm-sheet gm-pop" data-g="sheet"><b>New entry</b><label>Title<span class="gm-in" data-g="ti"></span></label><span class="gm-btn gm-k" data-g="sv">Save</span></div>
       <div class="gm-toast ok gm-pop" data-g="ok">${esc(c.calLink)}</div>`,
     script: c => [["wait", 400], ["tap", "add"], ["show", "sheet"], ["tap", "ti"], ["type", "ti", `${c.grp} meeting`], ["tap", "sv"], ["hide", "sheet"], ["show", "new"], ["wait", 700], ["tap", "sp"], ["show", "ok"], ["wait", 1500]] }
@@ -3346,7 +3434,7 @@ function guideSlides(kind, c) {
   const W = "What's on the website", menu = ["menu", W, ["<b>Home</b>: what the ASLP is and the latest news", "<b>Cluster Working Groups</b>: every CWG and its territories", "<b>Updates</b>: news from CWGs and the ASLP groups", "<b>ASLP Activities</b>, <b>CD Strategies</b> and the <b>Calendar</b>"],
     "Anyone can look around without signing in. Point out the Menu button at the top of every page.", ["Open the website", "#/"]];
   if (kind === "asc") return [
-    ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Approving updates", "Posting ASC updates", "The ASC page and the Calendar", "Following CWGs and territories"], "Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.", null],
+    ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Approving updates", "Posting ASC updates", "The ASC page and the Calendar", "Following CWGs and territories"], "Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.", null],
     why, can, menu,
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and <b>your own PIN</b>", "First time? Choose <b>Set up your PIN</b>; an admin approves it", "Your email must be listed on the ASC page"], "Each ASC member has their own PIN; there is no shared ASC PIN.", ["Sign in", "#/console"]],
     ["approve", "Approving updates", ["Updates that CWG members send in wait for approval", "In <b>Updates</b> they show as <b>Waiting for approval</b>", "Select <b>View</b> or <b>Edit</b> to check it", "Then <b>Approve</b>: it goes live straight away"], "Any ASC member or admin can approve. Agree among yourselves who checks them each week.", ["Open the console", "#/console"]],
@@ -3358,7 +3446,7 @@ function guideSlides(kind, c) {
     ["fund", "Funding for territories", ["Six activities the ASLP can fund", "All or part of the cost, depending on each plan", "Territories ask their CWG lead, or the APSG for MEAL", "Shown on ASLP Activities and every CWG page"], "Encourage CWG leads to help each territory plan at least one activity for 2027.", ["Open ASLP Activities", "#/activities"]],
     ["help", "Need help?", ["Ask the ASLP admins", "Can't sign in? Check your email is on the ASC page", "Forgot your PIN? An admin resets it; then set up a new one"], "Close by asking each ASC member to sign in once this week.", null]];
   if (kind === "apsg") return [
-    ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "The APSG page", "Posting APSG updates", "The Calendar", "Supporting territories with MEAL"], "Welcome everyone. This takes about 15 minutes; we'll try each part together afterwards.", null],
+    ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "The APSG page", "Posting APSG updates", "The Calendar", "Supporting territories with MEAL"], "Welcome everyone. This takes about 15 minutes; we'll try each part together afterwards.", null],
     why, can, menu,
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and the <b>APSG PIN</b>", "Your email must be listed on the APSG page", "You can change APSG things only"], `Share the APSG PIN privately, not in the meeting chat. If you change the PIN, the old one stops working.`, ["Sign in", "#/console"]],
     ["group", "The APSG page", ["In the console, open <b>ASLP Groups</b>", "Update what the APSG does", "Add or update members and their roles", "Select <b>Save</b>: it's live straight away"], "Members' emails don't show on the website; they only let people sign in.", ["See the APSG page", "#/group/apsg"]],
@@ -3368,10 +3456,10 @@ function guideSlides(kind, c) {
     ["fund", "Supporting territories with MEAL", ["Territories can get ASLP funding for six activities", "<b>MEAL</b> is set up in collaboration with the APSG", "Territories will contact you to plan it", "Use territory profiles and CD Strategies to prepare"], "Show the Funding for territories section on ASLP Activities.", ["Open ASLP Activities", "#/activities"]],
     ["help", "Need help?", [`Ask ${esc(c.leadName)}, ${esc(c.leadTitle)}`, "Can't sign in? Check your email is on the APSG page", "Forgot the PIN? Ask the APSG lead"], "Close by asking each member to sign in once this week.", null]];
   return [
-    ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Your territory's profile", "CD Strategies and the Calendar", "Funding for your territory"], `Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.`, null],
+    ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Your territory's profile", "CD Strategies and the Calendar", "Funding for your territory"], `Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.`, null],
     why, can, menu,
     ["cwg", `Your CWG and others`, ["Every CWG, with its territories, commands and regions", "Group them by <b>thematic area</b>, <b>strength</b> or <b>technical support</b>", "Find who works on the same things", "Open any territory to see its profile and contacts"], `Use "By technical support" to show who can help with what: territories write it in their profiles.`, ["Open the CWGs page", "#/cwgs"]],
-    ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", `Use your email and the <b>${esc(c.cwg)} PIN</b>`, "Your email must be registered for your territory", "You see and edit your own territory only"], `Share the ${c.cwg} PIN privately after the meeting. If you change it, the old one stops working, so share the new one.`, ["Sign in", "#/console"]],
+    ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", `Use your email and the <b>${esc(c.cwg)} PIN</b> (6 numbers)`, "It signs you in as soon as the 6th number is in", "Your email must be registered for your territory", "You see and edit your own territory only"], `Share the ${c.cwg} PIN privately after the meeting. If you change it, the old one stops working, so share the new one.`, ["Sign in", "#/console"]],
     ["profile", "Your territory's profile", ["In the console, open <b>Territory profiles</b>", "Where you work, thematic areas and strengths", "The technical support you can offer others", "This is how other territories find you"], "Ask everyone to check their profile before the next CWG meeting.", ["Sign in to edit", "#/console"]],
     ["contacts", "Contact persons", ["Up to 2 per territory", "Name, title and email", "Tick <b>CWG member</b> for CWG members", "They show on your profile"], "CWG members are added as contact persons automatically; contact persons can still be changed.", null],
     ["draft", "Save, preview, publish", ["<b>Save draft</b> when it isn't finished yet", "<b>Preview</b> to see it as everyone will", "<b>Publish</b> when it's ready", "You can come back and change it any time"], "Drafts are only seen by editors, so it's safe to save as you go.", null],
@@ -3386,7 +3474,7 @@ function guideCtx(kind, cwg) {
   const ld = kind === "cwg" ? leadOf(cwg) || {} : kind === "apsg" ? mem.find(m => /lead/i.test(m.groupRole || "")) || {} : {};
   const name = ld.name || (kind === "apsg" ? "the APSG lead" : kind === "asc" ? "the ASLP admins" : "your CWG lead"), terr = kind === "cwg" ? "Your territory" : "";
   const gs = grpK ? (grpOf(grpK) || {}).short || grpK.toUpperCase() : "";
-  return { kind, cwg: kind === "cwg" ? cwg : gs, terr, role: kind === "cwg" ? `${cwg} CWG member` : `${gs} member`, pinWord: kind === "apsg" ? "the APSG PIN" : kind === "asc" ? "your own PIN" : `the ${cwg} PIN`,
+  return { kind, cwg: kind === "cwg" ? cwg : gs, terr, role: kind === "cwg" ? `${cwg} CWG member` : `${gs} member`, pinWord: kind === "apsg" ? "the APSG PIN" : kind === "asc" ? "your own PIN" : `the ${cwg} PIN`, aud: kind === "apsg" ? ["ASC", "Partners and supporters"] : kind === "asc" ? ["ASC members", "Partners and supporters"] : ["Other CWGs", "ASC and APSG", "Partners and supporters"],
     email: kind === "cwg" ? "maria@salvationarmy.org" : "jane@salvationarmy.org", leadName: name,
     leadFirst: ld.name ? (ld.name.replace(/^((Lt|Lieut|Capt|Cpt|Maj|Major|Col|Lt-Col|Lt\. Col|Comm|Commissioner|Colonel|Captain|Lieutenant|Envoy|Mr|Mrs|Ms|Miss|Dr|Sr|Br)\.?\s+)+/i, "").split(" ")[0] || ld.name) : name,
     leadTitle: ld.groupRole || ld.title || (kind === "apsg" ? "APSG lead" : kind === "asc" ? "ASLP admins" : "CWG lead"), fundHi: kind === "apsg" ? 1 : 4, fundAsk: kind === "apsg" ? "Contact the APSG" : "Contact your CWG lead",
@@ -3395,7 +3483,7 @@ function guideCtx(kind, cwg) {
     grpAbout: kind === "asc" ? "The ASC steers the ASLP and its yearly activity plan." : "The APSG supports territories with MEAL and programme quality.",
     pfTitle: kind === "asc" ? "ASC Year End Meeting 2026" : "APSG planning workshop", pfEx: kind === "asc" ? "The ASC met in Kuala Lumpur to review 2026 and agree the 2027 plan." : "The APSG met in Bangkok to plan MEAL support with territories.",
     calLink: kind === "asc" ? "ASC meeting added. Every CWG can see it." : "APSG linked to the SPEA 1 workshop",
-    srcs: kind === "apsg" ? ["APSG members", "Territories", "CWG leads"] : kind === "asc" ? ["Territories", "CWGs", "ASC and APSG"] : placesIn([cwg]).map(x => x.name),
+    srcs: kind === "apsg" ? ["APSG members", "Territories", "CWG leads"] : kind === "asc" ? ["Territories", "CWGs", "APSG"] : placesIn([cwg]).map(x => x.name),
     feats: kind === "apsg" ? ["Post APSG updates", "Keep the APSG page current", "Add APSG meetings to the Calendar", "Support territories with MEAL", "See every CWG and territory", "Find who offers what support"]
       : kind === "asc" ? ["Approve updates from CWGs", "Post ASC and APSG updates", "Keep the ASC page current", "Add and change Calendar entries", "Follow every CWG and territory", "See funding for territories"]
       : ["Update your territory's profile", "Show your strengths and support", "Find territories to learn from", "Update your CD Strategy", "See your CWG's Calendar", "Ask about funding"],
@@ -3411,6 +3499,7 @@ async function gmPlay(host, sc, ctx, tok) {
     const act = { show: k => el(k) && el(k).classList.add("show"), hide: k => el(k) && el(k).classList.remove("show"), on: k => el(k) && el(k).classList.add("on"), off: k => el(k) && el(k).classList.remove("on"),
       set: (k, t) => { if (el(k)) el(k).textContent = t; }, tabon: k => { scr.querySelectorAll(".gm-tab").forEach(x => x.classList.toggle("on", x === el(k))); },
       seg: (p, i) => { scr.querySelectorAll(`[data-g^="${p}"]`).forEach(x => { if (/^[a-z]+\d+$/.test(x.dataset.g) && x.dataset.g.replace(/\d+$/, "") === p) x.classList.toggle("on", x.dataset.g === p + i); }); },
+      url: t => { const u = host.querySelector(".gm-url"); if (u) u.textContent = "asia-sharing-and-learning-programme.github.io" + t; },
       pane: (p, i) => { scr.querySelectorAll(".gm-pane").forEach(x => x.classList.toggle("show", x.dataset.g === p + i)); } };
     const steps = sc.script(ctx);
     if (reduce) { steps.forEach(([s, a, b]) => { if (s === "type") act.set(a, (el(a) ? el(a).textContent : "") + b); else if (act[s]) act[s](a, b); }); cur.hidden = true; return; }
