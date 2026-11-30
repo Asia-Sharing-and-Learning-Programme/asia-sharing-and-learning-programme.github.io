@@ -1488,6 +1488,7 @@
   .mini-cds { display: grid; gap: 8px; margin-top: var(--g4); }
   .mini-cdr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; }
   a.mini-cdr:hover { border-color: var(--ink-3); } .mini-cdr .nm { font-weight: 750; } .mini-cdr .per { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+  .mini-cdr .st-pill { justify-self: start; }
   .st-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 750; padding: 5px 12px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; } .st-pill i { width: 10px; height: 10px; border-radius: 50%; }
   @media (max-width: 640px) { .mini-cdr { grid-template-columns: 1fr auto; } .mini-cdr .per { grid-column: 1 / -1; } }
   .mini-cal { display: grid; gap: 8px; }
@@ -1499,6 +1500,26 @@
   .mini-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .mini-other { border-radius: 18px; padding: 18px; text-decoration: none; color: #fff; display: grid; gap: 4px; min-height: 110px; align-content: end; }
   .mini-other b { font-size: 30px; font-weight: 900; letter-spacing: -.03em; line-height: .95; } .mini-other span { font-size: 14px; opacity: .92; }
+  /* quick look: a CWG's or group's own summary before going to the main page */
+  .peek { width: min(720px, calc(100vw - 24px)); max-height: min(86vh, 860px); padding: 0; overflow: hidden; display: none; }
+  .peek[open] { display: flex; flex-direction: column; }
+  .pk-head { display: flex; align-items: center; gap: 12px; padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+  .pk-head img { height: 34px; width: auto; } .pk-head .pk-g { font-weight: 900; font-size: 22px; letter-spacing: -.02em; color: var(--cwg-a, var(--ink)); }
+  .pk-head h2 { margin: 0; font-size: 19px; flex: 1; letter-spacing: -.01em; } .pk-head .md-x { margin-left: auto; }
+  .pk-body { overflow: auto; padding: 18px 22px; display: grid; gap: 14px; align-content: start; }
+  .pk-foot { padding: 14px 22px 18px; border-top: 1px solid var(--line); display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .pk-up { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; text-decoration: none; color: inherit; padding: 10px; border-radius: 14px; border: 1px solid var(--line); }
+  .pk-up:hover { border-color: var(--ink-3); } .pk-up .cv { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--cwg-a, var(--blue)) 14%, var(--paper)); }
+  .pk-up .cv img { width: 100%; height: 100%; object-fit: cover; display: block; } .pk-up small { font-size: 13px; color: var(--ink-3); font-weight: 650; } .pk-up b { display: block; font-size: 16.5px; line-height: 1.25; margin: 2px 0 4px; }
+  .pk-up p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pk-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; } .pk-sum div { border-radius: 14px; padding: 10px 12px; background: var(--paper-2); display: grid; gap: 2px; }
+  .pk-sum b { font-size: 26px; font-weight: 900; line-height: 1; } .pk-sum span { font-size: 13px; display: flex; align-items: center; gap: 6px; } .pk-sum i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .pk-months { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .pk-mo { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; } .pk-mo > b { display: block; font-size: 15px; margin-bottom: 6px; }
+  .pk-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 12px; } .pk-grid span { padding: 4px 0; border-radius: 6px; } .pk-grid .h { color: var(--ink-3); font-weight: 750; font-size: 11px; }
+  .pk-grid .ev { background: var(--ev, var(--blue)); color: #fff; font-weight: 800; }
+  .pk-evs { display: grid; gap: 4px; margin-top: 8px; } .pk-evs div { font-size: 13px; display: flex; gap: 8px; align-items: baseline; } .pk-evs i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ev); transform: translateY(-1px); }
+  @media (max-width: 560px) { .peek { width: 100vw; max-width: none; max-height: 92vh; margin: auto 0 0; border-radius: 22px 22px 0 0; } .pk-head img { height: 24px; } .pk-head h2 { font-size: 17px; } .pk-head { padding: 14px 16px 12px; } .pk-body { padding: 14px 16px; } .pk-foot { padding: 12px 16px 16px; } .pk-up { grid-template-columns: 84px minmax(0, 1fr); } }
   /* mocks that copy the real pages */
   .gm-pg { display: flex; flex-direction: column; height: 100%; }
   .gm-lk { height: 1.7em; width: auto; display: block; }
@@ -1713,6 +1734,7 @@
   <a class="tb-auth" id="tb-auth" href="#/console">Sign in</a>
 </div></div>
 
+<dialog id="peek" class="mini-dlg peek" aria-labelledby="peek-t"></dialog>
 <dialog id="sdlg" class="mini-dlg" aria-labelledby="sdlg-title">
   <div class="md-head"><h2 class="h3" id="sdlg-title">Share the ASLP website</h2><button type="button" class="md-x" data-close aria-label="Close">×</button></div>
   <p class="small">Anyone with the link can open the site.</p>
@@ -2577,6 +2599,52 @@ function fillMiniUpdates(boxId, pick, who, allHref) {
   loadUpdates().then(draw).catch(() => { const b = $(boxId); if (b) b.innerHTML = `<p class="empty">The updates couldn't load. Refresh the page to try again.</p>`; });
 }
 const stPill = k => STATUS[k] ? `<span class="st-pill"><i style="background:${STATUS[k][1]}"></i>${STATUS[k][0]}</span>` : `<span class="st-pill"><i style="background:var(--s0)"></i>Not started</span>`;
+// quick look: what a CWG or group has in updates, CD Strategies or the Calendar, before opening the main page
+const PK_WD = ["M", "T", "W", "T", "F", "S", "S"];
+function peekCalHtml(cp, keys, who) {
+  const ty = Object.fromEntries((cp.types || []).map(t => [t.key, t])), today = new Date().toISOString().slice(0, 10);
+  const evs = (cp.events || []).filter(e => keys.includes(e.cat) || (e.links || []).some(k => keys.includes(k))).filter(e => (e.end || e.start) >= today);
+  if (!evs.length) return `<p class="empty">No upcoming dates for ${esc(who)} in the Calendar yet.</p>`;
+  const months = [...new Set(evs.map(e => e.start.slice(0, 7)))];
+  const col = e => (ty[e.cat] || {}).color || "var(--blue)", lab = e => ((ty[e.cat] || {}).label || "ASLP date").replace(/^CWG\s*[–-]\s*/, "");
+  return `<div class="pk-months">${months.map(m => { const [y, mo] = m.split("-").map(Number), first = new Date(y, mo - 1, 1), days = new Date(y, mo, 0).getDate(), lead = (first.getDay() + 6) % 7;
+      const inM = evs.filter(e => e.start.slice(0, 7) === m || (e.end && e.end.slice(0, 7) >= m && e.start.slice(0, 7) <= m));
+      const dayEv = d => { const iso = `${m}-${String(d).padStart(2, "0")}`; return inM.find(e => e.start <= iso && (e.end || e.start) >= iso); };
+      return `<div class="pk-mo"><b>${first.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</b><div class="pk-grid">${PK_WD.map(w => `<span class="h">${w}</span>`).join("")}${"<span></span>".repeat(lead)}
+        ${Array.from({ length: days }, (_, i) => { const e = dayEv(i + 1); return `<span${e ? ` class="ev" style="--ev:${esc(col(e))}" title="${esc(lab(e))}"` : ""}>${i + 1}</span>`; }).join("")}</div>
+        <div class="pk-evs">${inM.filter(e => e.start.slice(0, 7) === m).map(e => `<div style="--ev:${esc(col(e))}"><i></i><span><b>${esc(lab(e))}</b> · ${esc(evRange(e.start, e.end))}${e.kind ? ` · ${e.kind === "online" ? "Online" : "In person"}` : ""}</span></div>`).join("")}</div></div>`; }).join("")}</div>`;
+}
+function openPeek(kind, who, isG) {
+  const dlg = $("peek"); if (!dlg) return;
+  const g = isG ? grpOf(who) : null, name = isG ? g.short : who, a = isG ? null : ART(who);
+  const vars = isG ? `--cwg-a:${(PGROUPS[who] || { c: GBG[1] }).c}` : cwgVars(who);
+  const T = { up: "Latest updates", cds: "CD Strategies progress", cal: "Calendar" }[kind];
+  const more = { up: [isG ? `#/programmatic/${who}` : `#/updates/${cwgSlug(who)}`, `See all ${name} updates`], cds: [CDS_URL, "Open CD Strategies"], cal: [CAL_URL, "Open the full Calendar"] }[kind];
+  dlg.setAttribute("style", vars);
+  dlg.innerHTML = `<div class="pk-head">${a ? `<img src="${a.h}" alt="${esc(who)}">` : `<span class="pk-g">${esc(name)}</span>`}<h2 id="peek-t">${T}</h2><button type="button" class="md-x" data-close aria-label="Close">×</button></div>
+    <div class="pk-body" id="pk-body"><p class="empty">Loading…</p></div>
+    <div class="pk-foot"><button type="button" class="btn sm" data-close>Close</button><a class="btn sm fill" href="${more[0]}"${/^\//.test(more[0]) ? "" : " data-close-go"}>${esc(more[1])}</a></div>`;
+  const body = () => $("pk-body"), fail = () => { if (body()) body().innerHTML = `<p class="empty">This couldn't load. Check your connection and try again.</p>`; };
+  if (kind === "up") (updates ? Promise.resolve() : loadUpdates()).then(() => {
+    const us = liveUpdates().filter(u => isG ? isGrp(u) && u.cwg === who : !isGrp(u) && u.cwg === who).slice(0, 4);
+    body().innerHTML = us.length ? us.map(u => { const cv = upCover(u); return `<a class="pk-up" href="#/update/${esc(u.id)}" data-close-go><span class="cv">${cv ? `<img src="${esc(cv)}" alt="" loading="lazy">` : ""}</span>
+        <span><small>${esc([fmtDate(u.date), ukind(u)].filter(Boolean).join(" · "))}</small><b>${esc(u.title)}</b>${upExcerpt(u) ? `<p>${esc(upExcerpt(u))}</p>` : ""}</span></a>`; }).join("")
+      : `<p class="empty">No updates from ${esc(name)} yet.${!isG && canCwg(who) ? ` <a class="textlink" href="#/console/updates/${cwgSlug(who)}" data-close-go>Post the first one</a>.` : ""}</p>`;
+  }).catch(fail);
+  if (kind === "cds") { const ts = terrsOf(who), cnt = k => ts.filter(t => (t.status || "not_started") === k).length, on = SKEYS.filter(cnt);
+    const adv = ts.filter(t => ["approved", "implementing", "ended"].includes(t.status)).length;
+    body().innerHTML = `<p>${adv} of ${ts.length} ${ts.length === 1 ? "territory" : "territories"} ${adv === 1 ? "has its" : "have their"} strategy approved or in implementation.</p>
+      <div class="sbar" role="img" aria-label="${esc(on.map(k => `${STATUS[k][0]} ${cnt(k)}`).join(", "))}">${on.map(k => `<span class="${k === "drafting" ? "dk" : ""}" style="flex:${cnt(k)};background:${STATUS[k][1]}">${cnt(k)}</span>`).join("")}</div>
+      <div class="pk-sum">${on.map(k => `<div><b>${cnt(k)}</b><span><i style="background:${STATUS[k][1]}"></i>${STATUS[k][0]}</span></div>`).join("")}</div>
+      <div class="mini-cds" style="margin-top:0">${ts.map(t => `<a class="mini-cdr" href="#/territory/${esc(t.id)}" data-close-go><span class="nm">${esc(t.name)}</span>${t.strategyPeriod ? `<span class="per">${esc(t.strategyPeriod)}</span>` : "<span></span>"}${stPill(t.status)}</a>`).join("")}</div>`; }
+  if (kind === "cal") loadCal().then(cp => { body().innerHTML = `${peekCalHtml(cp, isG ? [who] : calKeyOf(who), name)}<p class="small">This is the public view. Signed-in members see each entry's details in the Calendar.</p>`; }).catch(fail);
+  dlg.showModal();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-peek]"); if (b) { e.preventDefault(); openPeek(b.dataset.peek, b.dataset.who, b.dataset.g === "1"); return; }
+  const dlg = $("peek"); if (!dlg || !dlg.open) return;
+  if (e.target === dlg || e.target.closest("#peek [data-close]") || e.target.closest("#peek [data-close-go]")) dlg.close();
+});
 function pageCwg(cs) {
   const c = cwgList().find(x => cwgSlug(x) === cs); if (!c) return notFound();
   const z = ZONES.find(x => x.key === zoneOf(c)), l = leadOf(c), ts = terrsOf(c), a = ART(c);
@@ -2596,7 +2664,7 @@ function pageCwg(cs) {
           ${countries.length ? `<div class="mini-fact"><b>${countries.length}</b><span>${countries.length === 1 ? "country" : "countries"}</span></div>` : ""}
           <button type="button" class="mini-fact" data-mgo="updates" style="border:0;text-align:left;font:inherit;cursor:pointer"><b id="mini-up-n">…</b><span>updates shared</span></button>
           ${l ? `<div class="mini-fact"><b class="t">${esc(l.name)}</b><span>CWG lead${l.territory ? `, ${esc(terrName(l.territory))}` : ""}</span></div>` : ""}</div>
-        <div class="mini-links"><a class="btn sm" href="#/updates/${cwgSlug(c)}">${esc(c)} updates</a><a class="btn sm" href="${CDS_URL}">CD Strategies</a><a class="btn sm" href="${CAL_URL}">Calendar 2027–2028</a>${canCwg(c) ? `<a class="btn sm fill" href="#/console/updates/${cwgSlug(c)}">Post a ${esc(c)} update</a>` : ""}</div>`)}
+        <div class="mini-links"><button type="button" class="btn sm" data-peek="up" data-who="${esc(c)}">${esc(c)} updates</button><button type="button" class="btn sm" data-peek="cds" data-who="${esc(c)}">${esc(c)} CD Strategies</button><button type="button" class="btn sm" data-peek="cal" data-who="${esc(c)}">${esc(c)} calendar</button>${canCwg(c) ? `<a class="btn sm fill" href="#/console/updates/${cwgSlug(c)}">Post a ${esc(c)} update</a>` : ""}</div>`)}
       ${miniSec("updates", "Latest updates", `<div id="mini-up"><p class="empty">Loading ${esc(c)}'s updates…</p></div>`, `<a class="btn sm" href="#/updates/${cwgSlug(c)}">All ${esc(c)} updates</a>`)}
       ${miniSec("terr", ts.length === 1 ? "1 territory or region" : `${ts.length} territories and regions`, `<div data-vpane="cwgst" data-vk2="theme" hidden><p class="lede gv-lede">${esc(c)}'s territories and regions grouped by the thematic areas they work in.</p>
         ${groupedView(placesIn([c]), [["", THEME_LIST]], x => themesOf(x.p), null, "Thematic areas will show here once territories add them to their profiles.")}</div>
@@ -2611,8 +2679,8 @@ function pageCwg(cs) {
       ${miniSec("cds", "Community Development Strategies", `<div class="sbar" role="img" aria-label="${esc(c)}: ${SKEYS.map(k => `${STATUS[k][0]} ${ts.filter(t => t.status === k).length}`).join(", ")}">${SKEYS.map(k => { const n = ts.filter(t => t.status === k).length;
           return n ? `<span class="${k === "drafting" ? "dk" : ""}" style="flex:${n};background:${STATUS[k][1]}" title="${STATUS[k][0]}: ${n}">${n}</span>` : ""; }).join("")}</div>
         <div class="mini-cds">${ts.map(t => `<a class="mini-cdr" href="#/territory/${esc(t.id)}"><span class="nm">${esc(t.name)}</span>${t.strategyPeriod ? `<span class="per">${esc(t.strategyPeriod)}</span>` : "<span></span>"}${stPill(t.status)}</a>`).join("")}</div>`,
-        `<a class="btn sm" href="${CDS_URL}">Open CD Strategies</a>`)}
-      ${miniSec("cal", "Coming up", `<div id="mini-cal"><p class="empty">Loading the calendar…</p></div><p class="small" style="margin-top:var(--g3)">Signed-in members see each entry's details in the Calendar.</p>`, `<a class="btn sm" href="${CAL_URL}">Open the Calendar</a>`)}
+        `<button type="button" class="btn sm" data-peek="cds" data-who="${esc(c)}">Progress overview</button>`)}
+      ${miniSec("cal", "Coming up", `<div id="mini-cal"><p class="empty">Loading the calendar…</p></div><p class="small" style="margin-top:var(--g3)">Signed-in members see each entry's details in the Calendar.</p>`, `<button type="button" class="btn sm" data-peek="cal" data-who="${esc(c)}">${esc(c)} calendar</button>`)}
       ${(() => { const ms = membersOf(c); return miniSec("members", `${esc(c)} CWG members`, ms.length ? memberGroups(ms, c) : `<p class="empty">The members of ${esc(c)} will be listed here.</p>`, canCwg(c) ? `<a class="btn sm" href="#/console/cwg/${cwgSlug(c)}">Edit members</a>` : ""); })()}
       ${miniSec("fund", "Funding for territories", fundPanel(c, `Every territory, command and region in ${esc(c)} can ask the programme to fund these six activities. Many haven't used this yet.`))}
       ${miniSec("map", "Where we are", `<div class="aslp-map" id="map-cwg" role="region" aria-label="Map of ${esc(c)} headquarters"></div>${z ? zoneLegend([z.key]) : ""}
@@ -3066,11 +3134,11 @@ function pageGroup(key) {
       ${miniSec("about", `About the ${esc(g.short)}`, `<div class="two-col"><div class="stack">${g.description ? g.description.split(/\n\s*\n/).map(paraHtml).join("") : `<p class="empty">A description of the ${esc(g.name)} is coming soon.</p>`}</div>
         <div class="stack"><div class="mini-facts" style="margin-top:0;--cwg-a:${GBG[i % 4]}">${hasUp ? `<button type="button" class="mini-fact" data-mgo="updates" style="border:0;text-align:left;font:inherit;cursor:pointer"><b id="mini-up-n">…</b><span>updates shared</span></button>` : ""}
           <button type="button" class="mini-fact" data-mgo="cal" style="border:0;text-align:left;font:inherit;cursor:pointer"><b class="t">Calendar</b><span>Upcoming ${esc(g.short)} dates</span></button></div>
-          <div class="mini-links" style="margin-top:0">${DIAGRAMS[g.key] ? `<button type="button" class="btn sm fill" data-grp-pdf="${esc(g.key)}">Download one-page summary (PDF)</button>` : ""}${hasUp ? `<a class="btn sm" href="#/programmatic/${g.key}">${esc(g.short)} updates</a>` : ""}<a class="btn sm" href="${CAL_URL}">Calendar 2027–2028</a>${edit ? `<a class="btn sm" href="#/console/group/${esc(g.key)}">Edit this group</a>` : ""}${hasUp && canGroupPost(g.key) ? `<a class="btn sm" href="#/console/updates/${g.key}">Post an ${esc(g.short)} update</a>` : ""}</div></div></div>`)}
+          <div class="mini-links" style="margin-top:0">${DIAGRAMS[g.key] ? `<button type="button" class="btn sm fill" data-grp-pdf="${esc(g.key)}">Download one-page summary (PDF)</button>` : ""}${hasUp ? `<button type="button" class="btn sm" data-peek="up" data-who="${esc(g.key)}" data-g="1">${esc(g.short)} updates</button>` : ""}<button type="button" class="btn sm" data-peek="cal" data-who="${esc(g.key)}" data-g="1">${esc(g.short)} calendar</button>${edit ? `<a class="btn sm" href="#/console/group/${esc(g.key)}">Edit this group</a>` : ""}${hasUp && canGroupPost(g.key) ? `<a class="btn sm" href="#/console/updates/${g.key}">Post an ${esc(g.short)} update</a>` : ""}</div></div></div>`)}
       ${hasUp ? miniSec("updates", "Latest updates", `<div id="mini-up"><p class="empty">Loading ${esc(g.short)} updates…</p></div>`, `<a class="btn sm" href="#/programmatic/${g.key}">All ${esc(g.short)} updates</a>`) : ""}
       ${miniSec("members", "Members", ms.length ? `<div class="contact-grid">${ms.map(m => contactHtml({ ...m, groupRole: m.groupRole, role: [m.role, m.office, m.territory && (terrName(m.territory) || m.territory)].filter(Boolean).join(", ") })).join("")}</div>` : `<p class="empty">Members will be listed here.</p>`, edit ? `<a class="btn sm" href="#/console/group/${esc(g.key)}">Edit members</a>` : "")}
       ${purpose ? `<section class="mini-sec" id="ms-purpose">${purpose}</section>` : ""}
-      ${miniSec("cal", "Coming up", `<div id="mini-cal"><p class="empty">Loading the calendar…</p></div><p class="small" style="margin-top:var(--g3)">Signed-in members see each entry's details in the Calendar.</p>`, `<a class="btn sm" href="${CAL_URL}">Open the Calendar</a>`)}
+      ${miniSec("cal", "Coming up", `<div id="mini-cal"><p class="empty">Loading the calendar…</p></div><p class="small" style="margin-top:var(--g3)">Signed-in members see each entry's details in the Calendar.</p>`, `<button type="button" class="btn sm" data-peek="cal" data-who="${esc(g.key)}" data-g="1">${esc(g.short)} calendar</button>`)}
       ${miniSec("others", "Other ASLP groups", `<div class="mini-others">${gs.map((x, j) => x.key === g.key ? "" : `<a class="mini-other" href="#/group/${esc(x.key)}" style="background:${GBG[j % 4]};${j % 4 === 2 ? "color:#000" : ""}"><b>${esc(x.short)}</b><span>${esc(x.name)}</span></a>`).join("")}</div>`)}
     </div>`;
 }
