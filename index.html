@@ -1370,6 +1370,9 @@
   .art .a-mega { width: 40px; height: 40px; border-radius: 50%; background: #f5c400; color: #111; display: grid; place-items: center; } .art .a-mega svg { width: 24px; height: 24px; }
   .art.tp-announce .a-facts { background: color-mix(in srgb, #f5c400 22%, #fff); border-left-color: #f5c400; }
   /* member guide: a presentation with moving mock-ups of the website */
+  .ac-asc { display: grid; gap: 4px; margin: 10px 0 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+  .ac-asc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 14px; margin-top: 6px; }
+  .ac-asc-row { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; } .ac-asc-row input { margin-top: 3px; } .ac-asc-row small { display: block; color: var(--ink-3); font-size: 12.5px; } .ac-asc-row.no { opacity: .6; cursor: default; }
   .gd-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 12px; }
   .gd-pick [data-gk] { font: inherit; font-size: 14px; font-weight: 800; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; margin-right: 6px; }
   .gd-pick [data-gk].on { background: var(--ink); color: var(--paper); }
@@ -3243,6 +3246,12 @@ const GM = {
     script: () => [["wait", 300], ["on", "t0"], ["wait", 350], ["on", "t1"], ["wait", 350], ["on", "t2"], ["wait", 500], ["on", "hub"], ["wait", 600], ["on", "s0"], ["wait", 250], ["on", "s1"], ["wait", 250], ["on", "s2"], ["wait", 500], ["show", "nt"], ["wait", 2400]] },
   features: { url: "/#/console", html: c => `${gmBar(1)}<div class="gm-h">What you can do</div><div class="gm-feat">${c.feats.map((f, i) => `<span class="gm-ft" data-g="f${i}"><i style="--h:${i * 47}"></i><b>${esc(f)}</b></span>`).join("")}</div>`,
     script: c => [["wait", 300], ...c.feats.flatMap((f, i) => [["move", `f${i}`], ["on", `f${i}`], ["wait", 350]]), ["wait", 1800]] },
+  approve: { url: "/#/console", html: c => `${gmCon([["Updates", "ASLP Groups"], "Updates"], c.role)}
+      <div class="gm-ed"><div class="gm-edh"><b>Updates</b><small>Sent in by CWG members</small></div>
+      ${[["SPEA 2", "Passport Stamp", "P2P visit to Indonesia", 1], ["SASIA 1", "Round the Table", "SASIA 1 meeting, January", 0]].map(([cw, t, x, w], i) => `<div class="gm-trow" data-g="r${i}"><b>${esc(x)}<small style="display:block;font-weight:600;color:#888;font-size:.8em">${cw} · ${t}</small></b>${w ? `<span class="gm-pill" data-g="p${i}">Waiting for approval</span><span class="gm-btn gm-o" data-g="o${i}">View</span>` : `<span class="gm-pill on">Published</span>`}</div>`).join("")}</div>
+      <div class="gm-sheet gm-pop" data-g="sheet"><b>P2P visit to Indonesia</b><small>SPEA 2 · sent in by a CWG member</small><span class="gm-ln"></span><span class="gm-ln s"></span><span class="gm-ln"></span><div class="gm-acts"><span class="gm-btn gm-k" data-g="ap">Approve</span><span class="gm-btn gm-o">Edit</span></div></div>
+      <div class="gm-toast ok gm-pop" data-g="ok">Approved. It's on the website now.</div>`,
+    script: () => [["wait", 400], ["move", "r0"], ["tap", "o0"], ["show", "sheet"], ["wait", 900], ["tap", "ap"], ["hide", "sheet"], ["set", "p0", "Published"], ["on", "p0"], ["show", "ok"], ["wait", 1500]] },
   home: { url: "/", html: c => `${gmBar()}<div class="gm-hero"><small>Asia-Pacific</small><b>Sharing &amp; Learning Programme</b><span>Listen. Learn. Lead.</span></div>
       <div class="gm-grid4">${["SPEA 1", "SPEA 2", "SASIA 1", "SASIA 2"].map((x, i) => `<span class="gm-card${x === c.cwg ? " me" : ""}" data-g="c${i}"><b>${x}</b><small>Cluster Working Group</small></span>`).join("")}</div>`,
     script: c => { const i = ["SPEA 1", "SPEA 2", "SASIA 1", "SASIA 2"].indexOf(c.cwg); return [["wait", 500], ["move", "c0"], ["move", "c1"], ["move", "c2"], ["move", "c3"], ["move", `c${Math.max(0, i)}`], ["on", `c${Math.max(0, i)}`], ["wait", 900]]; } },
@@ -3303,38 +3312,50 @@ const GM = {
       <ul><li data-g="h0">Can't sign in? Check the email you use is the one registered.</li><li data-g="h1">Forgot the PIN? Ask ${esc(c.leadFirst)}.</li><li data-g="h2">Something looks wrong? Tell ${esc(c.leadFirst)}.</li></ul></div>`,
     script: () => [["wait", 400], ["on", "h0"], ["wait", 700], ["on", "h1"], ["wait", 700], ["on", "h2"], ["wait", 1600]] },
   group: { url: "/#/console", html: c => `${gmCon([["Updates", "ASLP Groups"], "Welcome"], c.role)}
-      <div class="gm-ed"><div class="gm-edh"><b>APSG</b><small>Asia-Pacific Support Group</small></div><label>About the group<span class="gm-in tall" data-g="ab"></span></label>
-      ${[["Jessica Warkentin", "APSG Lead (Interim)"], ["Synnøve Anthun Ørsnes", "APSG Member"]].map(([n, r], i) => `<div class="gm-row3"><span class="gm-in filled">${esc(n)}</span><span class="gm-in filled">${esc(r)}</span><span class="gm-tick on">Listed</span></div>`).join("")}
+      <div class="gm-ed"><div class="gm-edh"><b>${esc(c.grp)}</b><small>${esc(c.grpFull)}</small></div><label>About the group<span class="gm-in tall" data-g="ab"></span></label>
+      ${c.grpPeople.map(([n, r], i) => `<div class="gm-row3"><span class="gm-in filled">${esc(n)}</span><span class="gm-in filled">${esc(r)}</span><span class="gm-tick on">Listed</span></div>`).join("")}
       <div class="gm-row3 gm-pop" data-g="nr"><span class="gm-in" data-g="nn"></span><span class="gm-in" data-g="nrl"></span><span class="gm-tick on">Listed</span></div>
-      <div class="gm-acts"><span class="gm-btn gm-o" data-g="add">+ Add a member</span><span class="gm-btn gm-k" data-g="sv">Save</span></div></div><div class="gm-toast ok gm-pop" data-g="ok">Saved. The APSG page is updated.</div>`,
-    script: () => [["wait", 400], ["tap", "t-aslpgroups"], ["tabon", "t-aslpgroups"], ["tap", "ab"], ["type", "ab", "The APSG supports territories with MEAL and programme quality."], ["tap", "add"], ["show", "nr"], ["tap", "nn"], ["type", "nn", "New member"], ["tap", "nrl"], ["type", "nrl", "APSG Member"], ["tap", "sv"], ["show", "ok"], ["wait", 1400]] },
+      <div class="gm-acts"><span class="gm-btn gm-o" data-g="add">+ Add a member</span><span class="gm-btn gm-k" data-g="sv">Save</span></div></div><div class="gm-toast ok gm-pop" data-g="ok">Saved. The ${esc(c.grp)} page is updated.</div>`,
+    script: c => [["wait", 400], ["tap", "t-aslpgroups"], ["tabon", "t-aslpgroups"], ["tap", "ab"], ["type", "ab", c.grpAbout], ["tap", "add"], ["show", "nr"], ["tap", "nn"], ["type", "nn", "New member"], ["tap", "nrl"], ["type", "nrl", `${c.grp} member`], ["tap", "sv"], ["show", "ok"], ["wait", 1400]] },
   post: { url: "/#/console", html: c => `${gmCon([["Updates", "ASLP Groups"], "Updates"], c.role)}
       <div class="gm-ed"><span class="gm-btn gm-k" data-g="new">Post an update</span>
       <div class="gm-pop" data-g="kinds"><div class="gm-seg">${["Write a post", "Write an article", "Upload a PDF", "Upload a PowerPoint"].map((x, i) => `<span data-g="k${i}">${x}</span>`).join("")}</div>
-      <div class="gm-grid4">${[["Quick Note", "A short post"], ["Megaphone", "Announcements"], ["General article", "Free layout"], ["Activity article", "An APSG activity"]].map(([t, d], i) => `<span class="gm-card tp" data-g="tp${i}"><i class="gm-thumb"></i><b>${t}</b><small>${d}</small></span>`).join("")}</div></div></div>`,
+      <div class="gm-grid4">${[["Quick Note", "A short post"], ["Megaphone", "Announcements"], ["General article", "Free layout"], ["Activity article", `An ${esc(c.grp)} activity`]].map(([t, d], i) => `<span class="gm-card tp" data-g="tp${i}"><i class="gm-thumb"></i><b>${t}</b><small>${d}</small></span>`).join("")}</div></div></div>`,
     script: () => [["wait", 400], ["tap", "new"], ["show", "kinds"], ["tap", "k0"], ["seg", "k", 0], ["move", "tp0"], ["move", "tp1"], ["tap", "k1"], ["seg", "k", 1], ["move", "tp2"], ["tap", "tp3"], ["on", "tp3"], ["wait", 1300]] },
-  postfill: { url: "/#/console", html: c => `<div class="gm-art"><div class="gm-arth"><b>ASLP</b><span>APSG</span></div><span class="gm-badge2">Activity</span>
-      <label>Title<span class="gm-in big" data-g="ti"></span></label><label>Introduction<small class="gm-ex">Example: The APSG met in Bangkok to plan MEAL support for 2027.</small><span class="gm-in" data-g="in"></span></label>
+  postfill: { url: "/#/console", html: c => `<div class="gm-art"><div class="gm-arth"><b>ASLP</b><span>${esc(c.grp)}</span></div><span class="gm-badge2">Activity</span>
+      <label>Title<span class="gm-in big" data-g="ti"></span></label><label>Introduction<small class="gm-ex">Example: ${esc(c.pfEx)}</small><span class="gm-in" data-g="in"></span></label>
       <div class="gm-ph" data-g="ph"><span data-g="phb">+ Add a photo</span></div>
       <div class="gm-acts"><span class="gm-btn gm-o" data-g="ck">Check my writing</span><span class="gm-btn gm-k" data-g="pb">Publish the update</span></div></div>
-      <div class="gm-toast gm-pop" data-g="wc">No suggestions. Your writing reads well.</div><div class="gm-toast ok gm-pop" data-g="ok">Published in Programmatic Updates · APSG</div>`,
-    script: () => [["wait", 400], ["tap", "ti"], ["type", "ti", "APSG planning workshop"], ["tap", "in"], ["type", "in", "The APSG met in Bangkok to plan MEAL support with territories."], ["tap", "phb"], ["on", "ph"], ["wait", 700], ["tap", "ck"], ["show", "wc"], ["wait", 1000], ["hide", "wc"], ["tap", "pb"], ["show", "ok"], ["wait", 1500]] },
+      <div class="gm-toast gm-pop" data-g="wc">No suggestions. Your writing reads well.</div><div class="gm-toast ok gm-pop" data-g="ok">Published in Programmatic Updates · ${esc(c.grp)}</div>`,
+    script: c => [["wait", 400], ["tap", "ti"], ["type", "ti", c.pfTitle], ["tap", "in"], ["type", "in", c.pfEx], ["tap", "phb"], ["on", "ph"], ["wait", 700], ["tap", "ck"], ["show", "wc"], ["wait", 1000], ["hide", "wc"], ["tap", "pb"], ["show", "ok"], ["wait", 1500]] },
   calapsg: { url: "/Calendar-2027-2028/", html: c => `<div class="gm-bar"><span class="gm-logo"><b>Calendar</b><small>2027–2028</small></span><span class="gm-sp"></span><span class="gm-btn gm-k" data-g="add">+ Add an entry</span></div>
-      <div class="gm-cal">${["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<span class="gm-dh">${d}</span>`).join("")}${Array.from({ length: 15 }, (_, i) => `<span class="gm-day"><small>${i + 8}</small>${i === 2 ? `<i class="gm-ev a" data-g="sp">SPEA 1 workshop</i>` : i === 9 ? `<i class="gm-ev b gm-pop" data-g="new">APSG meeting</i>` : ""}</span>`).join("")}</div>
+      <div class="gm-cal">${["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<span class="gm-dh">${d}</span>`).join("")}${Array.from({ length: 15 }, (_, i) => `<span class="gm-day"><small>${i + 8}</small>${i === 2 ? `<i class="gm-ev a" data-g="sp">SPEA 1 workshop</i>` : i === 9 ? `<i class="gm-ev b gm-pop" data-g="new">${esc(c.grp)} meeting</i>` : ""}</span>`).join("")}</div>
       <div class="gm-sheet gm-pop" data-g="sheet"><b>New entry</b><label>Title<span class="gm-in" data-g="ti"></span></label><span class="gm-btn gm-k" data-g="sv">Save</span></div>
-      <div class="gm-toast ok gm-pop" data-g="ok">APSG linked to the SPEA 1 workshop</div>`,
-    script: () => [["wait", 400], ["tap", "add"], ["show", "sheet"], ["tap", "ti"], ["type", "ti", "APSG meeting"], ["tap", "sv"], ["hide", "sheet"], ["show", "new"], ["wait", 700], ["tap", "sp"], ["show", "ok"], ["wait", 1500]] }
+      <div class="gm-toast ok gm-pop" data-g="ok">${esc(c.calLink)}</div>`,
+    script: c => [["wait", 400], ["tap", "add"], ["show", "sheet"], ["tap", "ti"], ["type", "ti", `${c.grp} meeting`], ["tap", "sv"], ["hide", "sheet"], ["show", "new"], ["wait", 700], ["tap", "sp"], ["show", "ok"], ["wait", 1500]] }
 };
 // the slides: [scene, title, points, notes for the presenter, link]
 function guideSlides(kind, c) {
-  const why = ["purpose", "Why this website", ["A communication package, one of the action points of the <b>ASLP Steering Committee Year End Meeting 2026</b>", "Instead of separate documents with lengthy statements, an interactive website you can enjoy using", kind === "apsg" ? "The APSG and territories share their own updates directly" : "Territories share their own updates directly: you drive what's shown", "Everyone involved can see ASLP activities, openly and transparently"],
+  const why = ["purpose", "Why this website", ["A communication package, one of the action points of the <b>ASLP Steering Committee Year End Meeting 2026</b>", "Instead of separate documents with lengthy statements, an interactive website you can enjoy using", kind === "apsg" ? "The APSG and territories share their own updates directly" : kind === "asc" ? "Territories, CWGs, the ASC and APSG share their own updates directly" : "Territories share their own updates directly: you drive what's shown", "Everyone involved can see ASLP activities, openly and transparently"],
     "The ASC agreed at its Year End Meeting 2026 that the ASLP needed a communication package. Rather than more documents, the team built this website so territories, CWGs, the ASC and APSG, and partners can all follow and share what's happening.", null,
     "<b>For communication and transparency only.</b> No formal records, budgets, personal data or other sensitive information are kept here. Formal reporting stays in the usual channels."];
-  const can = ["features", "What you can do", kind === "apsg" ? ["<b>Post APSG updates</b> using the standard templates", "Keep the <b>APSG page</b> and its members current", "Add APSG meetings to the <b>Calendar</b>", "Support territories with <b>MEAL</b>, and see their profiles"]
+  const can = ["features", "What you can do", kind === "asc" ? ["<b>Approve updates</b> that CWG members send in", "<b>Post ASC and APSG updates</b> using the standard templates", "Keep the <b>ASC page</b> current, and add and change <b>Calendar</b> entries", "Follow every <b>CWG</b>, territory and <b>funding</b> activity"] : kind === "apsg" ? ["<b>Post APSG updates</b> using the standard templates", "Keep the <b>APSG page</b> and its members current", "Add APSG meetings to the <b>Calendar</b>", "Support territories with <b>MEAL</b>, and see their profiles"]
       : ["Keep your <b>territory's profile</b> up to date", "Show your <b>strengths</b> and the <b>support</b> you can offer", "Find territories to <b>learn from</b>", "Update your <b>CD Strategy</b>, see the <b>Calendar</b>, ask about <b>funding</b>"],
     "The next slides show each of these step by step.", null];
   const W = "What's on the website", menu = ["menu", W, ["<b>Home</b>: what the ASLP is and the latest news", "<b>Cluster Working Groups</b>: every CWG and its territories", "<b>Updates</b>: news from CWGs and the ASLP groups", "<b>ASLP Activities</b>, <b>CD Strategies</b> and the <b>Calendar</b>"],
     "Anyone can look around without signing in. Point out the Menu button at the top of every page.", ["Open the website", "#/"]];
+  if (kind === "asc") return [
+    ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Approving updates", "Posting ASC updates", "The ASC page and the Calendar", "Following CWGs and territories"], "Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.", null],
+    why, can, menu,
+    ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and <b>your own PIN</b>", "First time? Choose <b>Set up your PIN</b>; an admin approves it", "Your email must be listed on the ASC page"], "Each ASC member has their own PIN; there is no shared ASC PIN.", ["Sign in", "#/console"]],
+    ["approve", "Approving updates", ["Updates that CWG members send in wait for approval", "In <b>Updates</b> they show as <b>Waiting for approval</b>", "Select <b>View</b> or <b>Edit</b> to check it", "Then <b>Approve</b>: it goes live straight away"], "Any ASC member or admin can approve. Agree among yourselves who checks them each week.", ["Open the console", "#/console"]],
+    ["post", "Posting an ASC update", ["In the console, open <b>Updates</b> › <b>Post an update</b>", "<b>Write a post</b>: Quick Note, or Megaphone for announcements", "<b>Write an article</b>: General, or Activity for ASC activities", "ASC and APSG updates go to Programmatic Updates"], "Use the same templates as everyone else so updates look consistent.", ["Open Programmatic Updates", "#/programmatic"]],
+    ["postfill", "Filling in the template", ["Fill in each box; every box has an example", "Add photos and crop them to the frame", "Select <b>Check my writing</b> for grammar and tips", "<b>Publish</b>: it goes to Programmatic Updates, ASC part"], "Short pieces are fine: empty sections don't show.", null],
+    ["group", "The ASC page", ["In the console, open <b>ASLP Groups</b> › ASC", "Update what the ASC does and who sits on it", "Add each member's email so they can sign in", "Emails don't show on the website"], "Without an email on the ASC page, an ASC member can't sign in.", ["See the ASC page", "#/group/asc"]],
+    ["calapsg", "The Calendar 2027–2028", ["See every entry with its details", "Add and change any entry", "CWG members see ASC meetings as summaries", "You're already signed in there"], "Add ASC meetings as soon as dates are agreed, so CWGs can plan around them.", ["Open the Calendar", CAL_URL]],
+    ["cwg", "Following CWGs and territories", ["Every CWG, with its territories, commands and regions", "Group them by <b>thematic area</b>, <b>strength</b> or <b>technical support</b>", "See who offers support, and who could learn from whom", "Open a territory for its profile and contacts"], `"By technical support" is a quick way to spot possible P2P learning visits.`, ["Open the CWGs page", "#/cwgs"]],
+    ["fund", "Funding for territories", ["Six activities the ASLP can fund", "All or part of the cost, depending on each plan", "Territories ask their CWG lead, or the APSG for MEAL", "Shown on ASLP Activities and every CWG page"], "Encourage CWG leads to help each territory plan at least one activity for 2027.", ["Open ASLP Activities", "#/activities"]],
+    ["help", "Need help?", ["Ask the ASLP admins", "Can't sign in? Check your email is on the ASC page", "Forgot your PIN? An admin resets it; then set up a new one"], "Close by asking each ASC member to sign in once this week.", null]];
   if (kind === "apsg") return [
     ["home", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "The APSG page", "Posting APSG updates", "The Calendar", "Supporting territories with MEAL"], "Welcome everyone. This takes about 15 minutes; we'll try each part together afterwards.", null],
     why, can, menu,
@@ -3360,15 +3381,24 @@ function guideSlides(kind, c) {
     ["help", "Need help?", [`Ask ${esc(c.leadName)}, ${esc(c.cwg)} CWG lead`, "Can't sign in? Check your email is registered", "Forgot the PIN? Ask your CWG lead", "Something looks wrong? Let them know"], "Close by asking everyone to sign in and check their profile this week.", null]];
 }
 function guideCtx(kind, cwg) {
-  const ld = kind === "apsg" ? (((data.groups || []).find(g => g.key === "apsg") || {}).members || []).find(m => /lead/i.test(m.groupRole || "")) || {} : leadOf(cwg) || {};
-  const name = ld.name || (kind === "apsg" ? "the APSG lead" : "your CWG lead"), terr = kind === "apsg" ? "" : ((terrs().find(t => t.cwg === cwg) || {}).name || "Your territory");
-  return { cwg: kind === "apsg" ? "APSG" : cwg, terr, role: kind === "apsg" ? "APSG member" : `${cwg} CWG member`, pinWord: kind === "apsg" ? "the APSG PIN" : `the ${cwg} PIN`,
-    email: kind === "apsg" ? "jane@salvationarmy.org" : "maria@salvationarmy.org", leadName: name, leadFirst: ld.name ? (ld.name.replace(/^((Lt|Lieut|Capt|Cpt|Maj|Major|Col|Lt-Col|Lt\. Col|Comm|Commissioner|Colonel|Captain|Lieutenant|Envoy|Mr|Mrs|Ms|Miss|Dr|Sr|Br)\.?\s+)+/i, "").split(" ")[0] || ld.name) : name,
-    leadTitle: ld.groupRole || ld.title || (kind === "apsg" ? "APSG lead" : "CWG lead"), fundHi: kind === "apsg" ? 1 : 4, fundAsk: kind === "apsg" ? "Contact the APSG" : "Contact your CWG lead",
+  const grpK = kind === "cwg" ? null : kind, G = grpK ? (data.groups || []).find(g => g.key === grpK) || {} : {}, mem = G.members || [];
+  const ld = kind === "cwg" ? leadOf(cwg) || {} : kind === "apsg" ? mem.find(m => /lead/i.test(m.groupRole || "")) || {} : {};
+  const name = ld.name || (kind === "apsg" ? "the APSG lead" : kind === "asc" ? "the ASLP admins" : "your CWG lead"), terr = kind === "cwg" ? ((terrs().find(t => t.cwg === cwg) || {}).name || "Your territory") : "";
+  const gs = grpK ? (grpOf(grpK) || {}).short || grpK.toUpperCase() : "";
+  return { kind, cwg: kind === "cwg" ? cwg : gs, terr, role: kind === "cwg" ? `${cwg} CWG member` : `${gs} member`, pinWord: kind === "apsg" ? "the APSG PIN" : kind === "asc" ? "your own PIN" : `the ${cwg} PIN`,
+    email: kind === "cwg" ? "maria@salvationarmy.org" : "jane@salvationarmy.org", leadName: name,
+    leadFirst: ld.name ? (ld.name.replace(/^((Lt|Lieut|Capt|Cpt|Maj|Major|Col|Lt-Col|Lt\. Col|Comm|Commissioner|Colonel|Captain|Lieutenant|Envoy|Mr|Mrs|Ms|Miss|Dr|Sr|Br)\.?\s+)+/i, "").split(" ")[0] || ld.name) : name,
+    leadTitle: ld.groupRole || ld.title || (kind === "apsg" ? "APSG lead" : kind === "asc" ? "ASLP admins" : "CWG lead"), fundHi: kind === "apsg" ? 1 : 4, fundAsk: kind === "apsg" ? "Contact the APSG" : "Contact your CWG lead",
     calAct: "Suggest a change", calDone: "Sent to your CWG lead to approve",
-    srcs: kind === "apsg" ? ["APSG members", "Territories", "CWG leads"] : terrs().filter(t => t.cwg === cwg).slice(0, 3).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)).concat(["Regions and commands", "CWG members"]).slice(0, 3),
+    grp: gs, grpFull: (grpOf(grpK) || {}).name || gs, grpPeople: mem.slice(0, 2).map(m => [m.name || "Member", m.groupRole || m.role || `${gs} member`]).concat([["Member", `${gs} member`]]).slice(0, 2),
+    grpAbout: kind === "asc" ? "The ASC steers the ASLP and its yearly activity plan." : "The APSG supports territories with MEAL and programme quality.",
+    pfTitle: kind === "asc" ? "ASC Year End Meeting 2026" : "APSG planning workshop", pfEx: kind === "asc" ? "The ASC met in Kuala Lumpur to review 2026 and agree the 2027 plan." : "The APSG met in Bangkok to plan MEAL support with territories.",
+    calLink: kind === "asc" ? "ASC meeting added. Every CWG can see it." : "APSG linked to the SPEA 1 workshop",
+    srcs: kind === "apsg" ? ["APSG members", "Territories", "CWG leads"] : kind === "asc" ? ["Territories", "CWGs", "ASC and APSG"] : terrs().filter(t => t.cwg === cwg).slice(0, 3).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)).concat(["Regions and commands", "CWG members"]).slice(0, 3),
     feats: kind === "apsg" ? ["Post APSG updates", "Keep the APSG page current", "Add APSG meetings to the Calendar", "Support territories with MEAL", "See every CWG and territory", "Find who offers what support"]
-      : ["Update your territory's profile", "Show your strengths and support", "Find territories to learn from", "Update your CD Strategy", "See your CWG's Calendar", "Ask about funding"], terrNames: x => terrs().filter(t => t.cwg === x).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)) };
+      : kind === "asc" ? ["Approve updates from CWGs", "Post ASC and APSG updates", "Keep the ASC page current", "Add and change Calendar entries", "Follow every CWG and territory", "See funding for territories"]
+      : ["Update your territory's profile", "Show your strengths and support", "Find territories to learn from", "Update your CD Strategy", "See your CWG's Calendar", "Ask about funding"],
+    terrNames: x => terrs().filter(t => t.cwg === x).map(t => shortName(OFFICIAL_NAME[t.id] || t.name)) };
 }
 // play one scene in a loop until the slide changes
 async function gmPlay(host, sc, ctx, tok) {
@@ -3399,6 +3429,7 @@ function guideHtml(v) {
   const on = v.guides_on || {}, adm = v.is_full_admin || v.ro, kinds = [];
   if ((adm || (v.lead_cwgs || []).length) && (adm || on.cwg !== false)) kinds.push("cwg");
   if ((adm || v.apsg_lead) && (adm || on.apsg !== false)) kinds.push("apsg");
+  if (adm || v.asc_presenter) kinds.push("asc");
   return kinds;
 }
 function mountGuide(v) {
@@ -3411,13 +3442,13 @@ function mountGuide(v) {
     const c = guideCtx(S.kind, S.cwg), slides = guideSlides(S.kind, c), n = slides.length; S.i = Math.max(0, Math.min(n - 1, S.i));
     const [sc, title, pts, notes, link, callout] = slides[S.i], cover = S.i === 0, art = S.kind === "cwg" ? ART(S.cwg) : null;
     const off = adm && ((S.kind === "cwg" && on.cwg === false) || (S.kind === "apsg" && on.apsg === false));
-    root.innerHTML = `<div class="gd-pick">${kinds.length > 1 ? `<div class="seg" role="radiogroup" aria-label="Which guide">${kinds.map(k => `<button type="button" role="radio" aria-checked="${S.kind === k}" class="${S.kind === k ? "on" : ""}" data-gk="${k}">${k === "cwg" ? "For CWG members" : "For APSG members"}</button>`).join("")}</div>` : ""}
+    root.innerHTML = `<div class="gd-pick">${kinds.length > 1 ? `<div class="seg" role="radiogroup" aria-label="Which guide">${kinds.map(k => `<button type="button" role="radio" aria-checked="${S.kind === k}" class="${S.kind === k ? "on" : ""}" data-gk="${k}">${({ cwg: "For CWG members", apsg: "For APSG members", asc: "For ASC members" })[k]}</button>`).join("")}</div>` : ""}
         ${S.kind === "cwg" && myCwgs.length > 1 ? `<label class="gd-cwg">CWG <select id="gd-cwg">${myCwgs.map(x => `<option${x === S.cwg ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></label>` : ""}
-        ${off ? `<span class="gd-off">Switched off: ${S.kind === "cwg" ? "CWG leads" : "the APSG lead"} can't see this guide. Switch it on under Access.</span>` : ""}</div>
-      <div class="gd-stage" id="gd-stage" tabindex="0" aria-roledescription="presentation" aria-label="${S.kind === "cwg" ? `Guide for ${esc(S.cwg)} members` : "Guide for APSG members"}">
+        ${adm && S.kind === "asc" ? `<span class="gd-off">Only the ASC members ticked under Access can see this guide.</span>` : ""}${off ? `<span class="gd-off">Switched off: ${S.kind === "cwg" ? "CWG leads" : "the APSG lead"} can't see this guide. Switch it on under Access.</span>` : ""}</div>
+      <div class="gd-stage" id="gd-stage" tabindex="0" aria-roledescription="presentation" aria-label="${S.kind === "cwg" ? `Guide for ${esc(S.cwg)} members` : `Guide for ${S.kind.toUpperCase()} members`}">
         <div class="gd-slide${cover ? " cover" : ""}">
-          <div class="gd-text">${cover ? `<div class="gd-logos"><img src="brand/lockup-v1.webp" alt="Asia-Pacific Sharing & Learning Programme">${art ? `<img src="${art.h}" alt="${esc(S.cwg)} Cluster Working Group">` : `<b class="gd-grp">APSG</b>`}</div>
-              <h3 class="gd-title">${esc(title)}</h3><p class="gd-sub">A walk-through for ${S.kind === "cwg" ? esc(S.cwg) : "APSG"} members</p><ol class="gd-agenda">${pts.map(p => `<li>${p}</li>`).join("")}</ol>`
+          <div class="gd-text">${cover ? `<div class="gd-logos"><img src="brand/lockup-v1.webp" alt="Asia-Pacific Sharing & Learning Programme">${art ? `<img src="${art.h}" alt="${esc(S.cwg)} Cluster Working Group">` : `<b class="gd-grp">${S.kind.toUpperCase()}</b>`}</div>
+              <h3 class="gd-title">${esc(title)}</h3><p class="gd-sub">A walk-through for ${S.kind === "cwg" ? esc(S.cwg) : S.kind.toUpperCase()} members</p><ol class="gd-agenda">${pts.map(p => `<li>${p}</li>`).join("")}</ol>`
             : `<span class="gd-k">${S.i} of ${n - 1}</span><h3 class="gd-title">${title}</h3><ul class="gd-pts">${pts.map((p, j) => `<li style="--d:${j}">${p}</li>`).join("")}</ul>${callout ? `<p class="gd-callout">${callout}</p>` : ""}${link ? `<a class="gd-link" href="${esc(link[1])}" target="_blank" rel="noopener">${esc(link[0])} ↗</a>` : ""}`}</div>
           <div class="gd-mock" id="gd-mock"></div></div>
         <div class="gd-ctl"><button type="button" class="gd-nav" data-gd="-1" ${S.i ? "" : "disabled"} aria-label="Previous slide">‹</button>
@@ -3680,7 +3711,7 @@ function pageConsole(a, b) {
     ${v.is_full_admin ? `<section class="console-card" id="cc-pages"><h2 class="h2">Pages and newsletter</h2><div id="pages-editor"></div></section>
     <section class="console-card" id="cc-access"><h2 class="h2">Access</h2><div id="access-editor">${loader("Loading access settings…")}</div></section>` : ""}
     ${(!memberOnly || v.apsg_lead) && guideHtml(v).length ? `<section class="console-card" id="cc-guide"><h2 class="h2">Member guide</h2>
-      <p class="small">A short walk-through of the website for ${guideHtml(v).length > 1 ? "CWG members and APSG members" : guideHtml(v)[0] === "apsg" ? "APSG members" : "your CWG's members"}, with moving examples of each page. In your meeting, share your screen on this page, select <b>Present full screen</b> and use the arrow keys to go through it. Each slide has a link to open the real page if you want to show it live.</p>
+      <p class="small">A short walk-through of the website for ${guideHtml(v).length > 1 ? guideHtml(v).map(k => ({ cwg: "CWG members", apsg: "APSG members", asc: "ASC members" })[k]).join(", ").replace(/, ([^,]+)$/, " and $1") : ({ cwg: "your CWG's members", apsg: "APSG members", asc: "ASC members" })[guideHtml(v)[0]]}, with moving examples of each page. In your meeting, share your screen on this page, select <b>Present full screen</b> and use the arrow keys to go through it. Each slide has a link to open the real page if you want to show it live.</p>
       <div id="gd-root"></div></section>` : ""}
     ${acctKind(v) === "member" ? "" : `<section class="console-card" id="cc-pin">
       ${v.is_full_admin || v.ro || (v.lead_cwgs || []).length ? `<h2 class="h2">CWG PINs</h2>
@@ -4652,8 +4683,11 @@ async function accessEditor() {
   const roleOpts = [["all_leads", "All CWG leads"], ...(a.leads || []).map(l => [`lead:${l.cwg}`, `${l.cwg} CWG lead${l.name ? ` (now ${l.name})` : ""}`])];
   box.innerHTML = `<p class="small">Admins, CWG leads and view-only accounts sign in with their email (work email is fine) and their own PIN. CWG members and contact persons sign in with their email and their CWG's PIN, and can edit only their own territory.</p>
     <label class="toggle"><input type="checkbox" id="ac-lead" ${on("lead_web") ? "checked" : ""}><div><b>CWG leads edit their CWG on this website</b><span>Their CWG's members, and the profiles and contacts of its territories.</span></div></label>
-    <label class="toggle"><input type="checkbox" id="ac-gcwg" ${on("guide_cwg") ? "checked" : ""}><div><b>Member guide for CWG members</b><span>CWG leads see a <b>Member guide</b> in their console to present the website to their members. Admins always see it.</span></div></label>
+    <label class="toggle"><input type="checkbox" id="ac-gcwg" ${on("guide_cwg") ? "checked" : ""}><div><b>Member guide for CWG members</b><span>CWG leads see a Member guide in their console to present the website to their members. Admins always see it.</span></div></label>
     <label class="toggle"><input type="checkbox" id="ac-gapsg" ${on("guide_apsg") ? "checked" : ""}><div><b>Member guide for APSG members</b><span>The APSG lead sees it in their console to present to APSG members.</span></div></label>
+    <div class="ac-asc"><b>Member guide for ASC members: who can present it</b><span class="small">Tick the ASC members who should see the ASC guide in their console. Admins always see it.</span>
+      <div class="ac-asc-list">${(((data.groups || []).find(g => g.key === "asc") || {}).members || []).map(m => { const em = String(m.email || "").trim().toLowerCase();
+        return `<label class="ac-asc-row${em ? "" : " no"}"><input type="checkbox" data-gasc="${esc(em)}" ${em && (st.guide_asc || []).includes(em) ? "checked" : ""} ${em ? "" : "disabled"}><span><b>${esc(m.name || "Member")}</b><small>${em ? esc(em) : "No email yet: add it on the ASC page first"}</small></span></label>`; }).join("") || `<p class="small">No ASC members listed yet.</p>`}</div></div>
     ${V().ro ? "" : `<h3 class="h3" style="margin-top:var(--g4)">Admins</h3>
     <p class="small">Admins can see and change everything on this website, the Calendar and CD Strategies. They sign in with their email and PIN like everyone else, and the site greets them by name. Up to 6 admins. To remove one, clear their row. You can't remove yourself.</p>
     <div class="xa-rows">${[1, 2, 3, 4, 5, 6].map(i => xaRow("admin", i, "Admin")).join("")}</div>
@@ -4686,7 +4720,7 @@ async function accessEditor() {
     if (bad) return Promise.resolve({ error: { message: `This email doesn't look right: ${bad}` } });
     return (async () => {
       if (!V().ro) { const r = await db.rpc("aslp_set_leads", { p_leads: leads }); if (r.error) return r; }
-      return db.rpc("aslp_set_access", { p_settings: { lead_web: $("ac-lead").checked, guide_cwg: $("ac-gcwg").checked, guide_apsg: $("ac-gapsg").checked, member_web: false, focal_cds: false, group_editors: groupsSel,
+      return db.rpc("aslp_set_access", { p_settings: { lead_web: $("ac-lead").checked, guide_cwg: $("ac-gcwg").checked, guide_apsg: $("ac-gapsg").checked, guide_asc: [...box.querySelectorAll("[data-gasc]:checked")].map(x => x.dataset.gasc).filter(Boolean), member_web: false, focal_cds: false, group_editors: groupsSel,
       ...(V().ro ? {} : { admins: xrows("admin"), viewers: xrows("viewer") }) } }); })();
   }, "Access saved. It applies straight away. New admins, CWG leads and viewers choose their PIN under First time? Set up your PIN on the sign-in page."));
 }
