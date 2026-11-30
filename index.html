@@ -1492,6 +1492,7 @@
   .st-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 750; padding: 5px 12px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; } .st-pill i { width: 10px; height: 10px; border-radius: 50%; }
   @media (max-width: 640px) { .mini-cdr { grid-template-columns: 1fr auto; } .mini-cdr .per { grid-column: 1 / -1; } }
   .mini-cal { display: grid; gap: 8px; }
+  .cwg-pw { display: flex; flex-direction: column; gap: 10px; min-width: 0; } .cwg-pw > .cwg-panel { flex: 1; } .cwg-peeks { display: flex; flex-wrap: wrap; gap: 6px; }
   .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px var(--g5); }
   .mini-ev { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); }
   .mini-ev .d { text-align: center; border-radius: 10px; padding: 6px 4px; background: color-mix(in srgb, var(--ev, var(--blue)) 14%, var(--paper)); } .mini-ev .d b { display: block; font-size: 24px; font-weight: 900; line-height: 1; } .mini-ev .d small { font-size: 12.5px; font-weight: 750; text-transform: none; }
@@ -2336,9 +2337,10 @@ function zoneSection(z) {
   return `<section class="zone-sec" style="${zoneVars(z.key)}" aria-label="${esc(z.label)}">
     <div class="zone-sec-head"><a class="zl" href="#/zone/${z.key.toLowerCase()}"><span class="paper-panel"><img src="brand/zone-${z.key.toLowerCase()}.webp" alt="${esc(z.label)}"></span></a>${tintMap(ZMAP[z.key], MAPR["zone-" + z.key.toLowerCase()], "zmap")}</div>
     <div class="cwg-pair">${zc.map(c => { const l = leadOf(c);
-      return `<a class="cwg-panel" style="${cwgVars(c)}" href="#/cwg/${cwgSlug(c)}">${ART(c) ? `<img class="lh" src="${ART(c).h}" alt="${esc(c)} Cluster Working Group">` : `<div class="h2">${esc(c)}</div>`}
+      return `<div class="cwg-pw" style="${cwgVars(c)}"><a class="cwg-panel" style="${cwgVars(c)}" href="#/cwg/${cwgSlug(c)}">${ART(c) ? `<img class="lh" src="${ART(c).h}" alt="${esc(c)} Cluster Working Group">` : `<div class="h2">${esc(c)}</div>`}
         ${l ? `<p class="ld">Led by <b>${esc(l.name || "")}</b>${l.role ? `, ${esc(l.role)}` : ""}${l.territory && terrName(l.territory) ? `, ${esc(shortName(terrName(l.territory)))}` : ""}</p>` : ""}
-        <ul>${cwgPlaces(c).map(x => placeLi(x, false)).join("")}</ul></a>`; }).join("")}</div>
+        <ul>${cwgPlaces(c).map(x => placeLi(x, false)).join("")}</ul></a>
+        <div class="cwg-peeks"><button type="button" class="btn sm" data-peek="up" data-who="${esc(c)}">Latest updates</button><button type="button" class="btn sm" data-peek="cds" data-who="${esc(c)}">CD Strategies progress</button><button type="button" class="btn sm" data-peek="cal" data-who="${esc(c)}">Calendar</button></div></div>`; }).join("")}</div>
   </section>`;
 }
 // ---- standard lists: thematic areas (drawn from The Salvation Army IDS focus areas, OECD-DAC sectors and SDC themes)
