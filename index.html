@@ -1473,6 +1473,32 @@
   .gm-flowline { position: absolute; top: 50%; height: 2px; width: 50%; background: repeating-linear-gradient(90deg, #cfd8e6 0 6px, transparent 6px 10px); } .gm-flowline.l { left: -12%; } .gm-flowline.r { right: -12%; }
   .gm-flowline em { position: absolute; top: -.2em; width: .45em; height: .45em; border-radius: 50%; background: #f5c400; animation: gmDot 2.2s linear infinite; } .gm-flowline em:nth-child(2) { animation-delay: .73s; } .gm-flowline em:nth-child(3) { animation-delay: 1.46s; }
   .gm-flowline.r em { background: #1f8a4c; }
+  /* mini-sites: each CWG and ASLP group page */
+  .mini-nav { position: sticky; top: 68px; z-index: 6; background: color-mix(in srgb, var(--paper) 96%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .mini-nav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: none; } .mini-nav .wrap::-webkit-scrollbar { display: none; }
+  .mini-nav button { font: inherit; font-size: 14.5px; font-weight: 750; white-space: nowrap; border: 0; background: none; color: var(--ink-2); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .mini-nav button:hover { background: var(--paper-2); color: var(--ink); } .mini-nav button.on { background: var(--ink); color: var(--paper); }
+  .mini-sec { scroll-margin-top: 130px; margin-top: var(--g7); } .mini-sec:first-child { margin-top: 0; }
+  .mini-sec > .row-head { border-bottom: 2px solid var(--ink); padding-bottom: var(--g2); margin-bottom: var(--g4); }
+  .mini-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: var(--g5); }
+  .mini-fact { border-radius: 18px; padding: 16px 18px; background: color-mix(in srgb, var(--cwg-a, var(--blue)) 9%, var(--paper)); display: grid; gap: 2px; align-content: start; text-decoration: none; color: inherit; }
+  a.mini-fact:hover { background: color-mix(in srgb, var(--cwg-a, var(--blue)) 16%, var(--paper)); }
+  .mini-fact b { font-size: 34px; font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--cwg-a, var(--ink)); } .mini-fact b.t { font-size: 19px; letter-spacing: -.01em; line-height: 1.2; color: var(--ink); } .mini-fact span { font-size: 14px; color: var(--ink-2); }
+  .mini-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--g4); }
+  .mini-cds { display: grid; gap: 8px; margin-top: var(--g4); }
+  .mini-cdr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; }
+  a.mini-cdr:hover { border-color: var(--ink-3); } .mini-cdr .nm { font-weight: 750; } .mini-cdr .per { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+  .st-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 750; padding: 5px 12px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; } .st-pill i { width: 10px; height: 10px; border-radius: 50%; }
+  @media (max-width: 640px) { .mini-cdr { grid-template-columns: 1fr auto; } .mini-cdr .per { grid-column: 1 / -1; } }
+  .mini-cal { display: grid; gap: 8px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px var(--g5); }
+  .mini-ev { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--line); }
+  .mini-ev .d { text-align: center; border-radius: 10px; padding: 6px 4px; background: color-mix(in srgb, var(--ev, var(--blue)) 14%, var(--paper)); } .mini-ev .d b { display: block; font-size: 24px; font-weight: 900; line-height: 1; } .mini-ev .d small { font-size: 12.5px; font-weight: 750; text-transform: none; }
+  .mini-ev .w b { display: block; font-weight: 750; } .mini-ev .w span { font-size: 14px; color: var(--ink-3); } .mini-ev .k { font-size: 13px; font-weight: 750; padding: 4px 10px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; }
+  .mini-more { margin-top: var(--g4); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mini-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .mini-other { border-radius: 18px; padding: 18px; text-decoration: none; color: #fff; display: grid; gap: 4px; min-height: 110px; align-content: end; }
+  .mini-other b { font-size: 30px; font-weight: 900; letter-spacing: -.03em; line-height: .95; } .mini-other span { font-size: 14px; opacity: .92; }
   /* mocks that copy the real pages */
   .gm-pg { display: flex; flex-direction: column; height: 100%; }
   .gm-lk { height: 1.7em; width: auto; display: block; }
@@ -1808,7 +1834,7 @@ let data = null, db = null;
 async function load() {
   // a request the browser drops on its way (Safari: "Load failed") is tried again, once, after a moment;
   // only reads, so a change is never sent twice
-  const isRead = (url, init) => (init && init.method || "GET") === "GET" || /\/rpc\/(get_|aslp_get_|[a-z_]*_(list|status)$|aslp_list_|cal_whoami|ping)/.test(String(url));
+  const isRead = (url, init) => (init && init.method || "GET") === "GET" || /\/rpc\/(get_|aslp_get_|[a-z_]*_(list|status)$|aslp_list_|cal_whoami|cal_public|ping)/.test(String(url));
   const fetchRetry = async (url, init) => { try { return await fetch(url, init); }
     catch (e) { if (!isRead(url, init) || (init && init.signal && init.signal.aborted)) throw e; await new Promise(r => setTimeout(r, 700)); return fetch(url, init); } };
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: fetchRetry }, auth: { flowType: "implicit", persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
@@ -2511,11 +2537,51 @@ function pageZone(zk) {
 }
 
 // ---- CWG ----
+// ---- mini-sites: a CWG's or an ASLP group's page holds everything from that group ----
+let calPub = null, calPubP = null;
+const loadCal = () => calPub ? Promise.resolve(calPub) : (calPubP = calPubP || db.rpc("cal_public").then(({ data: d, error }) => { calPubP = null; if (error) throw error; return (calPub = d || { types: [], events: [] }); }));
+const calKeyOf = c => { const n = String(c).replace(/[^a-z0-9]/gi, "").toLowerCase(); return ((calPub && calPub.types) || []).filter(t => String(t.label || "").replace(/[^a-z0-9]/gi, "").toLowerCase().endsWith(n) && /cwg/i.test(t.label)).map(t => t.key); };
+const miniNav = items => `<nav class="mini-nav" aria-label="On this page"><div class="wrap">${items.map(([id, t], i) => `<button type="button" data-mgo="${id}"${i ? "" : ' class="on"'}>${esc(t)}</button>`).join("")}</div></nav>`;
+const miniSec = (id, title, body, extra = "") => `<section class="mini-sec" id="ms-${id}"><div class="row-head"><h2 class="h2">${title}</h2>${extra}</div>${body}</section>`;
+function mountMiniNav() {
+  const nav = document.querySelector(".mini-nav"); if (!nav) return;
+  const btns = [...nav.querySelectorAll("[data-mgo]")], secs = btns.map(b => $(`ms-${b.dataset.mgo}`)).filter(Boolean);
+  if (!mountMiniNav.on) { mountMiniNav.on = 1; document.addEventListener("click", e => { const b = e.target.closest("[data-mgo]"); if (!b) return; const t = $(`ms-${b.dataset.mgo}`); if (t) t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }); }
+  const on = () => { if (!nav.isConnected) return window.removeEventListener("scroll", on); let cur = secs[0];
+    secs.forEach(x => { if (x.getBoundingClientRect().top < 160) cur = x; });
+    btns.forEach(b => { const y = cur && b.dataset.mgo === cur.id.slice(3); b.classList.toggle("on", y); if (y) b.scrollIntoView({ block: "nearest", inline: "nearest" }); }); };
+  window.addEventListener("scroll", on, { passive: true }); on();
+}
+const fmtDay = d => { const x = new Date(d + "T00:00:00"); return isNaN(x) ? null : x; };
+const evRange = (a, b) => { const x = fmtDay(a), y = b && b !== a ? fmtDay(b) : null, o = { day: "numeric", month: "long", year: "numeric" };
+  return y ? (x.getMonth() === y.getMonth() && x.getFullYear() === y.getFullYear() ? `${x.getDate()}–${y.toLocaleDateString("en-GB", o)}` : `${x.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} – ${y.toLocaleDateString("en-GB", o)}`) : x.toLocaleDateString("en-GB", o); };
+// upcoming calendar dates for some calendar types (details stay in the Calendar for signed-in members)
+function fillMiniCal(boxId, keysFn, who) {
+  const box = $(boxId); if (!box) return;
+  loadCal().then(cp => { const b = $(boxId); if (!b) return; const keys = keysFn(), ty = Object.fromEntries((cp.types || []).map(t => [t.key, t])), today = new Date().toISOString().slice(0, 10);
+    const evs = (cp.events || []).filter(e => keys.includes(e.cat) || (e.links || []).some(k => keys.includes(k))).filter(e => (e.end || e.start) >= today).slice(0, 6);
+    b.innerHTML = evs.length ? `<div class="mini-cal">${evs.map(e => { const x = fmtDay(e.start), t = ty[e.cat] || {};
+        return `<div class="mini-ev" style="--ev:${esc(t.color || "var(--blue)")}"><div class="d"><b>${x.getDate()}</b><small>${x.toLocaleDateString("en-GB", { month: "short", year: "2-digit" })}</small></div>
+          <div class="w"><b>${esc(t.label ? t.label.replace(/^CWG\s*[–-]\s*/, "") + (/meeting|visit|report|deadline|development|cop/i.test(t.label) ? "" : " meeting") : "ASLP date")}</b><span>${esc(evRange(e.start, e.end))}${(e.links || []).filter(k => k !== e.cat && ty[k]).length ? ` · with ${esc((e.links || []).filter(k => k !== e.cat && ty[k]).map(k => ty[k].label.replace(/^CWG\s*[–-]\s*/, "")).join(", "))}` : ""}</span></div>
+          ${e.kind ? `<span class="k">${e.kind === "online" ? "Online" : "In person"}</span>` : "<span></span>"}</div>`; }).join("")}</div>`
+      : `<p class="empty">No upcoming dates for ${esc(who)} in the Calendar yet.</p>`;
+  }).catch(() => { const b = $(boxId); if (b) b.innerHTML = `<p class="empty">The calendar dates couldn't load. <a class="textlink" href="${CAL_URL}">Open the Calendar</a>.</p>`; });
+}
+// latest updates for one CWG or group; loads them if needed without redrawing the page
+function fillMiniUpdates(boxId, pick, who, allHref) {
+  const draw = () => { const b = $(boxId); if (!b) return; const us = liveUpdates().filter(pick);
+    b.innerHTML = us.length ? `${upGrid(us.slice(0, 6))}${us.length > 6 ? `<div class="mini-more"><a class="btn sm" href="${allHref}">See all ${us.length} ${esc(who)} updates</a></div>` : ""}`
+      : `<p class="empty">No updates from ${esc(who)} yet.</p>`;
+    const f = $(boxId + "-n"); if (f) f.textContent = us.length; };
+  if (updates) return draw();
+  loadUpdates().then(draw).catch(() => { const b = $(boxId); if (b) b.innerHTML = `<p class="empty">The updates couldn't load. Refresh the page to try again.</p>`; });
+}
+const stPill = k => STATUS[k] ? `<span class="st-pill"><i style="background:${STATUS[k][1]}"></i>${STATUS[k][0]}</span>` : `<span class="st-pill"><i style="background:var(--s0)"></i>Not started</span>`;
 function pageCwg(cs) {
   const c = cwgList().find(x => cwgSlug(x) === cs); if (!c) return notFound();
   const z = ZONES.find(x => x.key === zoneOf(c)), l = leadOf(c), ts = terrsOf(c), a = ART(c);
   const countries = [...new Set(ts.flatMap(t => t.countries || []))].sort();
-  pendingMaps.push(() => mountPins("map-cwg", ts));
+  pendingMaps.push(() => mountPins("map-cwg", ts), mountMiniNav, () => fillMiniUpdates("mini-up", u => !isGrp(u) && u.cwg === c, c, `#/updates/${cwgSlug(c)}`), () => fillMiniCal("mini-cal", () => calKeyOf(c), c));
   return `<div style="${cwgVars(c)}">
     ${crumbs([["Home", "#/"], ["Cluster Working Groups", "#/cwgs"], ...(z ? [[z.label, `#/zone/${z.key.toLowerCase()}`]] : []), [c]])}
     <section class="cwg-hero">${a ? tintMap(a.map, a.ratio, "map-bg") : ""}${cwgDecor(c)}<div class="wrap">
@@ -2523,22 +2589,35 @@ function pageCwg(cs) {
       <div class="side">
         ${l ? `<div class="lead-card"><div class="who">CWG lead</div>${contactHtml({ name: l.name, role: [l.role, l.territory && terrName(l.territory)].filter(Boolean).join(", "), email: "" })}</div>` : ""}</div>
     </div></section>
-    <div class="wrap page-body" style="padding-top:var(--g7)">
-      <p class="lede" style="margin-bottom:var(--g6)">${esc(c)} is one of four <a class="textlink" href="#/cwgs">Cluster Working Groups</a>. Its members meet online through the year and in person every two years to share what works, build their teams' skills and shape their territories' Community Development Strategies.</p>
-      <div class="row-head"><h2 class="h2">${ts.length} territories and regions</h2>${viewSwitch("cwgst", [["list", "Territories"], ["theme", "By thematic area"], ["str", "By strength"]])}</div>
-      <div data-vpane="cwgst" data-vk2="theme" hidden><p class="lede gv-lede">${esc(c)}'s territories and regions grouped by the thematic areas they work in.</p>
+    ${miniNav([["overview", "Overview"], ["updates", "Updates"], ["terr", "Territories"], ["support", "Support offered"], ["cds", "CD Strategies"], ["cal", "Calendar"], ["members", "Members"], ["fund", "Funding"], ["map", "Map"]])}
+    <div class="wrap page-body" style="padding-top:var(--g6)">
+      ${miniSec("overview", `About ${esc(c)}`, `<p class="lede">${esc(c)} is one of four <a class="textlink" href="#/cwgs">Cluster Working Groups</a>. Its members meet online through the year and in person every two years to share what works, build their teams' skills and shape their territories' Community Development Strategies.</p>
+        <div class="mini-facts"><button type="button" class="mini-fact" data-mgo="terr" style="border:0;text-align:left;font:inherit;cursor:pointer"><b>${ts.length}</b><span>${ts.length === 1 ? "territory or region" : "territories and regions"}</span></button>
+          ${countries.length ? `<div class="mini-fact"><b>${countries.length}</b><span>${countries.length === 1 ? "country" : "countries"}</span></div>` : ""}
+          <button type="button" class="mini-fact" data-mgo="updates" style="border:0;text-align:left;font:inherit;cursor:pointer"><b id="mini-up-n">…</b><span>updates shared</span></button>
+          ${l ? `<div class="mini-fact"><b class="t">${esc(l.name)}</b><span>CWG lead${l.territory ? `, ${esc(terrName(l.territory))}` : ""}</span></div>` : ""}</div>
+        <div class="mini-links"><a class="btn sm" href="#/updates/${cwgSlug(c)}">${esc(c)} updates</a><a class="btn sm" href="${CDS_URL}">CD Strategies</a><a class="btn sm" href="${CAL_URL}">Calendar 2027–2028</a>${canCwg(c) ? `<a class="btn sm fill" href="#/console/updates/${cwgSlug(c)}">Post a ${esc(c)} update</a>` : ""}</div>`)}
+      ${miniSec("updates", "Latest updates", `<div id="mini-up"><p class="empty">Loading ${esc(c)}'s updates…</p></div>`, `<a class="btn sm" href="#/updates/${cwgSlug(c)}">All ${esc(c)} updates</a>`)}
+      ${miniSec("terr", ts.length === 1 ? "1 territory or region" : `${ts.length} territories and regions`, `<div data-vpane="cwgst" data-vk2="theme" hidden><p class="lede gv-lede">${esc(c)}'s territories and regions grouped by the thematic areas they work in.</p>
         ${groupedView(placesIn([c]), [["", THEME_LIST]], x => themesOf(x.p), null, "Thematic areas will show here once territories add them to their profiles.")}</div>
       <div data-vpane="cwgst" data-vk2="str" hidden><p class="lede gv-lede">${esc(c)}'s territories and regions grouped by their strengths, as named at the Asia Sharing and Learning Forums.</p>
         ${groupedView(placesIn([c]), STRENGTH_GROUPS, x => strengthsOf(x.p), null, "Strengths will show here once territories pick them in their profiles.")}</div>
       <div data-vpane="cwgst" data-vk2="list" class="terr-grid">${ts.map(t => { const p = t.profile || {}, us = unitsOf(t.id).filter(u => u.cwg === c);
         return `<a class="terr-row" href="#/territory/${esc(t.id)}"><div class="nm">${esc(t.name)}</div>
           <div class="where">${t.location ? `${isRegion(t) ? "Regional" : "Territorial"} Headquarters in ${esc(t.location)}` : ""}</div>
-          ${themesOf(p).length ? tags(themesOf(p).slice(0, 4)) : `<span class="small">Profile coming soon</span>`}</a>${unitRows(us)}`; }).join("")}${unitRows(units().filter(u => u.cwg === c && !ts.some(t => t.id === u.parent)))}</div>
-      <div style="margin-top:var(--g6)">${fundPanel(c, `Every territory, command and region in ${esc(c)} can ask the programme to fund these six activities. Many haven't used this yet.`)}</div>
-      ${(() => { const ms = membersOf(c); return `<div class="stack" style="margin-top:var(--g6)"><div class="row-head"><h2 class="h2">${esc(c)} CWG members</h2>${canCwg(c) ? `<a class="btn sm" href="#/console/cwg/${cwgSlug(c)}">Edit members</a>` : ""}</div>
-        ${ms.length ? memberGroups(ms, c) : `<p class="empty">The members of ${esc(c)} will be listed here.</p>`}</div>`; })()}
-      <div style="margin-top:var(--g6)"><div class="aslp-map" id="map-cwg" role="region" aria-label="Map of ${esc(c)} headquarters"></div>${z ? zoneLegend([z.key]) : ""}</div>
-      ${countries.length ? `<div class="stack" style="margin-top:var(--g6)"><h3 class="h3">Countries covered</h3><div class="chips">${countries.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>` : ""}
+          ${themesOf(p).length ? tags(themesOf(p).slice(0, 4)) : `<span class="small">Profile coming soon</span>`}</a>${unitRows(us)}`; }).join("")}${unitRows(units().filter(u => u.cwg === c && !ts.some(t => t.id === u.parent)))}</div>`,
+        viewSwitch("cwgst", [["list", "Territories"], ["theme", "By thematic area"], ["str", "By strength"]]))}
+      ${miniSec("support", "Technical support offered", `<p class="lede gv-lede">What ${esc(c)}'s territories say they can offer others, grouped by field. Each place's own words are shown under its name.</p>${supportView(placesIn([c]))}`)}
+      ${miniSec("cds", "Community Development Strategies", `<div class="sbar" role="img" aria-label="${esc(c)}: ${SKEYS.map(k => `${STATUS[k][0]} ${ts.filter(t => t.status === k).length}`).join(", ")}">${SKEYS.map(k => { const n = ts.filter(t => t.status === k).length;
+          return n ? `<span class="${k === "drafting" ? "dk" : ""}" style="flex:${n};background:${STATUS[k][1]}" title="${STATUS[k][0]}: ${n}">${n}</span>` : ""; }).join("")}</div>
+        <div class="mini-cds">${ts.map(t => `<a class="mini-cdr" href="#/territory/${esc(t.id)}"><span class="nm">${esc(t.name)}</span>${t.strategyPeriod ? `<span class="per">${esc(t.strategyPeriod)}</span>` : "<span></span>"}${stPill(t.status)}</a>`).join("")}</div>`,
+        `<a class="btn sm" href="${CDS_URL}">Open CD Strategies</a>`)}
+      ${miniSec("cal", "Coming up", `<div id="mini-cal"><p class="empty">Loading the calendar…</p></div><p class="small" style="margin-top:var(--g3)">Signed-in members see each entry's details in the Calendar.</p>`, `<a class="btn sm" href="${CAL_URL}">Open the Calendar</a>`)}
+      ${(() => { const ms = membersOf(c); return miniSec("members", `${esc(c)} CWG members`, ms.length ? memberGroups(ms, c) : `<p class="empty">The members of ${esc(c)} will be listed here.</p>`, canCwg(c) ? `<a class="btn sm" href="#/console/cwg/${cwgSlug(c)}">Edit members</a>` : ""); })()}
+      ${miniSec("fund", "Funding for territories", fundPanel(c, `Every territory, command and region in ${esc(c)} can ask the programme to fund these six activities. Many haven't used this yet.`))}
+      ${miniSec("map", "Where we are", `<div class="aslp-map" id="map-cwg" role="region" aria-label="Map of ${esc(c)} headquarters"></div>${z ? zoneLegend([z.key]) : ""}
+        ${countries.length ? `<div class="stack" style="margin-top:var(--g5)"><h3 class="h3">Countries covered</h3><div class="chips">${countries.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>` : ""}`)}
+      ${miniSec("others", "Other Cluster Working Groups", `<div class="mini-others">${cwgList().filter(x => x !== c).map(x => `<a class="mini-other" href="#/cwg/${cwgSlug(x)}" style="background:${zoneOf(x) === "SASIA" ? "#e24a1b" : "#1a5cba"}"><b>${esc(x)}</b><span>${esc(terrsOf(x).map(t => shortName(t.name)).join(", "))}</span></a>`).join("")}</div>`)}
     </div></div>`;
 }
 
@@ -2976,12 +3055,24 @@ const groupPurpose = key => { const T = groupTor(key); if (!T) return "";
 </section>`; };
 function pageGroup(key) {
   const gs = data.groups || [], i = gs.findIndex(x => x.key === key), g = gs[i]; if (!g) return notFound();
+  const hasUp = g.key in PGROUPS, ms = g.members || [], edit = (V().can_groups || []).includes(g.key);
+  pendingMaps.push(mountMiniNav, () => fillMiniCal("mini-cal", () => [g.key], g.short));
+  if (hasUp) pendingMaps.push(() => fillMiniUpdates("mini-up", u => isGrp(u) && u.cwg === g.key, g.short, `#/programmatic/${g.key}`));
+  const purpose = groupPurpose(g.key) + (DIAGRAMS[g.key] ? (pendingMaps.push(() => mountDiagram(g.key)), diagramHtml(g.key)) : "");
   return `${crumbs([["Home", "#/"], ["ASLP Groups", "#/groups"], [g.short]])}
     <div class="wrap"><div class="grp-hero" style="background:${GBG[i % 4]};${i % 4 === 2 ? "color:#000" : ""}">${decor(GSHAPES[i % 4])}<h1><b>${esc(g.short)}</b></h1><div class="gn">${esc(g.name)}</div></div></div>
-    <div class="wrap page-body">${DIAGRAMS[g.key] || (V().can_groups || []).includes(g.key) ? `<div class="grp-actions">${DIAGRAMS[g.key] ? `<button type="button" class="btn fill" data-grp-pdf="${esc(g.key)}">Download one-page summary (PDF)</button>` : ""}${(V().can_groups || []).includes(g.key) ? `<a class="btn" href="#/console/group/${esc(g.key)}">Edit this group</a>` : ""}</div>` : ""}<div class="two-col">
-      <div class="stack"><h2 class="h2">About the ${esc(g.short)}</h2>${g.description ? g.description.split(/\n\s*\n/).map(paraHtml).join("") : `<p class="empty">A description of the ${esc(g.name)} is coming soon.</p>`}</div>
-      <div class="aside-box"><h2 class="h3">Members</h2>${(g.members || []).length ? `<div>${g.members.map(m => contactHtml({ ...m, groupRole: m.groupRole, role: [m.role, m.office, m.territory && (terrName(m.territory) || m.territory)].filter(Boolean).join(", ") })).join("")}</div>` : `<p class="empty">Members will be listed here.</p>`}</div>
-    </div>${groupPurpose(g.key) + (DIAGRAMS[g.key] ? (pendingMaps.push(() => mountDiagram(g.key)), diagramHtml(g.key)) : "")}</div>`;
+    ${miniNav([["about", "About"], ...(hasUp ? [["updates", "Updates"]] : []), ["members", "Members"], ...(purpose ? [["purpose", "Purpose and structure"]] : []), ["cal", "Calendar"], ["others", "Other groups"]])}
+    <div class="wrap page-body" style="padding-top:var(--g6)">
+      ${miniSec("about", `About the ${esc(g.short)}`, `<div class="two-col"><div class="stack">${g.description ? g.description.split(/\n\s*\n/).map(paraHtml).join("") : `<p class="empty">A description of the ${esc(g.name)} is coming soon.</p>`}</div>
+        <div class="stack"><div class="mini-facts" style="margin-top:0;--cwg-a:${GBG[i % 4]}">${hasUp ? `<button type="button" class="mini-fact" data-mgo="updates" style="border:0;text-align:left;font:inherit;cursor:pointer"><b id="mini-up-n">…</b><span>updates shared</span></button>` : ""}
+          <button type="button" class="mini-fact" data-mgo="cal" style="border:0;text-align:left;font:inherit;cursor:pointer"><b class="t">Calendar</b><span>Upcoming ${esc(g.short)} dates</span></button></div>
+          <div class="mini-links" style="margin-top:0">${DIAGRAMS[g.key] ? `<button type="button" class="btn sm fill" data-grp-pdf="${esc(g.key)}">Download one-page summary (PDF)</button>` : ""}${hasUp ? `<a class="btn sm" href="#/programmatic/${g.key}">${esc(g.short)} updates</a>` : ""}<a class="btn sm" href="${CAL_URL}">Calendar 2027–2028</a>${edit ? `<a class="btn sm" href="#/console/group/${esc(g.key)}">Edit this group</a>` : ""}${hasUp && canGroupPost(g.key) ? `<a class="btn sm" href="#/console/updates/${g.key}">Post an ${esc(g.short)} update</a>` : ""}</div></div></div>`)}
+      ${hasUp ? miniSec("updates", "Latest updates", `<div id="mini-up"><p class="empty">Loading ${esc(g.short)} updates…</p></div>`, `<a class="btn sm" href="#/programmatic/${g.key}">All ${esc(g.short)} updates</a>`) : ""}
+      ${miniSec("members", "Members", ms.length ? `<div class="contact-grid">${ms.map(m => contactHtml({ ...m, groupRole: m.groupRole, role: [m.role, m.office, m.territory && (terrName(m.territory) || m.territory)].filter(Boolean).join(", ") })).join("")}</div>` : `<p class="empty">Members will be listed here.</p>`, edit ? `<a class="btn sm" href="#/console/group/${esc(g.key)}">Edit members</a>` : "")}
+      ${purpose ? `<section class="mini-sec" id="ms-purpose">${purpose}</section>` : ""}
+      ${miniSec("cal", "Coming up", `<div id="mini-cal"><p class="empty">Loading the calendar…</p></div><p class="small" style="margin-top:var(--g3)">Signed-in members see each entry's details in the Calendar.</p>`, `<a class="btn sm" href="${CAL_URL}">Open the Calendar</a>`)}
+      ${miniSec("others", "Other ASLP groups", `<div class="mini-others">${gs.map((x, j) => x.key === g.key ? "" : `<a class="mini-other" href="#/group/${esc(x.key)}" style="background:${GBG[j % 4]};${j % 4 === 2 ? "color:#000" : ""}"><b>${esc(x.short)}</b><span>${esc(x.name)}</span></a>`).join("")}</div>`)}
+    </div>`;
 }
 
 
