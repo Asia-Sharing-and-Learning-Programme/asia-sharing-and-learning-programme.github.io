@@ -743,7 +743,7 @@
   .hi-line { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--g7); margin-top: var(--g4); }
   .hi-line::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: linear-gradient(#0a84ff, #f5c400 50%, #e14b1e); border-radius: 4px; }
   .hi-col { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--g5); align-content: start; }
-  .hi-col.r { padding-top: 190px; }   /* staggered, so each card sits beside the gap of the other column */
+  .hi-col.r { padding-top: 0; }   /* the cards are staggered in year order by stackYears() */
   .hi-item { position: relative; scroll-margin-top: 130px; }
   .hi-dot { position: absolute; top: 30px; width: 22px; height: 22px; border-radius: 50%; background: var(--hc); box-shadow: 0 0 0 5px var(--paper); }
   .hi-col.l .hi-dot { right: calc(var(--g7) / -2 - 11px); } .hi-col.r .hi-dot { left: calc(var(--g7) / -2 - 11px); }
@@ -2435,8 +2435,21 @@ document.addEventListener("click", async e => { const b = e.target.closest("[dat
 document.addEventListener("click", e => { const b = e.target.closest("[data-lb]"); if (b) openLightbox(b.dataset.lb, +b.dataset.k); });
 let histTarget = "";
 document.addEventListener("click", e => { const b = e.target.closest("[data-hist-year]"); if (b) histTarget = b.dataset.histYear; });
+// each year starts lower than the one before it, alternating sides, so the dots on the line run in date order
+function stackYears() {
+  const line = document.querySelector(".hi-line"); if (!line) return;
+  const items = HISTORY.map(h => document.getElementById("y-" + h.y)).filter(Boolean);
+  items.forEach(x => x.style.marginTop = "");
+  if (getComputedStyle(line).display !== "grid") return;   // one column on small screens: already in order
+  const gap = 150; let prev = -Infinity;
+  items.forEach(x => { const top = x.offsetTop, want = prev + gap;   // offsetTop is measured from the line, unaffected by fade-in motion
+    if (top < want) x.style.marginTop = `${Math.round(want - top)}px`;
+    prev = x.offsetTop; });
+}
+let stackT = 0; window.addEventListener("resize", () => { clearTimeout(stackT); stackT = setTimeout(stackYears, 150); });
 // highlight the year being read
 function watchYears() {
+  stackYears(); document.querySelectorAll(".hi-card img").forEach(im => { if (!im.complete) im.addEventListener("load", stackYears, { once: true }); });
   if (histTarget) { const t = document.getElementById("y-" + histTarget); histTarget = ""; if (t) setTimeout(() => t.scrollIntoView({ block: "start" }), 60); }
   const chips = document.querySelectorAll("[data-jump-year]"); if (!chips.length || !window.IntersectionObserver) return;
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) chips.forEach(c => c.classList.toggle("on", "y-" + c.dataset.jumpYear === en.target.id)); }), { rootMargin: "-40% 0px -55% 0px" });
