@@ -100,22 +100,20 @@
     function wire(ids) { for (var k in ids) { var b = box.querySelector('#' + k); if (b) b.onclick = (function (f) { return function () { grab(); f(); }; })(ids[k]); } }
     function say(t, cls, html) { var m = box.querySelector('#pin-msg'); if (!m) return; m.className = 'pin-msg ' + (cls || ''); if (html) m.innerHTML = t; else m.textContent = t; }
 
-    function signInView(msg, cls, longPin) {
+    function signInView(msg, cls) {
       box.innerHTML = '<form class="pin" novalidate>' + emailField() +
-        (longPin ? '<label for="pin-pin">Your PIN</label><input type="password" id="pin-pin" autocomplete="current-password" placeholder="PIN">'
-          : digitsHtml('pin-dig', 'Your 6-digit PIN', { show: true, auto: 'current-password' }) + '<p class="pin-note">Your own PIN, or your CWG’s or APSG’s PIN. It signs you in as soon as all 6 numbers are in.</p>') +
-        '<div class="pin-go"><button type="submit" class="pin-btn" id="pin-in">Sign in</button><button type="button" class="pin-link" id="pin-first">First time? Set up your PIN</button><button type="button" class="pin-link" id="pin-forgot">Forgot your PIN?</button>' +
-        (longPin ? '<button type="button" class="pin-link" id="pin-six">Use the 6 boxes</button>' : '<button type="button" class="pin-link" id="pin-long">My PIN is longer than 6 numbers</button>') + '</div>' +
+        digitsHtml('pin-dig', 'Your 6-digit PIN', { show: true, auto: 'current-password' }) + '<p class="pin-note">Your own PIN, or your CWG’s or APSG’s PIN. It signs you in as soon as all 6 numbers are in.</p>' +
+        '<div class="pin-go"><button type="submit" class="pin-btn" id="pin-in">Sign in</button><button type="button" class="pin-link" id="pin-first">First time? Set up your PIN</button><button type="button" class="pin-link" id="pin-forgot">Forgot your PIN?</button></div>' +
         '<div class="pin-msg ' + (cls || '') + '" role="status" aria-live="polite" id="pin-msg">' + (msg || '') + '</div>' + (opts.guide ? WHO : '') + '</form>';
-      wire({ 'pin-first': function () { setView(); }, 'pin-forgot': function () { forgotView(); }, 'pin-long': function () { signInView('', '', true); }, 'pin-six': function () { signInView(); } });
+      wire({ 'pin-first': function () { setView(); }, 'pin-forgot': function () { forgotView(); } });
       var show = box.querySelector('[data-show]'); if (show) show.onclick = function () { var d = box.querySelector('#pin-dig'); var on = d.classList.toggle('show'); show.textContent = on ? 'Hide' : 'Show'; };
-      var busy = false, D = longPin ? null : wireDigits(box.querySelector('#pin-dig'), function () { go(); });
-      var pinNow = function () { return longPin ? box.querySelector('#pin-pin').value : D.value(); };
+      var busy = false, D = wireDigits(box.querySelector('#pin-dig'), function () { go(); });
+      var pinNow = function () { return D.value(); };
       async function go() {
         if (busy) return; grab();
         var pin = pinNow();
         if (!okEmail(email)) { say('Please enter your registered email first.', 'err'); var em = box.querySelector('#pin-email'); if (em) em.focus(); return; }
-        if (!pin || (!longPin && pin.length < 6)) return say('Please enter all 6 numbers of your PIN.', 'err');
+        if (!/^\d{6}$/.test(pin || '')) return say('Please enter all 6 numbers of your PIN.', 'err');
         busy = true; var b = box.querySelector('#pin-in'); b.disabled = true; if (D) D.state('busy'); say('Checking your PIN…'); remember();
         var c = await fn(db, 'aslp-signin', { action: 'signin', email: email, pin: pin }), d = (c && c.data) || {};
         if (d.ok && d.session) { var s2 = await db.auth.setSession(d.session); if (!s2.error) { if (D) D.state('ok'); say('Signed in.', 'ok'); if (opts.onSignedIn) opts.onSignedIn(email); return; } }
@@ -123,6 +121,7 @@
         if (d.reason === 'locked') { if (D) D.state('lock'); b.disabled = true; return say(lockMsg(d.contact), 'err', true); }
         if (D) { D.state('err'); setTimeout(function () { if (box.contains(b)) { D.state(''); D.clear(); } }, 900); }
         if (d.reason === 'not_registered') return say(NOT_REG, 'err');
+        if (d.reason === 'pin_format') return say('Your PIN is exactly 6 numbers. If yours isn’t, choose “Forgot your PIN?” to set a new one.', 'err');
         if (d.reason !== 'wrong') return say('Something went wrong. Please try again.', 'err');
         var left = typeof d.left === 'number' ? ' ' + (d.left === 1 ? '1 try left' : d.left + ' tries left') + ' before your PIN is locked.' : '';
         if (d.member) return say('Wrong PIN.' + left + ' Check your CWG’s PIN with your CWG lead, or the APSG’s PIN with the APSG lead.', 'err');
