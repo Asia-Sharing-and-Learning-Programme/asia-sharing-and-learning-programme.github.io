@@ -1554,18 +1554,25 @@
   .art .a-notes i { animation: aBob 2.6s ease-in-out infinite; } .art .a-notes i:nth-child(2) { animation-delay: .3s; } .art .a-notes i:nth-child(3) { animation-delay: .6s; }
   .art .a-table i { animation: aPulse 2.4s ease-in-out infinite; } .art .a-table i:nth-child(2) { animation-delay: .25s; } .art .a-table i:nth-child(3) { animation-delay: .5s; } .art .a-table i:nth-child(4) { animation-delay: .75s; }
   .art .a-mega { animation: aShout 3.2s ease-in-out infinite; transform-origin: 30% 60%; }
-  .art .a-deco.d1 { animation: aFloat 5s ease-in-out infinite; } .art .a-deco.m1, .art .a-deco.m3 { animation: aFloat 6s ease-in-out infinite; } .art .a-deco.m2, .art .a-deco.m4 { animation: aFloat 7s ease-in-out -2s infinite; }
+  .art .a-deco.d1 { animation: aBob 4.6s ease-in-out infinite; } .art .a-deco.d2 { animation: aSway 3.8s ease-in-out infinite; }
+  .art .a-deco.m1 { animation: aBob 5.2s ease-in-out infinite; } .art .a-deco.m2 { animation: aSway 4.4s ease-in-out -1.2s infinite; } .art .a-deco.m3 { animation: aSpinSlow 14s linear infinite; } .art .a-deco.m4 { animation: aBob 6s ease-in-out -2.4s infinite; }
+  .art .a-slot.x-hero::before, .art .a-slot.x-portrait::before { animation: aSway 3.4s ease-in-out infinite; }
+  .art .a-tape { animation: aFlutter 2.8s ease-in-out infinite; } .art .a-tape.t2 { animation-delay: -1.4s; }
+  .art .a-body h2::before { animation: aPop 3s ease-in-out infinite; } .art .a-body h2:nth-of-type(2n)::before { animation-delay: -1s; } .art .a-body h2:nth-of-type(3n)::before { animation-delay: -2s; }
+  .art .a-pass-stamp { animation: aSway 5s ease-in-out infinite; }
+  .art:not(.is-edit) .a-pass-stamp { animation: aStampR .5s 1.6s cubic-bezier(.3,1.6,.5,1) both, aSway 5s 2.2s ease-in-out infinite; }
   .art:not(.is-edit) .a-head > * { animation: aIn .6s ease-out both; } .art:not(.is-edit) .a-head > :last-child { animation-delay: .1s; }
   .art:not(.is-edit) .a-tri i { transform-origin: left; animation: aGrow .7s cubic-bezier(.2,.7,.2,1) both; } .art:not(.is-edit) .a-tri i:nth-child(2) { animation-delay: .12s; } .art:not(.is-edit) .a-tri i:nth-child(3) { animation-delay: .24s; }
   .art:not(.is-edit) :is(.a-kicker, .a-badge, .a-ann) { animation: aUp .6s .25s ease-out both; }
   .art:not(.is-edit) .a-title { animation: aUp .7s .35s cubic-bezier(.2,.7,.2,1) both; } .art:not(.is-edit) .a-meta { animation: aIn .6s .55s ease-out both; }
   .art:not(.is-edit) .a-cover { animation: aIn .6s ease-out both; } .art:not(.is-edit) .a-pass { animation: aUp .7s .6s ease-out both; }
-  .art:not(.is-edit) .a-pass-visa { animation: aStampV .5s 1.25s cubic-bezier(.3,1.6,.5,1) both; } .art:not(.is-edit) .a-pass-stamp { animation: aStampR .5s 1.6s cubic-bezier(.3,1.6,.5,1) both; }
+  .art:not(.is-edit) .a-pass-visa { animation: aStampV .5s 1.25s cubic-bezier(.3,1.6,.5,1) both; } 
   .art:not(.is-edit) .a-side { animation: aIn .8s ease-out both; }
   @keyframes aMarch { to { stroke-dashoffset: -22; } } @keyframes aPing { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.7); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
   @keyframes aDrift { from { transform: translate(0, 0) rotate(0deg) scale(1); } to { transform: translate(-4%, 5%) rotate(4deg) scale(1.06); } }
-  @keyframes aBob { 50% { translate: 0 -3px; } } @keyframes aPulse { 50% { scale: 1.35; } } @keyframes aShout { 0%, 70%, 100% { rotate: 0deg; scale: 1; } 78% { rotate: -10deg; scale: 1.08; } 86% { rotate: 8deg; } 93% { rotate: -4deg; } }
-  @keyframes aFloat { 50% { translate: 0 -6px; } }
+  @keyframes aBob { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -6px; rotate: 5deg; } } @keyframes aPulse { 50% { scale: 1.35; } } @keyframes aShout { 0%, 70%, 100% { rotate: 0deg; scale: 1; } 78% { rotate: -10deg; scale: 1.08; } 86% { rotate: 8deg; } 93% { rotate: -4deg; } }
+  @keyframes aFloat { 50% { translate: 0 -6px; } } @keyframes aSway { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } } @keyframes aSpinSlow { to { rotate: 360deg; } }
+  @keyframes aFlutter { 0%, 100% { rotate: 0deg; scale: 1; } 50% { rotate: 4deg; scale: 1.04; } } @keyframes aPop { 0%, 100% { scale: 1; } 50% { scale: 1.3; } }
   @keyframes aIn { from { opacity: 0; } } @keyframes aUp { from { opacity: 0; translate: 0 14px; } } @keyframes aGrow { from { transform: scaleX(0); } }
   @keyframes aStampV { from { opacity: 0; scale: 1.5; } } @keyframes aStampR { from { opacity: 0; scale: 1.6; } }
   @media (prefers-reduced-motion: reduce) { .art *, .art { animation: none !important; } .art .a-pass-fly .pl-fly { display: none; } .art .a-pass-fly .pl-still { display: inline; } }
