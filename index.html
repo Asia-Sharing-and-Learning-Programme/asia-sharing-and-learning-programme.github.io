@@ -1548,6 +1548,27 @@
   .art .a-tape-row .a-visa-ov { position: absolute; right: -2%; bottom: -10%; width: clamp(150px, 36cqi, 250px); transform: rotate(-7deg); z-index: 3; mix-blend-mode: multiply; pointer-events: none; }
   .art .a-tape-row .a-visa-ov .a-stp { color: color-mix(in srgb, var(--cwg-a) 50%, #7a1f3d); filter: drop-shadow(0 0 0 #fff); }
   @media (max-width: 560px) { .art .a-pass-route { grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); padding: 14px; gap: 6px; } .art .a-pass-info { padding: 12px 14px 16px; padding-bottom: 44%; padding-right: 14px; min-height: 0; } .art .a-pass-visa { width: 58%; } .art .a-pass-stamp { right: 58%; width: 30%; bottom: 18px; } .art .a-pass-top span + span { display: none; } .art .a-pass-top { padding: 6px 12px; } }
+  /* motion: loops in the template headers, and a short entrance when an update is opened */
+  .art .a-pass-fly .pl-still { display: none; } .art .a-pass-fly .rt { animation: aMarch 1.4s linear infinite; } .art .a-pass-fly .dst { transform-box: fill-box; transform-origin: center; animation: aPing 2.1s ease-out infinite; }
+  .art .a-dd { animation: aDrift 16s ease-in-out infinite alternate; } .art .a-map { animation: aDrift 20s ease-in-out infinite alternate; }
+  .art .a-notes i { animation: aBob 2.6s ease-in-out infinite; } .art .a-notes i:nth-child(2) { animation-delay: .3s; } .art .a-notes i:nth-child(3) { animation-delay: .6s; }
+  .art .a-table i { animation: aPulse 2.4s ease-in-out infinite; } .art .a-table i:nth-child(2) { animation-delay: .25s; } .art .a-table i:nth-child(3) { animation-delay: .5s; } .art .a-table i:nth-child(4) { animation-delay: .75s; }
+  .art .a-mega { animation: aShout 3.2s ease-in-out infinite; transform-origin: 30% 60%; }
+  .art .a-deco.d1 { animation: aFloat 5s ease-in-out infinite; } .art .a-deco.m1, .art .a-deco.m3 { animation: aFloat 6s ease-in-out infinite; } .art .a-deco.m2, .art .a-deco.m4 { animation: aFloat 7s ease-in-out -2s infinite; }
+  .art:not(.is-edit) .a-head > * { animation: aIn .6s ease-out both; } .art:not(.is-edit) .a-head > :last-child { animation-delay: .1s; }
+  .art:not(.is-edit) .a-tri i { transform-origin: left; animation: aGrow .7s cubic-bezier(.2,.7,.2,1) both; } .art:not(.is-edit) .a-tri i:nth-child(2) { animation-delay: .12s; } .art:not(.is-edit) .a-tri i:nth-child(3) { animation-delay: .24s; }
+  .art:not(.is-edit) :is(.a-kicker, .a-badge, .a-ann) { animation: aUp .6s .25s ease-out both; }
+  .art:not(.is-edit) .a-title { animation: aUp .7s .35s cubic-bezier(.2,.7,.2,1) both; } .art:not(.is-edit) .a-meta { animation: aIn .6s .55s ease-out both; }
+  .art:not(.is-edit) .a-cover { animation: aIn .6s ease-out both; } .art:not(.is-edit) .a-pass { animation: aUp .7s .6s ease-out both; }
+  .art:not(.is-edit) .a-pass-visa { animation: aStampV .5s 1.25s cubic-bezier(.3,1.6,.5,1) both; } .art:not(.is-edit) .a-pass-stamp { animation: aStampR .5s 1.6s cubic-bezier(.3,1.6,.5,1) both; }
+  .art:not(.is-edit) .a-side { animation: aIn .8s ease-out both; }
+  @keyframes aMarch { to { stroke-dashoffset: -22; } } @keyframes aPing { 0% { transform: scale(1); opacity: 1; } 70% { transform: scale(1.7); opacity: .2; } 100% { transform: scale(1); opacity: 1; } }
+  @keyframes aDrift { from { transform: translate(0, 0) rotate(0deg) scale(1); } to { transform: translate(-4%, 5%) rotate(4deg) scale(1.06); } }
+  @keyframes aBob { 50% { translate: 0 -3px; } } @keyframes aPulse { 50% { scale: 1.35; } } @keyframes aShout { 0%, 70%, 100% { rotate: 0deg; scale: 1; } 78% { rotate: -10deg; scale: 1.08; } 86% { rotate: 8deg; } 93% { rotate: -4deg; } }
+  @keyframes aFloat { 50% { translate: 0 -6px; } }
+  @keyframes aIn { from { opacity: 0; } } @keyframes aUp { from { opacity: 0; translate: 0 14px; } } @keyframes aGrow { from { transform: scaleX(0); } }
+  @keyframes aStampV { from { opacity: 0; scale: 1.5; } } @keyframes aStampR { from { opacity: 0; scale: 1.6; } }
+  @media (prefers-reduced-motion: reduce) { .art *, .art { animation: none !important; } .art .a-pass-fly .pl-fly { display: none; } .art .a-pass-fly .pl-still { display: inline; } }
   /* brand graphics on every update page */
   .art .a-deco { position: absolute; pointer-events: none; z-index: 0; height: auto; }
   .art .a-deco.d1 { top: clamp(18px, 3.4cqi, 34px); left: 50%; width: clamp(34px, 7cqi, 56px); transform: translateX(-50%) rotate(-8deg); }
@@ -4569,7 +4590,7 @@ function p2pPass(v, edit) {
   const info = [["When", v.when || dLong(v)], ["Where", v.where], ["Who went", v.who]].filter(x => x[1]);
   return `<div class="a-pass"><div class="a-pass-top"><span>ASLP · P2P learning visit</span><span>Sharing &amp; learning pass</span></div>
     <div class="a-pass-route"><div class="a-pass-pt"><small>From</small><b>${esc(big(fr) || (edit ? "Your territory" : "—"))}</b>${v.from && fr.length > 1 ? `<span>${esc(v.from)}</span>` : ""}</div>
-      <div class="a-pass-fly" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M8 58 Q100 -14 192 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><circle cx="8" cy="58" r="5" fill="currentColor"/><circle cx="192" cy="58" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g transform="translate(100 22) scale(1.9)">${PLANE}</g></svg></div>
+      <div class="a-pass-fly" aria-hidden="true"><svg viewBox="0 0 200 70"><path class="rt" d="M8 58 Q100 -14 192 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><circle cx="8" cy="58" r="5" fill="currentColor"/><circle class="dst" cx="192" cy="58" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g class="pl-still" transform="translate(100 22) scale(1.9)">${PLANE}</g><g class="pl-fly"><animateMotion dur="4.2s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .35 1" path="M8 58 Q100 -14 192 58"/><g transform="scale(1.9)">${PLANE}</g></g></svg></div>
       <div class="a-pass-pt to"><small>To</small><b>${esc(big(to) || (edit ? "Host territory" : "—"))}</b>${v.to && to.length > 1 ? `<span>${esc(v.to)}</span>` : ""}</div></div>
     <div class="a-pass-perf"></div>
     <div class="a-pass-info">${info.length ? info.map(([k, x]) => `<div><small>${k}</small><b>${esc(x)}</b></div>`).join("") : `<div><small>When</small><b>${edit ? "Pick the dates above" : ""}</b></div>`}</div>
