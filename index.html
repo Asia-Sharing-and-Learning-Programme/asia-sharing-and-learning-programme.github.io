@@ -84,7 +84,7 @@
   .white .el, .el.white { filter: brightness(0) invert(1); }
   @media (max-width: 760px) { .el.hm { display: none; } .el { scale: .7; } }
   @media (prefers-reduced-motion: no-preference) {
-    .float { animation: float 9s ease-in-out infinite alternate; }
+    .float { animation: none; }
     @keyframes float { from { translate: 0 0; } to { translate: 0 -8px; } }
   }
   /* every small brand shape moves; each gets its own motion, speed and start, and round or flower-like ones also turn */
@@ -6470,7 +6470,7 @@ function moveEls(root) {
     im.dataset.mv = mv; im.style.animation = a.join(", ");
   });
 }
-if (!window.__mvObs) { window.__mvObs = 1; let mvT = 0; new MutationObserver(() => { if (mvT) return; mvT = requestAnimationFrame(() => { mvT = 0; moveEls(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
+if (false && !window.__mvObs) { window.__mvObs = 1; let mvT = 0; new MutationObserver(() => { if (mvT) return; mvT = requestAnimationFrame(() => { mvT = 0; moveEls(); }); }).observe(document.documentElement, { childList: true, subtree: true }); }
 function reveal(root) {
   rvStop();
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
