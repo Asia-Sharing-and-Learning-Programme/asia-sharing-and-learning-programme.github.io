@@ -1521,6 +1521,40 @@
   .pk-grid .ev { background: var(--ev, var(--blue)); color: #fff; font-weight: 800; }
   .pk-evs { display: grid; gap: 4px; margin-top: 8px; } .pk-evs div { font-size: 13px; display: flex; gap: 8px; align-items: baseline; } .pk-evs i { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--ev); transform: translateY(-1px); }
   @media (max-width: 560px) { .peek { width: 100vw; max-width: none; max-height: 92vh; margin: auto 0 0; border-radius: 22px 22px 0 0; } .pk-head img { height: 24px; } .pk-head h2 { font-size: 17px; } .pk-head { padding: 14px 16px 12px; } .pk-body { padding: 14px 16px; } .pk-foot { padding: 12px 16px 16px; } .pk-up { grid-template-columns: 84px minmax(0, 1fr); } }
+  /* P2P: a boarding pass with the route, stamped like a passport; taped photos */
+  .art .a-pass { position: relative; margin: 1.1em 0 2.2em; border-radius: 16px; background: color-mix(in srgb, var(--cwg-a) 7%, #fff); border: 1.5px solid color-mix(in srgb, var(--cwg-a) 28%, #fff); overflow: visible; }
+  .art .a-pass::before { content: ""; position: absolute; inset: 0; border-radius: 15px; pointer-events: none; opacity: .55;
+    background: repeating-radial-gradient(circle at 18% 120%, transparent 0 9px, color-mix(in srgb, var(--cwg-a) 10%, transparent) 9px 10px); }
+  .art .a-pass > * { position: relative; }
+  .art .a-pass-top { display: flex; justify-content: space-between; gap: 10px; background: var(--cwg-a); color: #fff; border-radius: 14px 14px 0 0; padding: 7px 18px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .art .a-pass-route { display: grid; grid-template-columns: minmax(0, 1fr) minmax(70px, 30%) minmax(0, 1fr); align-items: center; gap: 2%; padding: 18px 22px 14px; }
+  .art .a-pass-pt small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #6b6b6b; }
+  .art .a-pass-pt b { display: block; font-size: clamp(17px, 5cqi, 34px); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; color: var(--cwg-a); overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  .art .a-pass-pt span { display: block; font-size: 12.5px; color: #555; margin-top: 3px; line-height: 1.35; } .art .a-pass-pt.to { text-align: right; }
+  .art .a-pass-fly svg { display: block; width: 100%; height: auto; overflow: visible; color: var(--cwg-a); }
+  .art .a-pass-perf { height: 0; border-top: 2px dashed color-mix(in srgb, var(--cwg-a) 30%, #fff); margin: 0 14px; position: relative; }
+  .art .a-pass-perf::before, .art .a-pass-perf::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1.5px solid color-mix(in srgb, var(--cwg-a) 28%, #fff); }
+  .art .a-pass-perf::before { left: -26px; clip-path: inset(0 0 0 50%); } .art .a-pass-perf::after { right: -26px; clip-path: inset(0 50% 0 0); }
+  .art .a-pass-info { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 14px 22px 18px; padding-right: 52%; min-height: 150px; align-content: flex-start; }
+  .art .a-pass-info div small { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #6b6b6b; } .art .a-pass-info div b { font-size: 14.5px; }
+  .art .a-pass-stamp { position: absolute; right: 33%; bottom: 26px; width: clamp(70px, 15cqi, 112px); transform: rotate(-12deg); mix-blend-mode: multiply; opacity: .9; pointer-events: none; z-index: 2; }
+  .art .a-pass-visa { position: absolute; right: 3%; bottom: 16px; width: 33%; transform: rotate(4deg); mix-blend-mode: multiply; pointer-events: none; }
+  .art .a-pass-visa .a-stp { color: color-mix(in srgb, var(--cwg-a) 55%, #7a1f3d); }
+  .art .a-pass-stamp .a-stp { color: color-mix(in srgb, var(--cwg-a) 80%, #000); }
+  .art.is-edit .a-tape { display: none; }
+  .art .a-tape-row { position: relative; margin: 0 0 1.6em; } .art .a-tape-row .a-row { margin: 0; }
+  .art .a-tape { position: absolute; width: clamp(26px, 5cqi, 38px); z-index: 2; pointer-events: none; opacity: .9; }
+  .art .a-tape.t1 { top: -16px; left: 4%; transform: rotate(-55deg); } .art .a-tape.t2 { top: -16px; right: 4%; transform: rotate(55deg); }
+  .art .a-tape-row .a-visa-ov { position: absolute; right: -2%; bottom: -10%; width: clamp(150px, 36cqi, 250px); transform: rotate(-7deg); z-index: 3; mix-blend-mode: multiply; pointer-events: none; }
+  .art .a-tape-row .a-visa-ov .a-stp { color: color-mix(in srgb, var(--cwg-a) 50%, #7a1f3d); filter: drop-shadow(0 0 0 #fff); }
+  @media (max-width: 560px) { .art .a-pass-route { grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); padding: 14px; gap: 6px; } .art .a-pass-info { padding: 12px 14px 16px; padding-bottom: 44%; padding-right: 14px; min-height: 0; } .art .a-pass-visa { width: 58%; } .art .a-pass-stamp { right: 58%; width: 30%; bottom: 18px; } .art .a-pass-top span + span { display: none; } .art .a-pass-top { padding: 6px 12px; } }
+  /* brand graphics on every update page */
+  .art .a-deco { position: absolute; pointer-events: none; z-index: 0; height: auto; }
+  .art .a-deco.d1 { top: clamp(18px, 3.4cqi, 34px); left: 50%; width: clamp(34px, 7cqi, 56px); transform: translateX(-50%) rotate(-8deg); }
+  .art .a-deco.d2 { right: 4%; bottom: 46px; width: clamp(40px, 8cqi, 66px); transform: rotate(10deg); opacity: .95; }
+  .art .a-deco.d3 { left: 1.5%; top: 52%; width: clamp(34px, 6cqi, 48px); transform: rotate(-14deg); opacity: .9; }
+  .art .a-main, .art .a-head, .art .a-foot, .art .a-cover, .art .a-grid { position: relative; z-index: 1; }
+  .art .a-body h2 { position: relative; } .art .a-body h2::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 3px; background: var(--cwg-a); transform: rotate(45deg) translateY(-.12em); margin-right: .45em; }
   /* updates from a PDF or PowerPoint: suggested templates */
   .sg-box { display: grid; gap: 12px; margin-top: var(--g4); padding: var(--g4); border-radius: 18px; background: var(--paper-2); }
   .sg-h { display: grid; gap: 4px; } .sg-h b { font-size: 17px; }
@@ -4519,6 +4553,23 @@ function cropDialog(src, ar) { return new Promise(res => {
     try { cv.toBlob(bl => done(bl ? { blob: bl } : null), "image/jpeg", .9); } catch (er) { d.querySelector(".crop-msg").textContent = "This photo can't be cropped here. Remove it and add it again."; } });
   setTimeout(() => d.querySelector("[data-c=ok]").focus(), 30);
 }); }
+// the route card for a P2P visit: from and to, the plane's arc, then when, where and who
+const PLANE = `<path d="M0-5.5l3 0 6.5 4.6h5.2c1.2 0 2.1.4 2.1.9s-.9.9-2.1.9H9.5L3 5.5H0l3.4-4.6H-2.8l-2 2.3H-7l1.3-3.2L-7-3.2h2.2l2 2.3h6.2z" fill="currentColor"/>`;
+function p2pPass(v, edit) {
+  v = v || {}; const sh = x => String(x || "").split(/,\s*| & /).map(shortName).filter(Boolean);
+  const big = xs => xs.length ? (xs.length > 1 ? `${xs[0]} +${xs.length - 1}` : xs[0]) : "", fr = sh(v.from), to = sh(v.to);
+  const info = [["When", v.when || dLong(v)], ["Where", v.where], ["Who went", v.who]].filter(x => x[1]);
+  return `<div class="a-pass"><div class="a-pass-top"><span>ASLP · P2P learning visit</span><span>Sharing &amp; learning pass</span></div>
+    <div class="a-pass-route"><div class="a-pass-pt"><small>From</small><b>${esc(big(fr) || (edit ? "Your territory" : "—"))}</b>${v.from && fr.length > 1 ? `<span>${esc(v.from)}</span>` : ""}</div>
+      <div class="a-pass-fly" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M8 58 Q100 -14 192 58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="5 6" stroke-linecap="round"/><circle cx="8" cy="58" r="5" fill="currentColor"/><circle cx="192" cy="58" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><g transform="translate(100 22) scale(1.9)">${PLANE}</g></svg></div>
+      <div class="a-pass-pt to"><small>To</small><b>${esc(big(to) || (edit ? "Host territory" : "—"))}</b>${v.to && to.length > 1 ? `<span>${esc(v.to)}</span>` : ""}</div></div>
+    <div class="a-pass-perf"></div>
+    <div class="a-pass-info">${info.length ? info.map(([k, x]) => `<div><small>${k}</small><b>${esc(x)}</b></div>`).join("") : `<div><small>When</small><b>${edit ? "Pick the dates above" : ""}</b></div>`}</div>
+    <div class="a-pass-visa" data-stamp="visa">${stampVisa(v.from, v.to, dLong(v))}</div><div class="a-pass-stamp" data-stamp="round">${stampRound(dShort(v), v.where)}</div></div>`;
+}
+// small brand graphics for each kind of update page
+const ART_DECO = { general: ["g11-01", "g6-09", "g2-07"], p2p: ["g7-01", "g11-04", "g8-03"], training: ["g11-04", "g6-05", "g2-01"], workshop: ["g2-05", "g7-06", "g6-02"], meeting: ["g11-06", "g2-01", "g8-04"],
+  field: ["g7-05", "g11-07", "g6-01"], story: ["g11-02", "g8-06", "g11-07"], activity: ["g2-02", "g8-05", "g11-05"], regular: ["g11-05", "g2-07", "g6-09"], announce: ["g11-03", "g8-05", "g2-02"] };
 function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, facts, fv }) {
   const T = tplOf(tplKey(tpl)), k = T.k, b = artBrand(src), P = photos || {}, tt = esc(title || "");
   const filled = T.photos.filter(x => P[x] && P[x].src);
@@ -4540,9 +4591,9 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
   const foot = `<div class="a-foot"><span class="a-lll"><b>Listen.</b> <b>Learn.</b> <b>Lead.</b></span><span>${esc(b.name)} · Asia-Pacific Sharing &amp; Learning Programme</span></div>`;
   const inner = {
     general: () => `${head}<div class="a-main">${slot("hero", "x-hero")}${h1}${meta}${body}${row(["g1", "g2"], "x-duo")}</div>`,
-    p2p: () => { const v = fv || {}, round = `<div class="a-stp-wrap" data-stamp="round">${stampRound(dShort(v), v.where)}</div>`, visa = `<div data-stamp="visa">${stampVisa(v.from, v.to, dLong(v))}</div>`;
-      return edit ? `${head}<div class="a-main"><div class="a-p2ph"><div><div class="a-kicker">Programme-to-programme learning visit</div>${h1}${meta}</div>${round}</div><div class="a-p2pfx">${fx}<div class="a-visa">${visa}</div></div>${row(["a", "b"], "x-duo x-tall")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`
-        : `${head}<div class="a-main"><div class="a-kicker">Programme-to-programme learning visit</div>${h1}${meta}<div class="a-stamps"><div class="a-visa">${visa}</div>${round}</div>${row(["a", "b"], "x-duo x-tall")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`; },
+    p2p: () => { const v = fv || {}, visa = "", duo = row(["a", "b"], "x-duo x-tall");
+      const taped = duo ? `<div class="a-tape-row"><img class="a-tape t1" src="brand/el/g7-04.webp" alt="" aria-hidden="true"><img class="a-tape t2" src="brand/el/g7-02.webp" alt="" aria-hidden="true">${duo}${visa}</div>` : "";
+      return `${head}<div class="a-main"><div class="a-kicker">Programme-to-programme learning visit</div>${h1}${meta}${edit ? `<div class="a-p2pfx">${fx}</div>` : ""}<div data-stamp="pass">${p2pPass(v, edit)}</div>${taped}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`; },
     training: () => `${cover("Training")}<div class="a-main">${slot("hero", "x-hero x-lift")}${fx}${body}${row(["g1", "g2", "g3", "g4"], "x-quad")}</div>`,
     workshop: () => `${head}<div class="a-main"><div class="a-kicker a-notes"><i></i><i></i><i></i>Workshop</div>${h1}${meta}${fx}${slot("hero", "x-hero x-wide")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
     meeting: () => `${head}<div class="a-main"><div class="a-kicker a-table"><i></i><i></i><i></i><i></i>CWG meeting</div>${h1}${meta}${fx}${slot("hero", "x-hero x-wide")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
@@ -4553,7 +4604,8 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
     activity: () => `${cover("Activity")}<div class="a-main">${slot("hero", "x-hero x-lift")}${fx}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
     regular: () => `${head}<div class="a-main">${h1}${meta}${body}${row(["g1", "g2"], "x-duo")}</div>`,
     announce: () => `${head}<div class="a-main"><div class="a-ann"><span class="a-mega">${MEGA}</span><span>Announcement</span></div>${h1}${meta}${fx}${slot("hero", "x-hero")}${body}</div>` }[k]();
-  return `<article class="art tp-${k}${T.kind === "post" ? " is-post" : ""}${edit || demo ? " is-edit" : ""}" style="${b.vars}">${inner}${foot}</article>`;
+  const dc = ART_DECO[k] || ART_DECO.general, deco = demo ? "" : `<img class="a-deco d1" src="brand/el/${dc[0]}.webp" alt="" aria-hidden="true"><img class="a-deco d2" src="brand/el/${dc[1]}.webp" alt="" aria-hidden="true">${k === "field" ? "" : `<img class="a-deco d3" src="brand/el/${dc[2]}.webp" alt="" aria-hidden="true">`}`;
+  return `<article class="art tp-${k}${T.kind === "post" ? " is-post" : ""}${edit || demo ? " is-edit" : ""}" style="${b.vars}">${deco}${inner}${foot}</article>`;
 }
 // ---- writing check: grammar and spelling (LanguageTool, British English) plus ASLP writing tips ----
 const KNOWN_ACR = new Set("ASLP ASLF CWG CWGS SPEA SASIA TSA ASC APSG SOG FCG NGO NGOS MEAL WASH DRR SHG SHGS AHT MSHTR CD ICD FCD SWI SDC DEZA HQ THQ RHQ DHQ UN CSR PDF ICT IT OK USA UK EU HIV AIDS TB COVID".split(" "));
@@ -4757,7 +4809,7 @@ function updateEditor(u, redraw) {
       ${ann ? `<label><span>Time <em>optional</em></span><input type="time" class="a-in a-fact" data-af="fdate" data-p="whenTime" value="${esc(F.whenTime || "")}"></label>`
         : `<label><span>To <em>if more than one day</em></span><input type="date" class="a-in a-fact" data-af="fdate" data-p="whenEnd" value="${esc(F.whenEnd || "")}" min="${esc(F.whenStart || "")}"></label>`}</div>
       ${F.when && !F.whenStart ? `<small class="a-pk-h">Was: ${esc(F.when)}. Pick the date on the calendar.</small>` : ""}</dd></div>`; };
-  const factsForm = T => (T.facts || []).length ? `<div class="a-fxw">${T.k === "p2p" ? `<p class="a-hint a-p2pq"><b>Where was the visit?</b> Choose who visited (a whole CWG, or one or more territories, regions or countries) and who hosted; the same CWG or a different one both work. This box only makes the passport stamps: it doesn't show on the website.</p>` : ""}<dl class="a-facts is-form">${T.facts.map(([k, l, ex, req]) => T.k === "p2p" && (k === "from" || k === "to") ? pickField(k, l, ex) : k === "when" ? dateField(T, l) : `<div><dt>${esc(l)}${req ? "" : ` <em>optional</em>`}</dt><dd><input class="a-in a-fact" data-af="fact" data-k="${k}" value="${esc(((st.art.doc.facts || {})[k]) || "")}" placeholder="e.g. ${esc(ex)}" aria-label="${esc(l)}"></dd></div>`).join("")}</dl></div>` : "";
+  const factsForm = T => (T.facts || []).length ? `<div class="a-fxw">${T.k === "p2p" ? `<p class="a-hint a-p2pq"><b>Where was the visit?</b> Choose who visited (a whole CWG, or one or more territories, regions or countries) and who hosted; the same CWG or a different one both work. These details fill the travel pass and stamps below, as they'll appear on the website.</p>` : ""}<dl class="a-facts is-form">${T.facts.map(([k, l, ex, req]) => T.k === "p2p" && (k === "from" || k === "to") ? pickField(k, l, ex) : k === "when" ? dateField(T, l) : `<div><dt>${esc(l)}${req ? "" : ` <em>optional</em>`}</dt><dd><input class="a-in a-fact" data-af="fact" data-k="${k}" value="${esc(((st.art.doc.facts || {})[k]) || "")}" placeholder="e.g. ${esc(ex)}" aria-label="${esc(l)}"></dd></div>`).join("")}</dl></div>` : "";
   function drawArticle() {
     const P = artProps(), list = tplsFor(st.kind, P.src);
     if (!list.some(t => t.k === st.art.tpl)) st.art.tpl = list[0].k;
@@ -4785,10 +4837,12 @@ function updateEditor(u, redraw) {
       if (d.facts.whenEnd && d.facts.whenStart && d.facts.whenEnd < d.facts.whenStart) d.facts.whenEnd = "";
       d.facts.when = whenText(d.facts); const en = box.querySelector('.art-desk [data-p="whenEnd"]'); if (en) en.min = d.facts.whenStart || "";
       if (st.art.tpl === "p2p") { const r = box.querySelector(".art-desk [data-stamp=round]"), v = box.querySelector(".art-desk [data-stamp=visa]");
-        if (r) r.innerHTML = stampRound(dShort(d.facts), d.facts.where); if (v) v.innerHTML = stampVisa(d.facts.from, d.facts.to, dLong(d.facts)); } }
+        if (r) r.innerHTML = stampRound(dShort(d.facts), d.facts.where); if (v) v.innerHTML = stampVisa(d.facts.from, d.facts.to, dLong(d.facts));
+        const ps = box.querySelector(".art-desk [data-stamp=pass]"); if (ps) ps.innerHTML = p2pPass(d.facts, true); } }
     else if (k === "fact") { d.facts[f.dataset.k] = f.value;
       if (st.art.tpl === "p2p") { const r = box.querySelector(".art-desk [data-stamp=round]"), v = box.querySelector(".art-desk [data-stamp=visa]");
-        if (r) r.innerHTML = stampRound(dShort(d.facts), d.facts.where); if (v) v.innerHTML = stampVisa(d.facts.from, d.facts.to, dLong(d.facts)); } }
+        if (r) r.innerHTML = stampRound(dShort(d.facts), d.facts.where); if (v) v.innerHTML = stampVisa(d.facts.from, d.facts.to, dLong(d.facts));
+        const ps = box.querySelector(".art-desk [data-stamp=pass]"); if (ps) ps.innerHTML = p2pPass(d.facts, true); } }
     else if (k === "sec") d.s[f.dataset.k] = f.value;
     else if (sec) d.sections[+sec.dataset.si][k] = f.value; else d[k] = f.value;
     keep(); });
