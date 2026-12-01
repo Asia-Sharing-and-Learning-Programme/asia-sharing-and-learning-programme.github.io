@@ -625,12 +625,12 @@
   .chip-btn { border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
   .chip-btn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .ed-rows { display: grid; gap: var(--g2); margin-top: var(--g3); }
-  .ed-row { display: grid; grid-template-columns: .7fr 1.1fr 1.3fr 1.3fr 1fr auto auto; gap: var(--g2); align-items: end; background: var(--paper); border-radius: 14px; padding: var(--g2); }
-  #con-box .ed-row { grid-template-columns: .6fr 1fr 1.2fr 1.4fr auto auto auto; }
-  #con-box.unit-con .ed-row { grid-template-columns: .7fr 1.2fr 1.6fr auto auto; }
+  .ed-row { display: grid; grid-template-columns: .7fr 1fr .9fr 1.3fr 1.3fr 1fr auto auto; gap: var(--g2); align-items: end; background: var(--paper); border-radius: 14px; padding: var(--g2); }
+  #con-box .ed-row { grid-template-columns: .6fr .9fr .9fr 1.2fr 1.4fr auto auto auto; }
+  #con-box.unit-con .ed-row { grid-template-columns: .7fr 1fr 1fr 1.6fr auto auto; }
   .chk-col { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; padding-top: 18px; white-space: nowrap; } .chk-col input { width: 18px; height: 18px; }
-  #gm-box .ed-row { grid-template-columns: 1fr .8fr 1.1fr 1.3fr; }
-  #mem-editor .ed-row { grid-template-columns: .6fr 1fr 1.2fr 1.3fr 1.4fr auto auto; }
+  #gm-box .ed-row { grid-template-columns: 1.1fr .8fr 1fr 1fr; }
+  #mem-editor .ed-row { grid-template-columns: .6fr .9fr .9fr 1.2fr 1.3fr 1.4fr auto auto; }
   #mem-editor .ed-row > label:nth-child(6) { grid-column: span 2; }
   .ed-row .alt-col input { background: transparent; border-style: dashed; color: var(--ink-2); cursor: default; }   /* two lines: role, rank, name, job title / office, email, arrows, remove */
   #gm-box .ed-move { align-self: end; }
@@ -1147,7 +1147,7 @@
   .ro-bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: var(--g3) 0 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, #005fc0 10%, var(--paper)); border: 1.5px solid #005fc0; }
   .ro-bar b { color: #005fc0; font-weight: 800; } .ro-bar span { font-size: 15px; color: var(--ink-2); }
   .xa-rows { display: grid; gap: 8px; margin-top: var(--g2); }
-  .xa-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; align-items: end; }
+  .xa-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; align-items: end; }
   .xa-row label { display: grid; gap: 4px; } .xa-row label span { font-size: 13px; font-weight: 700; color: var(--ink-3); }
   .xa-row input { width: 100%; min-width: 0; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: var(--paper); color: var(--ink); }
   .xa-n { font-weight: 800; font-size: 14.5px; padding-bottom: 11px; }
@@ -1654,6 +1654,8 @@
   .art .a-mdate { display: inline-flex; } .art .a-md { font: inherit; color: inherit; background: transparent; border: 1.5px dashed currentColor; border-radius: 8px; padding: 1px 6px; cursor: pointer; opacity: .95; }
   .art .a-cover .a-md { color-scheme: dark; } .art .a-md::-webkit-calendar-picker-indicator { cursor: pointer; }
   .art .a-md:hover, .art .a-md:focus { border-style: solid; outline: none; }
+  /* first and last name boxes sit as two cells in whatever grid holds them */
+  .np { display: contents; }
   /* PIN keeper */
   .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   .pk-card { text-align: left; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--line, rgba(127,127,127,.3)); border-radius: 12px; }
@@ -5386,7 +5388,7 @@ async function accessEditor() {
     $("ac-retry").onclick = () => { box.innerHTML = loader("Loading access settings…"); accessEditor(); }; return; }
   const st = a.settings || {}, ge = st.group_editors || {}, on = k => st[k] !== false;
   const xa = (k, i) => k === "admin" ? (a.mainAdmins || []).map(x => typeof x === "string" ? { email: x } : x)[i - 1] || {} : (a.extra || []).find(x => x.kind === k && x.slot === i) || {};
-  const xaRow = (k, i, l) => `<div class="xa-row"><span class="xa-n">${l} ${i}</span><label><span>Name</span><input type="text" data-xa="${k}" data-xf="name" value="${esc(xa(k, i).name || "")}" placeholder="Name" autocomplete="off"></label>
+  const xaRow = (k, i, l) => `<div class="xa-row"><span class="xa-n">${l} ${i}</span>${nameInputs(`data-xa="${k}" data-xf="name"`, xa(k, i).name)}
     <label><span>Email</span><input type="email" data-xa="${k}" data-xf="email" value="${esc(xa(k, i).email || "")}" placeholder="Empty slot" autocomplete="off"></label></div>`;
   const CWGS = [...new Set([...(data.territories || []).map(t => t.cwg), ...(a.leads || []).map(l => l.cwg)].filter(Boolean))].sort();
   const lead = c => (a.leads || []).find(l => l.cwg === c) || {};
@@ -5406,7 +5408,7 @@ async function accessEditor() {
     <div class="xa-rows">${[1, 2, 3, 4].map(i => xaRow("viewer", i, "Viewer")).join("")}</div>
     <h3 class="h3" style="margin-top:var(--g4)">CWG leads</h3>
     <p class="small">One lead per CWG, with their name and email. They choose their own PIN on the sign-in page (an admin approves it), manage their CWG and set its CWG PIN under PINs. To remove a lead, clear the email.</p>
-    <div class="xa-rows">${CWGS.map(c => `<div class="xa-row" data-lead-row="${esc(c)}"><span class="xa-n">${esc(c)}</span><label><span>Name</span><input type="text" data-lf="name" value="${esc(lead(c).name || "")}" placeholder="Name" autocomplete="off"></label>
+    <div class="xa-rows">${CWGS.map(c => `<div class="xa-row" data-lead-row="${esc(c)}"><span class="xa-n">${esc(c)}</span>${nameInputs(`data-lf="name"`, lead(c).name)}
       <label><span>Email</span><input type="email" data-lf="email" data-was="${esc(lead(c).email || "")}" value="${esc(lead(c).email || "")}" placeholder="No lead yet" autocomplete="off"></label></div>`).join("")}</div>`}
     <h3 class="h3" style="margin-top:var(--g4)">Who can edit each ASLP Group page</h3>
     <p class="small">Besides admins. Group members listed on a page don't get access.</p>
@@ -5463,8 +5465,20 @@ const zoneTerrSelect = (vals, terrOpts) => { const groups = {}; terrOpts.forEach
   return `<select data-k="territory"><option value="">Not linked to a territory</option>${Object.keys(groups).sort().map(g => `<optgroup label="${esc(g)}">${groups[g].map(t =>
     `<option value="${esc(t.id)}|"${cur === t.id + "|" ? " selected" : ""}>${esc(terrLabel(t))}${allUnits().some(u => u.parent === t.id) ? " (headquarters)" : ""}</option>${allUnits().filter(u => u.parent === t.id).map(u => u.name).map(u => `<option value="${esc(t.id)}|${esc(u)}"${cur === t.id + "|" + u ? " selected" : ""}>\u00a0\u00a0\u00a0↳ ${esc(u)}</option>`).join("")}`).join("")}${units().filter(u => u.cwg === g && !groups[g].some(t => t.id === u.parent) && terrOpts.some(t => t.id === u.parent)).map(u =>
     `<option value="${esc(u.parent)}|${esc(u.name)}">${esc(u.name)} (${esc(shortName(terrName(u.parent)))} Territory)</option>`).join("")}</optgroup>`).join("")}</select>`; };
+// ---- people's names: first name, then last name (optional; some people have only one name) ----
+// Saved as one name, "First Last". When a last name has more than one word, its words are joined with
+// non-breaking spaces, so the name splits back the same way next time (it looks the same on the page).
+const splitName = n => { const t = String(n || "").trim(), i = t.lastIndexOf(" "); const sp = x => x.replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
+  return i < 0 ? { first: sp(t), last: "" } : { first: sp(t.slice(0, i)), last: sp(t.slice(i + 1)) }; };
+const joinName = (f, l) => { f = String(f || "").replace(/\s+/g, " ").trim(); l = String(l || "").replace(/\s+/g, " ").trim(); if (!f) return l; return l ? `${f} ${l.replace(/ /g, "\u00A0")}` : f; };
+// two boxes (first, last) that keep a hidden box with the whole name up to date, so every form saves "name" as before
+const nameInputs = (hiddenAttrs, val, lab = ["First name", "Last name (optional)"]) => { const { first, last } = splitName(val);
+  return `<span class="np"><input type="hidden" ${hiddenAttrs} value="${esc(val || "")}"><label><span>${lab[0]}</span><input type="text" data-nf="f" value="${esc(first)}" placeholder="First name" autocomplete="off"></label><label><span>${lab[1]}</span><input type="text" data-nf="l" value="${esc(last)}" placeholder="If they have one" autocomplete="off"></label></span>`; };
+document.addEventListener("input", e => { const w = e.target.closest && e.target.closest(".np"); if (!w || !e.target.dataset.nf) return;
+  const h = w.querySelector("input[type=hidden]"); h.value = joinName(w.querySelector('[data-nf="f"]').value, w.querySelector('[data-nf="l"]').value); });
 const fieldRow = (cols, vals, terrOpts) => `<div class="ed-row">${cols.map(([k, l, ph]) => k === "territory"
   ? `<label><span>${l}</span>${zoneTerrSelect(vals, terrOpts)}</label>`
+  : k === "name" ? nameInputs(`data-k="name"`, vals.name)
   : k === "is_member" ? `<label class="chk-col"><input type="checkbox" data-k="is_member"${vals.is_member || vals.isMember ? " checked" : ""}><span>${l}</span></label>`
   : `<label><span>${l}</span><input data-k="${k}" type="${k === "email" ? "email" : "text"}" value="${esc(vals[k] || "")}" placeholder="${esc(ph || "")}"></label>`).join("")}
   <div class="ed-move"><button type="button" class="ed-up" aria-label="Move up" title="Move up">↑</button><button type="button" class="ed-down" aria-label="Move down" title="Move down">↓</button></div>
