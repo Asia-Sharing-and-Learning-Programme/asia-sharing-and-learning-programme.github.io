@@ -1327,7 +1327,9 @@
   .art .a-pk-h { display: block; margin-top: 4px; font-size: 11.5px; color: #888; } .art .a-facts [data-pick-other] { margin-top: 6px; }
   .art .a-facts.is-form .a-pk, .art .a-facts.is-form .a-dates { grid-column: 1 / -1; }
   .art .a-dt { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .art .a-dt input { min-width: 0; width: 100%; box-sizing: border-box; }
-  .art .a-fxopt { margin: 0 0 8px; } .art .a-dt label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; color: #666; } .art .a-dt em { font-style: normal; font-weight: 500; color: #999; }
+  .art .a-fxtop { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; margin: 0 0 8px; } .art .a-fxopt { margin: 0; }
+  .art .a-fxclr { font: inherit; font-size: 12.5px; font-weight: 750; flex: none; border: 1.5px solid currentColor; color: var(--cwg-a); background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .art .a-fxclr:hover { background: var(--cwg-a); color: #fff; border-color: var(--cwg-a); } .art .a-dt label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; color: #666; } .art .a-dt em { font-style: normal; font-weight: 500; color: #999; }
   .art .a-p2pfx { display: grid; grid-template-columns: minmax(0, 1fr) 36%; gap: 4%; align-items: center; margin-bottom: 2.4em; } .art .a-visa { padding: 8px 4px; } .art .a-p2pfx .a-facts { margin: 0; grid-template-columns: 1fr 1fr; }
   .art .a-visa > div { transform: rotate(4deg); } .art .a-p2pfx > :only-child { grid-column: 1 / -1; }
   .art .a-visa .a-stp { color: color-mix(in srgb, var(--cwg-a) 55%, #7a1f3d); }
@@ -4981,7 +4983,7 @@ function updateEditor(u, redraw) {
       ${ann ? `<label><span>Time <em>optional</em></span><input type="time" class="a-in a-fact" data-af="fdate" data-p="whenTime" value="${esc(F.whenTime || "")}"></label>`
         : `<label><span>To <em>if more than one day</em></span><input type="date" class="a-in a-fact" data-af="fdate" data-p="whenEnd" value="${esc(F.whenEnd || "")}" min="${esc(F.whenStart || "")}"></label>`}</div>
       ${F.when && !F.whenStart ? `<small class="a-pk-h">Was: ${esc(F.when)}. Pick the date on the calendar.</small>` : ""}</dd></div>`; };
-  const factsForm = T => (T.facts || []).length ? `<div class="a-fxw">${T.k === "p2p" ? `<p class="a-hint a-p2pq"><b>Where was the visit?</b> Choose who visited (a whole CWG, or one or more territories, regions or countries) and who hosted; the same CWG or a different one both work. These details fill the travel pass and stamps below, as they'll appear on the website.</p>` : ""}<p class="a-hint a-fxopt">All the details in this box are optional. Fill in what you know; anything left empty won't show.</p><dl class="a-facts is-form">${T.facts.map(([k, l, ex, req]) => T.k === "p2p" && (k === "from" || k === "to") ? pickField(k, l, ex) : k === "when" ? dateField(T, l) : `<div><dt>${esc(l)}</dt><dd><input class="a-in a-fact" data-af="fact" data-k="${k}" value="${esc(((st.art.doc.facts || {})[k]) || "")}" placeholder="e.g. ${esc(ex)}" aria-label="${esc(l)}"></dd></div>`).join("")}</dl></div>` : "";
+  const factsForm = T => (T.facts || []).length ? `<div class="a-fxw">${T.k === "p2p" ? `<p class="a-hint a-p2pq"><b>Where was the visit?</b> Choose who visited (a whole CWG, or one or more territories, regions or countries) and who hosted; the same CWG or a different one both work. These details fill the travel pass and stamps below, as they'll appear on the website.</p>` : ""}<div class="a-fxtop"><p class="a-hint a-fxopt">All the details in this box are optional. Fill in what you know; anything left empty won't show.</p><button type="button" class="a-fxclr" data-fxclear>Clear all</button></div><dl class="a-facts is-form">${T.facts.map(([k, l, ex, req]) => T.k === "p2p" && (k === "from" || k === "to") ? pickField(k, l, ex) : k === "when" ? dateField(T, l) : `<div><dt>${esc(l)}</dt><dd><input class="a-in a-fact" data-af="fact" data-k="${k}" value="${esc(((st.art.doc.facts || {})[k]) || "")}" placeholder="e.g. ${esc(ex)}" aria-label="${esc(l)}"></dd></div>`).join("")}</dl></div>` : "";
   function drawArticle() {
     const P = artProps(), list = tplsFor(st.kind, P.src);
     if (!list.some(t => t.k === st.art.tpl)) st.art.tpl = list[0].k;
@@ -5033,6 +5035,7 @@ function updateEditor(u, redraw) {
   });
   $("ue-file").addEventListener("keydown", e => { if (e.target.matches("[data-af=title], [data-af=h], [data-af=by], [data-af=fact]") && e.key === "Enter") e.preventDefault(); });
   $("ue-file").addEventListener("click", async e => {
+    if (e.target.closest("[data-fxclear]")) { st.art.doc.facts = {}; drawArticle(); keep(); msg("The details box is cleared.", "ok"); return; }
     const sg = e.target.closest("[data-sugg]"); if (sg && st.extract) { const k = sg.dataset.sugg, m = mapExtract(st.extract, k);
       st.kind = "article"; st.art = { tpl: k, doc: m.doc, photos: m.photos, fromFile: true };
       if (m.title) $("ue-title").value = m.title; if (m.doc.facts.whenStart) $("ue-date").value = m.doc.facts.whenStart;
