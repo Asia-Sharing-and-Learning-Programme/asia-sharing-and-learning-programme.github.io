@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1245,6 +1245,10 @@
   .art .a-body h2 { font-size: 1.42em; line-height: 1.2; font-weight: 800; margin: 1.3em 0 .4em; color: #111; }
   .art .a-body h3 { font-size: 1.12em; line-height: 1.25; font-weight: 800; margin: 1.1em 0 .3em; color: var(--cwg-a); }
   .art .a-body p { margin: 0 0 .9em; }
+  /* body text in updates is justified (straight edges on both sides); hyphenation keeps the spacing even */
+  .art .a-body p, .art .a-rich p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+  .art .a-body section.x-big p, .art .a-rich.x-big p, .art .a-body blockquote { text-align: left; hyphens: manual; }
+  .art .a-body li, .art .a-rich li { text-align: left; hyphens: auto; -webkit-hyphens: auto; }   /* short list lines would get wide gaps if justified */
   .art .a-body ul, .art .a-body ol { margin: 0 0 .9em; padding-left: 1.3em; } .art .a-body li { margin: .2em 0; }
   .art .a-body blockquote { margin: 1.1em 0; padding: .15em 0 .15em 1em; border-left: 4px solid var(--cwg-a); font-size: 1.14em; font-weight: 600; line-height: 1.45; color: #222; }
   .art .a-body figure { margin: 1.2em 0; break-inside: avoid; } .art .a-body img { display: block; width: 100%; height: auto; border-radius: 6px; }
