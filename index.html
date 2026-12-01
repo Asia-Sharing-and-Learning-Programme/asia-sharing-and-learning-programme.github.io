@@ -1654,6 +1654,16 @@
   .art .a-mdate { display: inline-flex; } .art .a-md { font: inherit; color: inherit; background: transparent; border: 1.5px dashed currentColor; border-radius: 8px; padding: 1px 6px; cursor: pointer; opacity: .95; }
   .art .a-cover .a-md { color-scheme: dark; } .art .a-md::-webkit-calendar-picker-indicator { cursor: pointer; }
   .art .a-md:hover, .art .a-md:focus { border-style: solid; outline: none; }
+  /* PIN keeper */
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .pk-card { text-align: left; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--line, rgba(127,127,127,.3)); border-radius: 12px; }
+  .pk-card small { opacity: .7; } .pk-pin { font: 700 20px/1.2 ui-monospace, Menlo, monospace; letter-spacing: .12em; }
+  .pk-q { width: 100%; max-width: 420px; font: inherit; padding: 9px 12px; border: 1.5px solid rgba(127,127,127,.45); border-radius: 10px; background: transparent; color: inherit; margin: 6px 0 10px; }
+  .pk-list { display: flex; flex-direction: column; gap: 6px; max-height: 520px; overflow: auto; }
+  .pk-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 10px; background: rgba(127,127,127,.07); flex-wrap: wrap; }
+  .pk-row small { display: block; opacity: .75; } .pk-row.lk { background: rgba(220,60,40,.1); }
+  .pk-st { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .pk-tag { font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(127,127,127,.15); } .pk-tag.ok { background: rgba(30,140,80,.15); } .pk-tag.lk { background: #c8321e; color: #fff; }
   /* the formatting bar above a writing box */
   .fmt-bar { position: absolute; z-index: 70; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: #16161d; color: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.2); max-width: calc(100vw - 16px); }
   .fmt-bar[hidden] { display: none; }
@@ -4184,7 +4194,15 @@ function pageConsole(a, b) {
         <label><span>New PIN</span><input type="password" id="mp-a" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" data-ro-ok placeholder="6 numbers"></label>
         <label><span>Type it again</span><input type="password" id="mp-b" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="new-password" data-ro-ok></label>
         <div class="ed-actions full"><button type="submit" class="btn fill" id="mp-save" data-ro-ok>Change my PIN</button><span class="ed-msg" id="mp-msg" role="status"></span></div>
-      </form>` : `<h2 class="h2">How you sign in</h2><div class="pin-how"><div class="wel-ic">${WICON.pinset}</div><p class="small">You sign in with your registered email${myTerrs(v).length ? ` (registered for ${esc(myTerrs(v).join(" and "))})` : ""} and your CWG's PIN. There's no PIN of your own to set up or change. If your CWG lead changes the PIN, they'll give you the new one; if it stops working, ask them for the current one.</p></div>`}</section>`}
+      </form>${v.is_full_admin && !v.ro ? `
+      <h3 class="h3" style="margin-top:var(--g5)">Backup password</h3>
+      <p class="small">If you forget your PIN or it gets locked, choose <b>Admin? Sign in with your password</b> on the sign-in page and use this instead. Signing in with it also unlocks your PIN. <span id="apw-state"></span></p>
+      <form id="my-apw" class="ed-grid" autocomplete="off" style="max-width:560px">
+        <label><span>Backup password</span><input type="password" id="apw-a" autocomplete="new-password" minlength="10" placeholder="At least 10 characters, with letters"></label>
+        <label><span>Type it again</span><input type="password" id="apw-b" autocomplete="new-password"></label>
+        <div class="ed-actions full"><button type="submit" class="btn fill" id="apw-save">Save backup password</button><span class="ed-msg" id="apw-msg" role="status"></span></div>
+      </form>
+      <div id="pin-keeper" hidden></div>` : ""}` : `<h2 class="h2">How you sign in</h2><div class="pin-how"><div class="wel-ic">${WICON.pinset}</div><p class="small">You sign in with your registered email${myTerrs(v).length ? ` (registered for ${esc(myTerrs(v).join(" and "))})` : ""} and your CWG's PIN. There's no PIN of your own to set up or change. If your CWG lead changes the PIN, they'll give you the new one; if it stops working, ask them for the current one.</p></div>`}</section>`}
   </div>`;
 }
 // ---- console: ASLP group details and members ----
@@ -5776,7 +5794,7 @@ async function pinConsole() {
     if (!res.ok) { m.className = "ed-msg err"; m.textContent = res.message; return; }
     $("mp-a").value = $("mp-b").value = ""; m.className = "ed-msg ok"; m.textContent = "PIN changed. Use it next time you sign in.";
   });
-  cwgPins($("cwg-pins")); groupPins($("grp-pins")); pinPeople($("pin-people"));
+  cwgPins($("cwg-pins")); groupPins($("grp-pins")); pinPeople($("pin-people")); adminPw(); pinKeeper($("pin-keeper"));
   const box = $("pin-reqs"); if (!box) return;
   const draw = async () => {
     const { data: rs, error } = await db.rpc("aslp_pin_requests_list");
@@ -5793,6 +5811,55 @@ async function pinConsole() {
       if (e2 || (r && r.error)) { let msg = (r && r.error) || ""; try { if (!msg && e2 && e2.context) msg = (await e2.context.json()).error; } catch (x) {} alert0(msg || "That didn't work. Please try again."); }
       draw();
     }));
+  };
+  draw();
+}
+// admins: a backup password for when their PIN is forgotten or locked
+async function adminPw() {
+  const f = $("my-apw"); if (!f) return;
+  const showState = async () => { const st = $("apw-state"); if (!st) return; const { data: d } = await db.rpc("aslp_admin_password_status");
+    st.innerHTML = d && d.set ? `<b>You have one</b>, set ${esc(new Date(d.set_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }))}. Saving a new one replaces it.` : `<b>You haven't set one yet.</b>`; };
+  showState();
+  f.addEventListener("submit", async e => {
+    e.preventDefault(); const a = $("apw-a").value, b = $("apw-b").value, m = $("apw-msg"); m.className = "ed-msg err";
+    if (a.length < 10) return m.textContent = "Use at least 10 characters.";
+    if (/^\d+$/.test(a)) return m.textContent = "Use letters as well as numbers, so it's different from a PIN.";
+    if (a !== b) return m.textContent = "The two passwords don't match.";
+    $("apw-save").disabled = true; m.className = "ed-msg"; m.textContent = "Saving…";
+    const { error } = await db.rpc("aslp_set_admin_password", { p_pw: a }); $("apw-save").disabled = false;
+    if (error) { m.className = "ed-msg err"; m.textContent = error.message || "That didn't work. Please try again."; return; }
+    $("apw-a").value = $("apw-b").value = ""; m.className = "ed-msg ok"; m.textContent = "Saved. Keep it somewhere safe."; showState();
+  });
+}
+// the PIN keeper: sees the CWG and APSG PINs, and everyone's sign-in state, and can unlock anyone
+async function pinKeeper(box) {
+  if (!box) return; const { data: isK } = await db.rpc("aslp_is_pin_keeper"); if (!isK) return;
+  box.hidden = false;
+  const fmtD = d => d ? new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+  const draw = async () => {
+    box.innerHTML = loader("Loading…");
+    const { data: d, error } = await db.rpc("aslp_pin_keeper_view");
+    if (error || !d) { box.innerHTML = `<p class="small">Couldn't load this. ${esc((error && error.message) || "")}</p>`; return; }
+    const g = d.groups || [], ppl = d.people || [], q = box.dataset.q || "";
+    const rows = ppl.filter(x => !q || `${x.email} ${x.name || ""} ${x.role}`.toLowerCase().includes(q.toLowerCase()));
+    box.innerHTML = `<h2 class="h2" style="margin-top:var(--g5)">PIN keeper</h2>
+      <p class="small">Only you see this. Keep the PINs private: share a group's PIN only with that group's members or lead.</p>
+      <h3 class="h3" style="margin-top:var(--g4)">Group PINs</h3>
+      <div class="pk-grid">${g.map(x => `<div class="pk-card"><small>${esc(x.kind)}</small><b>${esc(x.name)}</b>
+        ${x.pin ? `<span class="pk-pin" data-pk-pin="${esc(x.pin)}">••••••</span><button type="button" class="btn sm" data-pk-show>Show</button>`
+          : `<span class="small">${x.set ? "Set before the keeper copy existed. Set it again in <b>CWG PINs</b> above to see it here." : "No PIN yet."}</span>`}
+        ${x.set_at ? `<small>Set ${esc(fmtD(x.set_at))}</small>` : ""}</div>`).join("")}</div>
+      <h3 class="h3" style="margin-top:var(--g5)">People and emails</h3>
+      <p class="small">Personal PINs are stored one-way, so nobody (including you) can read them. If someone is locked, unlock them. If they forgot their PIN, reset it in <b>Reset someone's PIN</b> above and they choose a new one.</p>
+      <input type="search" class="pk-q" placeholder="Search by name or email" value="${esc(q)}" aria-label="Search people">
+      <div class="pk-list">${rows.map(x => `<div class="pk-row${x.fails >= 5 ? " lk" : ""}"><div><b>${esc(x.name || x.email)}</b><small>${esc(x.email)} · ${esc(x.role)}</small></div>
+        <div class="pk-st">${x.fails >= 5 ? `<span class="pk-tag lk">Locked</span>` : x.fails ? `<span class="pk-tag">${x.fails} wrong ${x.fails === 1 ? "try" : "tries"}</span>` : ""}
+          ${x.has_pin ? `<span class="pk-tag ok">Own PIN${x.pin_set_at ? ` · ${esc(fmtD(x.pin_set_at))}` : ""}</span>` : ""}${x.pending ? `<span class="pk-tag">Request waiting</span>` : ""}${x.pw ? `<span class="pk-tag ok">Password</span>` : ""}
+          ${x.fails ? `<button type="button" class="btn sm fill" data-pk-unlock="${esc(x.email)}">Unlock</button>` : ""}</div></div>`).join("") || `<p class="small">No one matches.</p>`}</div>`;
+    box.querySelectorAll("[data-pk-show]").forEach(b => b.addEventListener("click", () => { const p = b.previousElementSibling, on = b.textContent === "Show"; p.textContent = on ? p.dataset.pkPin : "••••••"; b.textContent = on ? "Hide" : "Show"; }));
+    const qi = box.querySelector(".pk-q"); qi.addEventListener("input", () => { box.dataset.q = qi.value; clearTimeout(qi._t); qi._t = setTimeout(async () => { const pos = qi.selectionStart; await draw(); const n = box.querySelector(".pk-q"); n.focus(); n.setSelectionRange(pos, pos); }, 300); });
+    box.querySelectorAll("[data-pk-unlock]").forEach(b => b.addEventListener("click", async () => { b.disabled = true; b.textContent = "Unlocking…";
+      const { error: e2 } = await db.rpc("aslp_pin_unlock", { p_email: b.dataset.pkUnlock }); if (e2) alert0(e2.message || "That didn't work."); draw(); }));
   };
   draw();
 }

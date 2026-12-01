@@ -103,9 +103,9 @@
     function signInView(msg, cls) {
       box.innerHTML = '<form class="pin" novalidate>' + emailField() +
         digitsHtml('pin-dig', 'Your 6-digit PIN', { show: true, auto: 'current-password' }) + '<p class="pin-note">Your own PIN, or your CWG’s or APSG’s PIN. It signs you in as soon as all 6 numbers are in.</p>' +
-        '<div class="pin-go"><button type="submit" class="pin-btn" id="pin-in">Sign in</button><button type="button" class="pin-link" id="pin-first">First time? Set up your PIN</button><button type="button" class="pin-link" id="pin-forgot">Forgot your PIN?</button></div>' +
+        '<div class="pin-go"><button type="submit" class="pin-btn" id="pin-in">Sign in</button><button type="button" class="pin-link" id="pin-first">First time? Set up your PIN</button><button type="button" class="pin-link" id="pin-forgot">Forgot your PIN?</button><button type="button" class="pin-link" id="pin-pw">Admin? Sign in with your password</button></div>' +
         '<div class="pin-msg ' + (cls || '') + '" role="status" aria-live="polite" id="pin-msg">' + (msg || '') + '</div>' + (opts.guide ? WHO : '') + '</form>';
-      wire({ 'pin-first': function () { setView(); }, 'pin-forgot': function () { forgotView(); } });
+      wire({ 'pin-first': function () { setView(); }, 'pin-forgot': function () { forgotView(); }, 'pin-pw': function () { pwView(); } });
       var show = box.querySelector('[data-show]'); if (show) show.onclick = function () { var d = box.querySelector('#pin-dig'); var on = d.classList.toggle('show'); show.textContent = on ? 'Hide' : 'Show'; };
       var busy = false, D = wireDigits(box.querySelector('#pin-dig'), function () { go(); });
       var pinNow = function () { return D.value(); };
@@ -118,7 +118,7 @@
         var c = await fn(db, 'aslp-signin', { action: 'signin', email: email, pin: pin }), d = (c && c.data) || {};
         if (d.ok && d.session) { var s2 = await db.auth.setSession(d.session); if (!s2.error) { if (D) D.state('ok'); say('Signed in.', 'ok'); if (opts.onSignedIn) opts.onSignedIn(email); return; } }
         busy = false; b.disabled = false;
-        if (d.reason === 'locked') { if (D) D.state('lock'); b.disabled = true; return say(lockMsg(d.contact), 'err', true); }
+        if (d.reason === 'locked') { if (D) D.state('lock'); b.disabled = true; say(lockMsg(d.contact) + (d.contact && d.contact.kind === 'admin' ? '<p class="pin-note">Admins can still <button type="button" class="pin-link" id="pin-pw2">sign in with their backup password</button>.</p>' : ''), 'err', true); wire({ 'pin-pw2': function () { pwView(); } }); return; }
         if (D) { D.state('err'); setTimeout(function () { if (box.contains(b)) { D.state(''); D.clear(); } }, 900); }
         if (d.reason === 'not_registered') return say(NOT_REG, 'err');
         if (d.reason === 'pin_format') return say('Your PIN is exactly 6 numbers. If yours isn’t, choose “Forgot your PIN?” to set a new one.', 'err');
@@ -159,12 +159,37 @@
         signInView('<b>Sent for approval.</b> An admin will see it in their console. Once it’s approved, sign in here with your email and new PIN.', 'ok');
       };
     }
+    // admins only: a backup password for when the PIN is forgotten or locked. It is set in the console (My PIN & password).
+    function pwView() {
+      box.innerHTML = '<form class="pin" novalidate><p class="pin-k">Admin sign-in with your backup password</p>' + emailField() +
+        '<label for="pin-pwd">Backup password</label><input type="password" id="pin-pwd" autocomplete="current-password" maxlength="200">' +
+        '<p class="pin-note">For admins whose PIN is forgotten or locked. You set this password in the console under <b>My PIN</b>. Signing in with it also unlocks your PIN.</p>' +
+        '<div class="pin-go"><button type="submit" class="pin-btn" id="pin-pwgo">Sign in</button><button type="button" class="pin-link" id="pin-back">Back to PIN sign-in</button></div>' +
+        '<div class="pin-msg" role="status" aria-live="polite" id="pin-msg"></div></form>';
+      wire({ 'pin-back': function () { signInView(); } });
+      var pw = box.querySelector('#pin-pwd'), em = box.querySelector('#pin-email');
+      setTimeout(function () { (email ? pw : em).focus(); }, 30);
+      box.querySelector('form').onsubmit = async function (ev) {
+        ev.preventDefault(); grab();
+        if (!okEmail(email)) { say('Please enter your email.', 'err'); em.focus(); return; }
+        if (!pw.value) { say('Please enter your password.', 'err'); pw.focus(); return; }
+        var btn = box.querySelector('#pin-pwgo'); btn.disabled = true; say('Checking…'); remember();
+        var r = await fn(db, 'aslp-signin', { action: 'admin_pw', email: email, password: pw.value }), d = (r && r.data) || {};
+        if (d.ok && d.session) { var s2 = await db.auth.setSession(d.session); if (!s2.error) { pw.value = ''; say('Signed in.', 'ok'); if (opts.onSignedIn) opts.onSignedIn(email); return; } }
+        btn.disabled = false; pw.value = '';
+        if (d.reason === 'no_password') return say('There’s no backup password for this email yet. An admin sets it in the console under My PIN while signed in.', 'err');
+        if (d.reason === 'locked') { btn.disabled = true; return say('Locked after 5 wrong tries. Please try again in 30 minutes.', 'err'); }
+        if (d.reason === 'wrong') return say('Wrong email or password.' + (typeof d.left === 'number' ? ' ' + (d.left === 1 ? '1 try left.' : d.left + ' tries left.') : ''), 'err');
+        say('Something went wrong. Please try again.', 'err');
+      };
+    }
     function forgotView() {
       box.innerHTML = '<div class="pin"><p class="pin-k">Forgot your PIN?</p><ul class="pin-list">' +
         '<li><b>CWG members and contact persons:</b> ask your CWG lead for your CWG’s PIN.</li>' +
-        '<li><b>Admins, CWG leads and view-only accounts:</b> ask an ASLP admin to reset your PIN in the console. Then choose <b>First time? Set up your PIN</b> to pick a new one.</li></ul>' +
+        '<li><b>Admins, CWG leads and view-only accounts:</b> ask an ASLP admin to reset your PIN in the console. Then choose <b>First time? Set up your PIN</b> to pick a new one.</li>' +
+        '<li><b>Admins with a backup password:</b> <button type="button" class="pin-link" id="pin-pw3">sign in with your password</button>, then change your PIN in the console.</li></ul>' +
         '<div class="pin-go"><button type="button" class="pin-btn" id="pin-back">Back to sign in</button></div></div>';
-      wire({ 'pin-back': function () { signInView(); } });
+      wire({ 'pin-back': function () { signInView(); }, 'pin-pw3': function () { pwView(); } });
     }
     signInView();
   }
