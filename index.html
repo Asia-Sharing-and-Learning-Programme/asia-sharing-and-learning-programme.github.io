@@ -1745,7 +1745,7 @@
   .art-desk { background: var(--paper-2); border-radius: 16px; padding: clamp(10px, 3vw, 32px); margin-top: 10px; }
   /* writing check */
   .wc { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: var(--g4); display: grid; gap: 12px; background: var(--paper); }
-  .wc-h { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; } .wc-h .small { flex-basis: 100%; order: 3; } .wc-h .ed-mini { margin-left: auto; }
+  .wc-h { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; } .wc-h .small { flex-basis: 100%; order: 3; } .wc-h .ed-mini { margin-left: auto; } .wc-h .wc-all + .ed-mini { margin-left: 0; }
   .wc-list { display: grid; gap: 10px; max-height: 460px; overflow: auto; }
   .wc-i { border-radius: 10px; background: var(--paper-2); padding: 10px 12px; display: grid; gap: 6px; }
   .wc-cat { font-size: 12.5px; font-weight: 800; color: var(--blue); }
@@ -4764,6 +4764,22 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
 const KNOWN_ACR = new Set("ASLP ASLF CWG CWGS SPEA SASIA TSA ASC APSG SOG FCG NGO NGOS MEAL WASH DRR SHG SHGS AHT MSHTR CD ICD FCD SWI SDC DEZA HQ THQ RHQ DHQ UN CSR PDF ICT IT OK USA UK EU HIV AIDS TB COVID".split(" "));
 const PLAIN = [[/\bin order to\b/gi, "to"], [/\ba number of\b/gi, "some"], [/\butili[sz](e|es|ed|ing)\b/gi, m => "use" + ({ e: "", es: "s", ed: "d", ing: "" }[m.replace(/^utili[sz]/i, "")] || "")], [/\bcommence(d)?\b/gi, m => /d$/i.test(m) ? "started" : "start"],
   [/\bprior to\b/gi, "before"], [/\bin the event that\b/gi, "if"], [/\bdue to the fact that\b/gi, "because"], [/\bat this point in time\b/gi, "now"], [/\bwith regards? to\b/gi, "about"], [/\bendeavou?r\b/gi, "try"], [/\bin terms of\b/gi, "for"]];
+// British (UK/EU) spelling: American forms are pointed out, with the British one as the suggestion
+const UK_WORDS = { color: "colour", colors: "colours", colored: "coloured", favor: "favour", favors: "favours", favorite: "favourite", favorable: "favourable", behavior: "behaviour", behaviors: "behaviours", behavioral: "behavioural",
+  labor: "labour", honor: "honour", honored: "honoured", neighbor: "neighbour", neighbors: "neighbours", neighborhood: "neighbourhood", neighborhoods: "neighbourhoods", humor: "humour", rumor: "rumour",
+  center: "centre", centers: "centres", centered: "centred", meter: "metre", meters: "metres", liter: "litre", liters: "litres", fiber: "fibre", theater: "theatre",
+  analyze: "analyse", analyzed: "analysed", analyzing: "analysing", catalog: "catalogue", dialog: "dialogue", program: "programme", programs: "programmes",
+  traveled: "travelled", traveling: "travelling", traveler: "traveller", travelers: "travellers", canceled: "cancelled", canceling: "cancelling", modeling: "modelling", modeled: "modelled",
+  labeled: "labelled", labeling: "labelling", counselor: "counsellor", counselors: "counsellors", counseling: "counselling", fueled: "fuelled", signaled: "signalled",
+  defense: "defence", offense: "offence", enrollment: "enrolment", fulfill: "fulfil", fulfillment: "fulfilment", skillful: "skilful", gray: "grey", mold: "mould", pediatric: "paediatric",
+  aging: "ageing", jewelry: "jewellery", mom: "mum", cozy: "cosy", license: "licence" };
+const IZE_OK = new Set(["size", "sizes", "sized", "prize", "prizes", "seize", "seized", "seizes", "seizing", "capsize", "capsized", "baize", "maize", "downsize", "downsized", "oversize", "oversized"]);
+const toUK = w => { const lw = w.toLowerCase(); let r = UK_WORDS[lw];
+  if (!r && !IZE_OK.has(lw) && /[a-z]{3,}(ize|izes|ized|izing|ization|izations|izer|izers)$/.test(lw)) r = lw.replace(/iz(e|es|ed|ing|ation|ations|er|ers)$/, "is$1");
+  if (!r && /[a-z]{2,}(yze|yzed|yzes|yzing)$/.test(lw)) r = lw.replace(/yz/, "ys");
+  if (!r) return null; return w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; };
+// a suggestion that only turns British spelling into American is left out
+const usOnly = (orig, sg) => { const a = String(orig).toLowerCase(), b = String(sg).toLowerCase(); return a !== b && toUK(b) && toUK(b).toLowerCase() === a; };
 function writingTips(text, isTitle) {
   const out = [], add = (offset, length, message, sugg = [], cat = "Clearer writing") => out.push({ offset, length, message, sugg, cat });
   if (isTitle) { if (text.length > 90) add(0, text.length, `The title has ${text.length} characters. Titles under 90 read best on the cards.`); if (/!/.test(text)) add(text.indexOf("!"), 1, "Leave exclamation marks out of titles."); return out; }
@@ -4774,6 +4790,7 @@ function writingTips(text, isTitle) {
   for (const m of text.matchAll(/\b[A-Z]{2,7}s?\b/g)) { const a = m[0].replace(/s$/, ""), k = a.toUpperCase(); if (KNOWN_ACR.has(k) || KNOWN_ACR.has(m[0]) || seenAcr.has(k)) continue; seenAcr.add(k);
     if (!/\(\s*$/.test(text.slice(Math.max(0, m.index - 3), m.index)) && !/^\s*\(/.test(text.slice(m.index + m[0].length, m.index + m[0].length + 3))) add(m.index, m[0].length, `Spell out "${m[0]}" the first time you use it, with the short form in brackets, for readers outside your territory.`, [], "Short forms"); }
   for (const [re, rep] of PLAIN) for (const m of text.matchAll(re)) { const r = typeof rep === "function" ? rep(m[0]) : rep; add(m.index, m[0].length, `Plainer: "${r}".`, [m[0][0] === m[0][0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r], "Plain words"); }
+  for (const m of text.matchAll(/\b[A-Za-z]+\b/g)) { const uk = toUK(m[0]); if (uk && !/computer|software/i.test(text.slice(Math.max(0, m.index - 20), m.index))) add(m.index, m[0].length, `In British English this is spelt "${uk}".`, [uk], "British spelling"); }
   for (const m of text.matchAll(/\b(very|really|basically|actually|quite)\s+/gi)) add(m.index, m[0].length, `"${m[1]}" rarely adds meaning. Try leaving it out or using a stronger word.`, [""], "Plain words");
   for (const m of text.matchAll(/!{2,}|!(?=\s+\S[^!]*!)/g)) add(m.index, m[0].length, "Use exclamation marks sparingly in updates.", ["."], "Tone");
   return out;
@@ -4782,8 +4799,9 @@ async function ltCheck(text) {
   const r = await fetch("https://api.languagetool.org/v2/check", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ text: text.slice(0, 19000), language: "en-GB", level: "picky", disabledRules: "WHITESPACE_RULE,EN_QUOTES,DASH_RULE,PUNCTUATION_PARAGRAPH_END" }) });
   if (!r.ok) throw new Error("check failed");
-  return ((await r.json()).matches || []).map(m => ({ offset: m.offset, length: m.length, message: m.message, sugg: (m.replacements || []).slice(0, 4).map(x => x.value),
-    cat: /TYPOS|MORFOLOGIK|SPELL/i.test((m.rule && m.rule.category && m.rule.category.id) || "") ? "Spelling" : /STYLE|REDUNDANCY|PLAIN|WORDINESS|COLLOQ/i.test((m.rule && m.rule.category && m.rule.category.id) || "") ? "Style" : "Grammar" }));
+  return ((await r.json()).matches || []).map(m => { const orig = text.substr(m.offset, m.length), all = (m.replacements || []).map(x => x.value), keep = all.filter(v => !usOnly(orig, v));
+    return all.length && !keep.length ? null : { offset: m.offset, length: m.length, message: m.message, sugg: keep.slice(0, 4),
+    cat: /TYPOS|MORFOLOGIK|SPELL/i.test((m.rule && m.rule.category && m.rule.category.id) || "") ? "Spelling" : /STYLE|REDUNDANCY|PLAIN|WORDINESS|COLLOQ/i.test((m.rule && m.rule.category && m.rule.category.id) || "") ? "Style" : "Grammar" }; }).filter(Boolean);
 }
 // the text of a rich article, with where each piece sits, so a suggestion can be put back in the right place
 function richMap(root) {
@@ -5083,7 +5101,7 @@ function updateEditor(u, redraw) {
     const T = checkText(checkParts()), list = c.items.filter(x => !x.ignored);
     const ctx = x => `${x.offset > 40 ? "…" : ""}${esc(T.slice(Math.max(0, x.offset - 40), x.offset))}<mark>${esc(T.substr(x.offset, x.length)) || "&nbsp;"}</mark>${esc(T.slice(x.offset + x.length, x.offset + x.length + 40))}…`.replace(/\n+/g, " ");
     el.innerHTML = `<div class="wc-h"><b>${list.length ? `${list.length} ${list.length === 1 ? "suggestion" : "suggestions"} for your writing` : "No suggestions. Your writing reads well."}</b>
-        <span class="small">${c.online ? "Grammar and spelling checked in British English, with ASLP writing tips." : "The grammar checker couldn't be reached, so only the ASLP writing tips are shown."} Select a suggestion to use it, or Ignore.</span><button type="button" class="ed-mini" data-wc-x>Hide</button></div>
+        <span class="small">${c.online ? "Grammar and spelling checked in British English, with ASLP writing tips." : "The grammar checker couldn't be reached, so only the ASLP writing tips are shown."} Select a suggestion to use it, or Ignore.</span>${list.length > 1 ? `<button type="button" class="ed-mini wc-all" data-wc-all>Ignore all</button>` : ""}<button type="button" class="ed-mini" data-wc-x>Hide</button></div>
       ${list.length ? `<div class="wc-list">${list.map(x => `<div class="wc-i" data-wc="${x.id}"><span class="wc-cat">${esc(x.cat)}</span><div class="wc-ctx">${ctx(x)}</div><p>${esc(x.message)}</p>
         <div class="wc-acts">${x.sugg.map((sg, k) => `<button type="button" class="wc-s" data-wcs="${k}">${sg === "" ? "Remove it" : esc(sg)}</button>`).join("")}<button type="button" class="wc-ig" data-wci>Ignore</button></div></div>`).join("")}</div>` : ""}
       <details class="wc-guide"><summary>How to write a good ${st.kind === "article" ? "article" : "post"}</summary><ul>
@@ -5094,6 +5112,7 @@ function updateEditor(u, redraw) {
   }
   $("ue-check").addEventListener("click", e => {
     if (e.target.closest("[data-wc-x]")) { $("ue-check").hidden = true; return; }
+    if (e.target.closest("[data-wc-all]")) { st.check.items.forEach(x => x.ignored = true); drawCheck(); msg(`All suggestions ignored. Select <b>${st.id ? "Save changes" : "Publish the update"}</b> when you're ready.`, "ok"); return; }
     const card = e.target.closest("[data-wc]"); if (!card) return; const it = st.check.items.find(x => x.id === +card.dataset.wc); if (!it) return;
     if (e.target.closest("[data-wci]")) { it.ignored = true; drawCheck(); return; }
     const sb = e.target.closest("[data-wcs]"); if (!sb) return; const rp = it.sugg[+sb.dataset.wcs];
