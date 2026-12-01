@@ -1718,6 +1718,24 @@
   .lk-pick { display: flex; flex-wrap: wrap; gap: 6px; } .up-with { font-weight: 600; opacity: .85; }
   .ud-with { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 var(--g3); font-size: 14.5px; } .ud-with > span { font-weight: 700; color: var(--muted, #666); }
   .ud-with a { font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1.5px solid currentColor; color: var(--cwg-a, #24215f); text-decoration: none; } .ud-with a:hover { background: color-mix(in srgb, var(--cwg-a, #24215f) 10%, transparent); }
+  /* share and one-pager on each update */
+  .ud-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 var(--g3); } .ud-tools .btn { display: inline-flex; gap: 6px; align-items: center; } .ud-tools-m { font-size: 14px; color: var(--muted, #666); }
+  .op-host { position: fixed; left: -10000px; top: 0; width: 794px; pointer-events: none; }
+  .op-page { width: 794px; height: 1123px; box-sizing: border-box; padding: 40px 46px 30px; background: #fff; color: #161616; font-family: var(--font, Archivo, Arial, sans-serif); display: flex; flex-direction: column; font-size: var(--fs); line-height: 1.45; }
+  .op-top { display: flex; justify-content: space-between; align-items: center; } .op-logo { height: 46px; width: auto; } .op-src { font-weight: 800; font-size: 14px; color: var(--cwg-a); text-align: right; max-width: 55%; }
+  .op-bar { display: flex; height: 4px; margin: 12px 0 18px; } .op-bar i { flex: 1; } .op-bar i:nth-child(1) { background: #0a84ff; } .op-bar i:nth-child(2) { background: #f5c400; } .op-bar i:nth-child(3) { background: #e14b1e; }
+  .op-kind { font-size: 12.5px; font-weight: 800; color: var(--cwg-a); } .op-t { font-size: 27px; line-height: 1.12; font-weight: 900; letter-spacing: -.02em; margin: 4px 0 12px; }
+  .op-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; padding: 9px 12px; border-left: 4px solid var(--cwg-a); background: linear-gradient(rgba(255,255,255,.93), rgba(255,255,255,.93)), var(--cwg-a); border-radius: 0 8px 8px 0; font-size: 11.5px; }
+  .op-facts div { max-width: 46%; } .op-facts dt { font-weight: 800; color: var(--cwg-a); font-size: 10.5px; } .op-facts dd { margin: 0; font-weight: 600; }
+  .op-cols { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 20px; align-items: start; } .op-cols.one { grid-template-columns: 1fr; }
+  .op-main.a-body p { margin: 0 0 .7em; text-align: justify; } .op-main.a-body h2 { font-size: 1.22em; margin: .9em 0 .3em; } .op-main.a-body h3 { font-size: 1.02em; margin: .3em 0 .3em; color: var(--cwg-a); }
+  .op-main.a-body ul, .op-main.a-body ol { margin: 0 0 .7em; padding-left: 1.2em; } .op-main.a-body li { margin: .12em 0; }
+  .op-main section.x-hl { background: linear-gradient(rgba(255,255,255,.91), rgba(255,255,255,.91)), var(--cwg-a); border-radius: 8px; padding: .6em .8em; margin: .3em 0 .7em; }
+  .op-main section.x-key { border: 1.5px solid var(--cwg-a); border-radius: 8px; padding: .5em .8em; margin: .3em 0 .7em; } .op-main section.x-key ul { list-style: none; padding-left: 0; } .op-main section.x-key li { position: relative; padding-left: 1.3em; } .op-main section.x-key li::before { content: "✓"; position: absolute; left: 0; color: var(--cwg-a); font-weight: 900; }
+  .op-main section.x-big { font-size: 1.12em; font-weight: 700; } .op-main section > :last-child { margin-bottom: 0; }
+  .op-side { display: grid; gap: 10px; } .op-side img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; display: block; }
+  .op-side blockquote { margin: 0; padding: .6em .8em; border-left: 4px solid var(--cwg-a); font-weight: 700; font-size: 1.02em; background: #f6f6f4; border-radius: 0 8px 8px 0; }
+  .op-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 10px; color: #555; } .op-foot b:nth-child(1) { color: #0a84ff; } .op-foot b:nth-child(2) { color: #d9a900; } .op-foot b:nth-child(3) { color: #e14b1e; }
   /* PIN keeper */
   .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   .pk-card { text-align: left; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--line, rgba(127,127,127,.3)); border-radius: 12px; }
@@ -2018,17 +2036,23 @@ const CDS_URL = "/cd-strategy/", CAL_URL = "/Calendar-2027-2028/";
 // ---- share ----
 // the address people are on (so a copy saved from an old address never shares that old address)
 const SITE_URL = /^https?:\/\/(localhost|127\.)/.test(location.origin) ? "https://asia-sharing-and-learning-programme.github.io/" : location.origin + "/";
-$("share-btn").addEventListener("click", () => {
-  $("sdlg-url").value = SITE_URL; $("sdlg-native").hidden = !navigator.share;
-  const here = location.hash && !/^#\/?$/.test(location.hash) && !/^#\/console/.test(location.hash) ? SITE_URL + location.hash : "";
+let SHARE_NOW = { url: SITE_URL, title: "ASLP | Asia-Pacific Sharing & Learning Programme" };
+// one update: pass { url, title }; nothing: the whole website
+function openShare(one) {
+  const url = one ? one.url : SITE_URL; SHARE_NOW = { url, title: one ? one.title : "ASLP | Asia-Pacific Sharing & Learning Programme" };
+  $("sdlg-title").textContent = one ? "Share this update" : "Share the ASLP website";
+  $("sdlg-url").value = url; $("sdlg-url").setAttribute("aria-label", one ? "Link to this update" : "Website link"); $("sdlg-native").hidden = !navigator.share;
+  const here = !one && location.hash && !/^#\/?$/.test(location.hash) && !/^#\/console/.test(location.hash) ? SITE_URL + location.hash : "";
   $("sdlg-page").hidden = !here; $("sdlg-here").value = here;
-  const subj = "Asia-Pacific Sharing & Learning Programme (ASLP) website", msg = `Here is the link to the Asia-Pacific Sharing & Learning Programme (ASLP) website: ${SITE_URL}`;
+  const subj = one ? `ASLP update: ${one.title}` : "Asia-Pacific Sharing & Learning Programme (ASLP) website",
+    msg = one ? `${one.title}, from the Asia-Pacific Sharing & Learning Programme (ASLP): ${url}` : `Here is the link to the Asia-Pacific Sharing & Learning Programme (ASLP) website: ${SITE_URL}`;
   $("sh-wa").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
   $("sh-ol").href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
-  $("sh-tm").href = `https://teams.microsoft.com/share?href=${encodeURIComponent(SITE_URL)}&msgText=${encodeURIComponent(subj)}`;
+  $("sh-tm").href = `https://teams.microsoft.com/share?href=${encodeURIComponent(url)}&msgText=${encodeURIComponent(subj)}`;
   $("sdlg").showModal(); setTimeout(() => $("sdlg-url").select(), 30);
-});
-$("sdlg-native").addEventListener("click", () => navigator.share({ title: "ASLP | Asia-Pacific Sharing & Learning Programme", url: SITE_URL }).catch(() => {}));
+}
+$("share-btn").addEventListener("click", () => openShare());
+$("sdlg-native").addEventListener("click", () => navigator.share({ title: SHARE_NOW.title, url: SHARE_NOW.url }).catch(() => {}));
 $("sdlg").addEventListener("click", async e => {
   if (e.target === $("sdlg") || e.target.closest("[data-close]")) return $("sdlg").close();
   const b = e.target.closest("[data-copy-from]"); if (!b) return;
@@ -6318,6 +6342,62 @@ const fmtDate = d => { if (!d) return ""; const x = new Date(String(d).slice(0, 
 const upCover = u => u.cover || (u.file && u.file.photos ? (tplOf(tplKey(u.file.template)).photos.map(k => u.file.photos[k] && u.file.photos[k].src).find(Boolean) || "") : "") || (u.photos || [])[0] || (u.kind === "article" ? artImgs(u.body)[0] : "") || ((u.sections || []).find(s => (s.images || []).length) || { images: [] }).images[0] || (u.pages || [])[0] || ((u.slides || []).find(s => (s.images || []).length) || { images: [] }).images[0] || "";
 const upExcerpt = u => { const t = (u.kind === "article" ? artText(u.body) : (u.body || "")).trim() || (Array.isArray(u.sections) ? u.sections.map(x => x.t || "").filter(Boolean).join(" ") : (u.slides || []).flatMap(s => s.paras || []).map(p => p.t || p).slice(0, 4).join(" · ")); return stripMarks(t).replace(/^[-•]\s*/gm, "").replace(/^\d{1,2}[.)]\s+/gm, "").replace(/\s+/g, " ").slice(0, 220); };
 const linkify = t => fmtInline(esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a class="textlink" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'));
+// ---- an update as a one-page PDF: brand header, title, key facts, photos and the main points, always on one A4 page ----
+async function onePager(u, btn) {
+  const m = btn && btn.parentElement.querySelector(".ud-tools-m"), say = t => { if (m) m.textContent = t; };
+  btn.disabled = true; say("Making the one-pager…");
+  try {
+    await loadScript("vendor/html2canvas.min.js"); await loadScript("vendor/jspdf.umd.min.js");
+    const f = u.file || {}, comp = f.type === "post" || f.type === "article", T = comp ? tplOf(tplKey(f.template)) : null, d = (comp && f.doc) || {};
+    const facts = comp ? factsOf(T, d) : [], lab = isGrp(u) ? `${grpOf(u.cwg).short}${grpOf(u.cwg).name ? " · " + grpOf(u.cwg).name : ""}` : `${u.cwg} Cluster Working Group`;
+    // photos: the template's boxes first, then any added boxes, carousels and other photos
+    const pics = [...new Set([...(comp && f.photos ? [...T.photos, ...(d.xph || [])].map(k => f.photos[k] && f.photos[k].src) : []),
+      ...((d.blocks || []).flatMap(b => (b.items || []).map(i => i.src))), upCover(u), ...(u.photos || [])].filter(x => x && /^https?:/.test(x)))].slice(0, 3);
+    // the text, as sections that can be shortened to fit
+    let intro = "", secs = [];
+    if (comp) { intro = textToHtml(d.intro);
+      secs = [...docSecs(T, d).map(([h, t, sub, style]) => ({ h, sub, t, style })), ...(d.blocks || []).filter(b => b.type === "text" && String(b.t || "").trim()).map(b => ({ h: b.h, sub: b.sub, t: b.t, style: b.style }))]; }
+    else intro = textToHtml(upExcerpt(u) || u.body || "");
+    const quote = comp && String(d.quote || "").trim() ? quoteHtml(d.quote, d.by) : "";
+    const url = SITE_URL + "#/update/" + u.id;
+    const cut = (t, n) => { const parts = String(t || "").trim().split(/\n\s*\n/), out = []; let left = n;
+      for (const p of parts) { if (left <= 0) break; const ls = p.split("\n"); const isList = ls.every(l => /^\s*([-•*]|\d{1,2}[.)])\s/.test(l));
+        if (isList) { out.push(ls.slice(0, left).join("\n")); left -= ls.length; } else { out.push(p); left -= 2; } }
+      return out.join("\n\n"); };
+    const host = document.createElement("div"); host.className = "op-host"; host.setAttribute("aria-hidden", "true"); document.body.appendChild(host);
+    const build = (fs, keep, maxSecs) => {
+      host.innerHTML = `<div class="op-page" style="${srcVars(u)};--fs:${fs}px">
+        <div class="op-top"><img src="aslp-logo-light.png" alt="" class="op-logo"><div class="op-src">${esc(lab)}</div></div><div class="op-bar"><i></i><i></i><i></i></div>
+        <div class="op-kind">${esc((T && T.badge) || (ukind(u) || "Update"))}${u.date ? ` · ${esc(fmtDate(u.date))}` : ""}</div>
+        <h1 class="op-t">${esc(u.title)}</h1>
+        ${facts.length ? `<dl class="op-facts">${facts.slice(0, 5).map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}
+        <div class="op-cols${pics.length ? "" : " one"}"><div class="op-main a-body">${intro}${secs.slice(0, maxSecs).map(x => `${x.h ? `<h2>${esc(x.h)}</h2>` : ""}${x.sub ? `<h3>${esc(x.sub)}</h3>` : ""}${styled(keep ? cut(x.t, keep) : x.t, x.style)}`).join("")}</div>
+          ${pics.length ? `<div class="op-side">${pics.map(p => `<img src="${esc(p)}" alt="" crossorigin="anonymous">`).join("")}${quote ? `<div class="a-body">${quote}</div>` : ""}</div>` : ""}</div>
+        <div class="op-foot"><span><b>LISTEN.</b> <b>LEARN.</b> <b>LEAD.</b></span><span>Read the full update: ${esc(url)}</span></div></div>`;
+      return host.querySelector(".op-page"); };
+    // wait for the photos, then shrink the text, shorten long sections, and finally leave out later sections until it fits one page
+    let pg = build(12.5, 0, 99);
+    await Promise.all([...pg.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    const fits = () => { const pgE = host.querySelector(".op-page"), main = pgE.querySelector(".op-cols"); return main.scrollHeight <= main.clientHeight + 1; };
+    let done = false;
+    for (const keep of [0, 6, 4, 3, 2]) { for (const fs of [12.5, 12, 11.5, 11, 10.5, 10]) { build(fs, keep, 99); if (fits()) { done = true; break; } } if (done) break; }
+    for (let n = secs.length - 1; !done && n >= 0; n--) { build(10, 2, n); if (fits()) done = true; }
+    pg = host.querySelector(".op-page");
+    await Promise.all([...pg.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+    const cv = await window.html2canvas(pg, { scale: 2, useCORS: true, backgroundColor: "#ffffff", logging: false });
+    const pdf = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    pdf.addImage(cv.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
+    pdf.link(10, 285, 190, 8, { url });
+    pdf.setProperties({ title: u.title, subject: "ASLP update", creator: "Asia-Pacific Sharing & Learning Programme" });
+    pdf.save(`ASLP update - ${u.title.replace(/[\\/:*?"<>|]+/g, "").slice(0, 80)}.pdf`);
+    host.remove(); say("Downloaded.");
+  } catch (e) { console.error("one-pager", e); say("The one-pager couldn't be made. Check your connection and try again."); document.querySelectorAll(".op-host").forEach(x => x.remove()); }
+  finally { btn.disabled = false; setTimeout(() => say(""), 4000); }
+}
+document.addEventListener("click", e => {
+  const sh = e.target.closest("[data-ushare]"); if (sh) { const u = (updates || []).find(x => x.id === sh.dataset.ushare); if (u) openShare({ url: SITE_URL + "#/update/" + u.id, title: u.title }); return; }
+  const op = e.target.closest("[data-onepager]"); if (op) { const u = (updates || []).find(x => x.id === op.dataset.onepager); if (u) onePager(u, op); }
+});
 // ---- photo carousels in updates: add arrows once they're on the page ----
 (function carousels() {
   const fix = root => (root.querySelectorAll ? root.querySelectorAll(".art section.a-car:not([data-car])") : []).forEach(c => { c.dataset.car = "1";
@@ -6516,6 +6596,7 @@ function pageUpdate(id) {
     ${comp ? "" : `<div class="wrap ud-head"><div class="up-meta"><a class="ud-cwg" href="${srcList(u)}">${esc(lab)}</a>${u.date ? `<span>${esc(fmtDate(u.date))}</span>` : ""}${ukind(u) ? `<span class="up-kind">${ukind(u)}</span>` : ""}</div>
       <h1 class="h1">${esc(u.title)}</h1></div>`}
     <div class="wrap page-body">
+      ${isPending(u) ? "" : `<div class="ud-tools"><button type="button" class="btn sm" data-ushare="${esc(u.id)}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button><button type="button" class="btn sm fill" data-onepager="${esc(u.id)}"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download one-pager (PDF)</button><span class="ud-tools-m" role="status" aria-live="polite"></span></div>`}
       ${linksOf(u).length ? `<p class="ud-with"><span>Also involving</span>${linksOf(u).map(l => `<a href="${linkHref(l)}">${esc(linkLabel(l))}</a>`).join("")}</p>` : ""}
       ${isPending(u) ? `<div class="wait-note"><b>Waiting for approval.</b> Only you${V().can_approve ? " and other approvers" : " and the ASC members and admins who approve updates"} can see this. ${V().can_approve ? `<button type="button" class="btn fill sm" data-uap-page="${esc(u.id)}">Approve and publish</button>` : ""}</div>` : ""}
       ${comp ? `<div class="art-wrap">${artPage({ tpl: f.template, photos: f.photos, gal: u.id + ":art", title: u.title, date: u.date, src: (isGrp(u) ? "group|" : "cwg|") + u.cwg,
