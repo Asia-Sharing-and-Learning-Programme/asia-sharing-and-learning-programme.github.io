@@ -1482,6 +1482,34 @@
   .gm-chrome { display: flex; gap: .4em; align-items: center; padding: .45em .7em; background: #eef0f3; font-size: .78em; } .gm-chrome i { width: .7em; height: .7em; border-radius: 50%; background: #ff5f57; } .gm-chrome i:nth-child(2) { background: #febc2e; } .gm-chrome i:nth-child(3) { background: #28c840; }
   .gm-url { margin-left: .6em; background: #fff; border-radius: 999px; padding: .2em .8em; color: #555; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .gm-scr { position: relative; overflow: hidden; background: #fff; }
+  /* guide pictures: email vs website, and what is shared */
+  .gc { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: .8em; align-items: center; padding: 1em; background: linear-gradient(135deg, #f6f7f9, #fff); }
+  .gc-h { display: block; font-size: 1.05em; margin-bottom: .55em; } .gc-side { min-width: 0; }
+  .gc-inbox { display: grid; gap: .35em; } .gc-m { display: flex; gap: .5em; align-items: center; background: #fff; border: 1px solid #e3e3e3; border-radius: .5em; padding: .4em .55em; font-size: .78em; }
+  .gc-m i { flex: none; width: 1.4em; height: 1.7em; border-radius: .2em; background: #d6dbe3; position: relative; } .gc-m i::after { content: ""; position: absolute; right: 0; top: 0; border: .35em solid; border-color: #fff #fff #b9c1cc #b9c1cc; }
+  .gc-m span { min-width: 0; display: grid; } .gc-m b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; } .gc-m small { color: #888; }
+  .gc-tags { display: flex; flex-wrap: wrap; gap: .3em; margin-top: .6em; } .gc-tags span { font-size: .72em; font-weight: 800; padding: .3em .6em; border-radius: 1em; background: #fde4e1; color: #a3271a; } .gc-tags.ok span { background: #dff3e6; color: #0b6b3a; }
+  .gc-vs { font-weight: 900; font-size: 1.3em; color: #999; }
+  .gc-page { background: #fff; border-radius: .7em; box-shadow: 0 .4em 1.4em rgba(0,0,0,.12); padding: .55em; display: grid; gap: .4em; } .gc-bar img { height: 1.6em; display: block; }
+  .gc-card { display: flex; gap: .5em; align-items: center; border: 1px solid #eee; border-radius: .5em; padding: .35em; font-size: .8em; } .gc-card i { flex: none; width: 2.6em; height: 2em; border-radius: .35em; } .gc-card span { display: grid; min-width: 0; } .gc-card small { font-weight: 800; color: #666; } .gc-card b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gsf { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1em; align-items: center; padding: 1em; background: linear-gradient(135deg, #f3f8f5, #fff); }
+  .gsf-col { display: grid; gap: .35em; align-content: center; } .gsf-i { font-size: .8em; font-weight: 700; padding: .4em .6em; border-radius: .45em; background: #fff; border: 1px solid #e2e2e2; position: relative; }
+  .gsf-col.yes .gsf-i { border-left: .3em solid #18a957; } .gsf-col.no .gsf-i { border-left: .3em solid #c93a2b; color: #555; } .gsf-col.no .gsf-i.on { text-decoration: line-through; text-decoration-color: #c93a2b; text-decoration-thickness: .12em; color: #999; }
+  .gsf-shield { display: grid; justify-items: center; gap: .4em; text-align: center; max-width: 8em; } .gsf-shield svg { width: 4.2em; height: auto; } .gsf-shield b { font-size: .8em; color: #0b6b3a; }
+  .gsf-shield.on svg { animation: gsfPop .6s ease-out; } @keyframes gsfPop { 40% { transform: scale(1.12); } }
+  /* live scenes: the real website, scaled into the slide */
+  .gl .gl-scr { container-type: normal; } .gl-vp { position: absolute; inset: 0; transition: transform .9s cubic-bezier(.45,.05,.25,1); }
+  .gl-if { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+  .gl-hi { position: absolute; z-index: 4; border: .32em solid #0a84ff; border-radius: .7em; box-shadow: 0 0 0 .5em rgba(10,132,255,.22); opacity: 0; transition: opacity .35s, left .5s, top .5s, width .5s, height .5s; pointer-events: none; }
+  .gl-hi.on { opacity: 1; animation: glPulse 1.6s ease-in-out infinite; } @keyframes glPulse { 50% { box-shadow: 0 0 0 .9em rgba(10,132,255,.12); } }
+  .gl-live { margin-left: auto; display: inline-flex; align-items: center; gap: .4em; font-weight: 800; color: #0a6b2e; } .gl-live::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: #18a957; box-shadow: 0 0 0 .2em rgba(24,169,87,.25); }
+  .gl-load { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: .8em; background: #fff; color: #555; font-weight: 700; transition: opacity .5s; }
+  .gl-load span { width: 2.2em; height: 2.2em; border-radius: 50%; border: .3em solid #e6e6e6; border-top-color: #0a84ff; animation: glSpin .9s linear infinite; } @keyframes glSpin { to { transform: rotate(1turn); } }
+  .gl-load.done { opacity: 0; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .gl-vp, .gl-hi { transition: none; } .gl-hi.on { animation: none; } }
+  /* the website itself, while it plays inside a guide */
+  html.gdemo { scrollbar-width: none; } html.gdemo::-webkit-scrollbar { display: none; }
+  html.gdemo input[type=email]:not(#pin-email), html.gdemo a[href^="mailto:"], html.gdemo .is-email { filter: blur(5px); }
   .gm-bar { display: flex; align-items: center; gap: .5em; padding: .55em 1em; border-bottom: 1px solid #eee; }
   .gm-logo b { display: block; font-weight: 900; font-size: 1.05em; color: #1f5fbf; line-height: 1; } .gm-logo small { display: block; font-size: .55em; font-weight: 800; color: #e0a800; } .gm-sp { flex: 1; }
   .gm-btn { display: inline-flex; align-items: center; padding: .3em .9em; border-radius: 999px; font-weight: 800; font-size: .8em; border: 1.5px solid #111; background: #fff; transition: transform .15s, box-shadow .2s; white-space: nowrap; }
@@ -2166,6 +2194,14 @@ const STATUS = { not_started: ["Not started", "var(--s0)"], workshop: ["Consulta
 const SKEYS = Object.keys(STATUS);
 const isRegion = t => /\bregion$/i.test(String(t.name || "").trim());
 
+// ---- guide demo: this page is playing inside a member guide ----
+const GDEMO = (() => { try { const v = new URLSearchParams(location.search).get("gdemo"); return v === null || window.top === window ? "" : (v || "1"); } catch (e) { return ""; } })();
+if (GDEMO) { document.documentElement.classList.add("gdemo"); document.addEventListener("DOMContentLoaded", () => document.body.classList.add("practicing"));
+  // keep the presenter's own browser untouched: no drafts, remembered emails or console tabs are written from the demo
+  try { const set = Storage.prototype.setItem, get = Storage.prototype.getItem;
+    Storage.prototype.setItem = function (k, v) { if (/^sb-/.test(k) && GDEMO !== "out") return set.call(this, k, v); };
+    Storage.prototype.removeItem = function () {};
+    Storage.prototype.getItem = function (k) { return /pin-email|aslp-con-tab|draft/i.test(k) ? null : get.call(this, k); }; } catch (e) {} }
 // ---- data ----
 let data = null, db = null;
 async function load() {
@@ -2174,7 +2210,13 @@ async function load() {
   const isRead = (url, init) => (init && init.method || "GET") === "GET" || /\/rpc\/(get_|aslp_get_|[a-z_]*_(list|status)$|aslp_list_|cal_whoami|cal_public|ping)/.test(String(url));
   const fetchRetry = async (url, init) => { try { return await fetch(url, init); }
     catch (e) { if (!isRead(url, init) || (init && init.signal && init.signal.aborted)) throw e; await new Promise(r => setTimeout(r, 700)); return fetch(url, init); } };
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: fetchRetry }, auth: { flowType: "implicit", persistSession: true, detectSessionInUrl: true, autoRefreshToken: true } });
+  // inside a member guide the real website plays in a frame ("guide demo"): it only reads, so nothing a demo clicks or types is ever saved
+  const gFetch = GDEMO ? async (url, init) => { const u = String(url), m = (init && init.method || "GET").toUpperCase();
+      if (isRead(url, init) || /\/rpc\/(aslp_is_|aslp_my_|aslp_terr_history|aslp_pin_people|aslp_pin_keeper_view|aslp_pin_status)/.test(u) || /\/auth\/v1\/(token|user)/.test(u) && !/logout/.test(u)) return fetchRetry(url, init);
+      return new Response("null", { status: 200, headers: { "content-type": "application/json" } }); } : fetchRetry;
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { global: { fetch: gFetch }, auth: GDEMO === "out" ? { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "aslp-gdemo" }
+    : { flowType: "implicit", persistSession: true, detectSessionInUrl: !GDEMO, autoRefreshToken: !GDEMO } });
+  if (GDEMO) { db.auth.signOut = async () => ({ error: null }); }
   const { data: d, error } = await db.rpc("get_aslp_site");
   if (error) throw error;
   data = d;
@@ -3952,6 +3994,21 @@ const GM_MENU = ["Home", "About ASLP", "ASLP Activities", "Cluster Working Group
 const gmMenu = () => `<div class="gm-menu gm-pop" data-g="panel">${GM_MENU.map((x, i) => `<span data-g="m${i}">${x}</span>`).join("")}</div>`;
 const gmChips = (list, g) => `<div class="gm-chips">${list.map((x, i) => `<span class="gm-chip" data-g="${g}${i}">${esc(x)}</span>`).join("")}</div>`;
 const GM = {
+  // documents by email compared with the website (a picture of the idea, not a page)
+  compare: { url: "/", html: () => `<div class="gc">
+      <div class="gc-side gc-mail"><b class="gc-h">By email</b><div class="gc-inbox">${[["FW: Mid-Year minutes v3 FINAL.docx", "4.2 MB"], ["RE: RE: Report attached (updated)", "PDF"], ["Updated version (2).pdf", "6.8 MB"], ["Photos from the visit.zip", "38 MB"], ["Please use this version instead", "DOCX"]].map(([t, z], i) => `<span class="gc-m gm-pop" data-g="m${i}"><i></i><span><b>${esc(t)}</b><small>${esc(z)}</small></span></span>`).join("")}</div>
+        <div class="gc-tags"><span class="gm-pop" data-g="q0">Which version is right?</span><span class="gm-pop" data-g="q1">Not opened</span><span class="gm-pop" data-g="q2">Too big to send</span></div></div>
+      <div class="gc-vs gm-pop" data-g="vs">vs</div>
+      <div class="gc-side gc-web"><b class="gc-h">On the website</b><div class="gc-page gm-pop" data-g="pg"><span class="gc-bar"><img src="brand/fullname-h.webp" alt=""></span>${[["ASC", "Learning in Hong Kong"], ["SPEA 1", "Faith and Action Together"], ["SASIA 2", "SASIA 2 Meets in Lahore"]].map(([g, t], i) => `<span class="gc-card gm-pop" data-g="c${i}"><i style="background:${["#0057b8", "#1a8cff", "#e8730c"][i]}"></i><span><small>${esc(g)}</small><b>${esc(t)}</b></span></span>`).join("")}</div>
+        <div class="gc-tags ok"><span class="gm-pop" data-g="w0">Always the latest</span><span class="gm-pop" data-g="w1">Photos and stories</span><span class="gm-pop" data-g="w2">Share a link or one page</span></div></div></div>`,
+    script: () => [["wait", 300], ...[0, 1, 2, 3, 4].flatMap(i => [["show", `m${i}`], ["wait", 260]]), ["show", "q0"], ["wait", 300], ["show", "q1"], ["wait", 300], ["show", "q2"], ["wait", 700], ["show", "vs"], ["wait", 400], ["show", "pg"], ["wait", 300],
+      ...[0, 1, 2].flatMap(i => [["show", `c${i}`], ["wait", 300]]), ["move", "c0"], ["show", "w0"], ["wait", 350], ["move", "c1"], ["show", "w1"], ["wait", 350], ["move", "c2"], ["show", "w2"], ["wait", 2600]] },
+  // what is shared and what never is (a picture of the idea, not a page)
+  safe: { url: "/", html: () => `<div class="gsf">
+      <div class="gsf-col yes"><b class="gc-h">Shared here</b>${["Stories and updates, with photos", "Territory profiles and strengths", "CD Strategy status and progress", "Calendar dates (details need a sign-in)", "Funding the ASLP offers"].map((t, i) => `<span class="gsf-i gm-pop" data-g="y${i}">${esc(t)}</span>`).join("")}</div>
+      <div class="gsf-shield gm-pop" data-g="sh"><svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 4 58 14v20c0 17-11 29-26 34C17 63 6 51 6 34V14z" fill="#0b6b3a"/><path d="m21 36 8 8 15-16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>For communication and transparency</b></div>
+      <div class="gsf-col no"><b class="gc-h">Never here</b>${["Budgets and amounts", "Personal details and emails", "Participant lists", "MEAL indicators and reports", "Health information", "Confidential decisions"].map((t, i) => `<span class="gsf-i gm-pop" data-g="n${i}">${esc(t)}</span>`).join("")}</div></div>`,
+    script: () => [["wait", 300], ["show", "sh"], ["wait", 600], ...[0, 1, 2, 3, 4].flatMap(i => [["show", `y${i}`], ["wait", 280]]), ["wait", 400], ...[0, 1, 2, 3, 4, 5].flatMap(i => [["show", `n${i}`], ["wait", 300], ["on", `n${i}`], ["wait", 120]]), ["move", "sh"], ["on", "sh"], ["wait", 3000]] },
   purpose: { url: "/", html: c => { const all = [...c.srcs.map(x => [x, 0]), ...c.aud.map(x => [x, 1])], n = all.length;
       const pos = all.map((_, i) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [50 + 37 * Math.cos(t), 50 + 40 * Math.sin(t)]; });
       return `<div class="gm-pur"><div class="gm-steps"><span data-g="st0">1 · Territories share</span><span data-g="st1">2 · One open place</span><span data-g="st2">3 · Everyone sees and learns</span></div>
@@ -4064,28 +4121,42 @@ const GM = {
 // the slides: [scene, title, points, notes for the presenter, link]
 function guideSlides(kind, c) {
   const why = ["purpose", "Why this website", ["A communication package, one of the action points of the <b>ASLP Steering Committee Year End Meeting 2026</b>", "Instead of separate documents with lengthy statements, an interactive website you can enjoy using", kind === "apsg" ? "The APSG and territories share their own updates directly" : kind === "asc" ? "Territories, CWGs, the ASC and APSG share their own updates directly" : "Territories share their own updates directly: you drive what's shown", "Everyone involved can see ASLP activities, openly and transparently"],
-    "The ASC agreed at its Year End Meeting 2026 that the ASLP needed a communication package. Rather than more documents, the team built this website so territories, CWGs, the ASC and APSG, and partners can all follow and share what's happening.", null,
-    "<b>For communication and transparency only.</b> No formal records, budgets, personal data or other sensitive information are kept here. Formal reporting stays in the usual channels."];
+    "The ASC agreed at its Year End Meeting 2026 that the ASLP needed a communication package. Rather than more documents, the team built this website so territories, CWGs, the ASC and APSG, and partners can all follow and share what's happening.", null];
+  // every guide has this slide: what is, and is never, shared here
+  const safe = ["safe", "Safe to share: no classified information", ["A <b>communication package</b> for updates and transparency, not a records system", "<b>Never shared here:</b> budgets and amounts, personal details, participant lists, MEAL indicators, health information or confidential decisions", "Emails are used only to sign in and <b>never show</b> on the website", "Updates from CWG members are <b>checked by an ASC member</b> before they go live", "Formal reports and decisions stay in the <b>usual channels</b>"],
+    "Say this plainly: nothing classified or confidential belongs on this website. It tells the ASLP's story and keeps everyone informed. If anyone is unsure whether something can be shared, leave it out and ask an ASLP admin.", null];
   const can = ["features", "What you can do", kind === "asc" ? ["<b>Approve updates</b> that CWG members send in", "<b>Post ASC and APSG updates</b> using the standard templates", "Keep the <b>ASC page</b> current, and add and change <b>Calendar</b> entries", "Follow every <b>CWG</b>, territory and <b>funding</b> activity"] : kind === "apsg" ? ["<b>Post APSG updates</b> using the standard templates", "Keep the <b>APSG page</b> and its members current", "Add APSG meetings to the <b>Calendar</b>", "Support territories with <b>MEAL</b>, and see their profiles"]
       : ["Keep your <b>territory's profile</b> up to date", "Show your <b>strengths</b> and the <b>support</b> you can offer", "Find territories to <b>learn from</b>", "Update your <b>CD Strategy</b>, see the <b>Calendar</b>, ask about <b>funding</b>"],
     "The next slides show each of these step by step.", null];
   const W = "What's on the website", menu = ["menu", W, ["<b>Home</b>: what the ASLP is and the latest news", "<b>Cluster Working Groups</b>: every CWG and its territories", "<b>Updates</b>: news from CWGs and the ASLP groups", "<b>ASLP Activities</b>, <b>CD Strategies</b> and the <b>Calendar</b>"],
     "Anyone can look around without signing in. Point out the Menu button at the top of every page.", ["Open the website", "#/"]];
-  if (kind === "asc") return [
-    ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Who's on the ASC", "Signing in", "Approving updates", "Posting ASC updates", "The ASC page and the Calendar", "Following CWGs and territories"], "Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.", null],
-    why, can, ["ascwho", "Who's on the ASC", ascWho(), "The ASC brings the CWG leads and the APSG lead together with the other ASLP group leads, so each of them uses this guide too, alongside their CWG or APSG guide.", ["See the ASC page", "#/group/asc"]], menu,
+  if (kind === "asc") {
+    const compare = ["compare", "Better than documents by email", ["<b>One place</b>, always current, instead of attachments spread across many inboxes", "No version confusion: the website <b>is</b> the latest version", "Short stories with photos that people actually read, on a phone or a computer", "Share a link, or <b>download a one-page PDF</b> of any update, in one click", "Territories, CWGs and groups post their own news, so no one waits for a report"],
+      "This is the heart of the case. Instead of more documents sent by email, which are often unread or out of date, everyone looks at one living package. Point out that every update can still be downloaded as a one-page PDF for anyone who prefers paper.", null];
+    return [
+    ["cover", "Using the ASLP website", ["Why a website, and why it beats email", "Safe to share", "A tour of every page", "CD Strategies and the Calendar", "Signing in", "Approving and posting updates", "The ASC page"], "Welcome everyone. This takes about 25 minutes. Every page in this guide is the live website, playing in front of you.", null],
+    why, compare, safe,
+    ["ascwho", "Who's on the ASC", ascWho(), "The ASC brings the CWG leads and the APSG lead together with the other ASLP group leads, so each of them uses this guide too, alongside their CWG or APSG guide.", ["See the ASC page", "#/group/asc"]],
+    ["home", "The home page", ["<b>SPEA and SASIA</b> at a glance, with every CWG and its territories", "<b>Find a territory</b> by what it works on", "Where each territory is with its <b>CD Strategy</b>", "The <b>ASLP Groups</b> and the latest updates"], "Anyone can look around without signing in. The website works on phones too.", ["Open the website", "#/"]],
+    ["menu", "Finding your way", ["The <b>Menu</b> at the top of every page", "About ASLP and its history", "Activities, CWGs, groups and updates", "CD Strategies and the Calendar"], "Open the menu on your own phone while you watch.", ["Open the website", "#/"]],
+    ["about", "About ASLP and its history", ["What the ASLP is and its <b>three focus areas</b>", "How it works: forums, CWGs, communities of practice, P2P visits", "<b>A journey of hope</b>: from the first forum in 2018 to today"], "Good to share with new officers and partners who don't know the ASLP yet.", ["Open About ASLP", "#/about"]],
+    ["zone", "The SPEA and SASIA pages", ["Each zone at a glance: territories, countries, strategies, updates", "<b>CD Strategies at a glance</b>, what's <b>coming up</b> and the latest news", "Group territories by <b>thematic area</b> or <b>strength</b>", "A map of where everyone works"], "Each Undersecretary can open their own zone's page for a quick overview before a meeting.", ["Open the SPEA page", "#/zone/spea"]],
+    ["cwgpage", "Each CWG's own page", ["Its territories, lead and <b>next meeting</b>, with a countdown", "Its <b>latest updates</b> and <b>technical support</b> on offer", "<b>CD Strategy</b> progress and the CWG's members", "Its funding and its place on the map"], "Each CWG keeps its own page current, so it's a live picture of the group.", ["Open a CWG page", "#/cwgs"]],
+    ["terr", "Territory profiles", ["Where each territory works and its <b>thematic areas</b>", "Its <b>strengths</b> and the <b>support it can offer</b> others", "Its CD Strategy and its CWG lead", "Territories keep their own profile up to date"], "\"Technical support they can offer\" is how territories find each other for P2P learning visits.", ["Open the CWGs page", "#/cwgs"]],
+    ["updates", "Updates: the ASLP's story", ["<b>CWG Updates</b> and <b>Programmatic Updates</b> (ASC and APSG)", "Meetings, visits and trainings as short articles with photos", "<b>Share</b> any update, or <b>download it as a one-page PDF</b>", "Updates involving several groups show on each group's page"], "Open the Hong Kong learning visit as an example of an ASC update.", ["Open Programmatic Updates", "#/programmatic"]],
+    ["fund", "Activities and funding", ["Every <b>ASLP activity</b>, by strategy, capacity and resources", "<b>Six activities</b> the ASLP can fund for territories", "Including P2P learning visits and trainings", "Shown on every CWG and zone page too"], "Encourage CWG leads to help each territory plan at least one activity for 2027.", ["Open ASLP Activities", "#/activities"]],
+    ["cds", "CD Strategies", ["Every territory's <b>Community Development Strategy</b>", "Status by CWG, from drafting to implementation", "Progress over the years, in one chart", "Territories update their own status"], "This replaces the strategy tables that used to be compiled by email.", ["Open CD Strategies", CDS_URL]],
+    ["cal", "The Calendar 2027–2028", ["Every ASLP date in one calendar", "The public sees <b>2027 dates as summaries</b>; signed-in members see details and 2028", "ASC members add and change any entry", "CWGs plan around ASC meetings"], "Add ASC meetings as soon as dates are agreed, so CWGs can plan around them.", ["Open the Calendar", CAL_URL]],
+    ["newsletter", "The ASLP Newsletter", ["Each issue on the website, as a flip-through book", "No large attachments to send", "Always there to come back to"], "Point out that the newsletter now lives here, rather than only in inboxes.", ["Open the Newsletter", "#/newsletter"]],
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and <b>your own PIN</b>", "<b>CWG leads and the APSG lead:</b> the same email and PIN you already use", "First time? Choose <b>Set up your PIN</b>; an admin approves it", "Your email must be listed on the ASC page"], "Each ASC member has their own PIN; there is no shared ASC PIN. CWG leads and the APSG lead don't need a second one.", ["Sign in", "#/console"]],
     ["approve", "Approving updates", ["Updates that CWG members send in wait for approval", "In <b>Updates</b> they show as <b>Waiting for approval</b>", "Select <b>View</b> or <b>Edit</b> to check it", "Then <b>Approve</b>: it goes live straight away"], "Any ASC member or admin can approve. Agree among yourselves who checks them each week.", ["Open the console", "#/console"]],
-    ["post", "Posting an ASC update", ["In the console, open <b>Updates</b> › <b>Post an update</b>", "<b>Write a post</b>: Quick Note, or Megaphone for announcements", "<b>Write an article</b>: General, or Activity for ASC activities", "ASC and APSG updates go to Programmatic Updates"], "Use the same templates as everyone else so updates look consistent.", ["Open Programmatic Updates", "#/programmatic"]],
-    ["postfill", "Filling in the template", ["Fill in each box; every box has an example", "Photos are optional: add, remove or reshape photo boxes", "Add write-ups, photo carousels or quotes, and pick how each text looks", "Select <b>Check my writing</b> for grammar and tips", "<b>Publish</b>: it goes to Programmatic Updates, ASC part"], "Short pieces are fine: empty sections don't show.", null],
-    ["group", "The ASC page", ["In the console, open <b>ASLP Groups</b> › ASC", "Update what the ASC does and who sits on it", "Add each member's email so they can sign in", "Emails don't show on the website"], "Without an email on the ASC page, an ASC member can't sign in.", ["See the ASC page", "#/group/asc"]],
-    ["calapsg", "The Calendar 2027–2028", ["See every entry with its details", "Add and change any entry", "CWG members see ASC meetings as summaries", "You're already signed in there"], "Add ASC meetings as soon as dates are agreed, so CWGs can plan around them.", ["Open the Calendar", CAL_URL]],
-    ["cwg", "Following CWGs and territories", ["Every CWG, with its territories, commands and regions", "Group them by <b>thematic area</b>, <b>strength</b> or <b>technical support</b>", "See who offers support, and who could learn from whom", "Open a territory for its profile and contacts"], `"By technical support" is a quick way to spot possible P2P learning visits.`, ["Open the CWGs page", "#/cwgs"]],
-    ["fund", "Funding for territories", ["Six activities the ASLP can fund", "All or part of the cost, depending on each plan", "Territories ask their CWG lead, or the APSG for MEAL", "Shown on ASLP Activities and every CWG page"], "Encourage CWG leads to help each territory plan at least one activity for 2027.", ["Open ASLP Activities", "#/activities"]],
-    ["help", "Need help?", ["Ask the ASLP admins", "Can't sign in? Check your email is on the ASC page", "Forgot your PIN? An admin resets it; then set up a new one"], "Close by asking each ASC member to sign in once this week.", null]];
+    ["post", "Posting an ASC update", ["In the console, open <b>Updates</b> › <b>Post an update</b>", "Choose where it goes, and any CWGs or groups it also involved", "<b>Write a post</b> or <b>an article</b>, or upload a PDF or PowerPoint", "ASC and APSG updates go to Programmatic Updates"], "Use the same templates as everyone else so updates look consistent.", ["Open Programmatic Updates", "#/programmatic"]],
+    ["postfill", "Filling in the template", ["Fill in each box; every box has an example", "Photos are optional: add, remove or reshape photo boxes", "Add write-ups, photo carousels or quotes", "<b>Check my writing</b>, <b>Preview</b>, then <b>Publish</b>"], "This demo types into the real form, but nothing is saved. Short pieces are fine: empty sections don't show.", null],
+    ["group", "The ASC page", ["In the console, open <b>ASLP Groups</b> › ASC", "Update what the ASC does and who sits on it", "Add each member's email so they can sign in", "Emails never show on the website"], "Without an email on the ASC page, an ASC member can't sign in.", ["See the ASC page", "#/group/asc"]],
+    ["help", "Need help?", ["Ask the ASLP admins", "Can't sign in? Check your email is on the ASC page", "Forgot your PIN? An admin resets it; then set up a new one"], "Close by asking each ASC member to sign in once this week.", null]]; }
   if (kind === "apsg") return [
     ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "The APSG page", "Posting APSG updates", "The Calendar", "Supporting territories with MEAL"], "Welcome everyone. This takes about 15 minutes; we'll try each part together afterwards.", null],
-    why, can, menu,
+    why, safe, can, menu,
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and the <b>APSG PIN</b>", "Your email must be listed on the APSG page", "You can change APSG things only"], `Share the APSG PIN privately, not in the meeting chat. If you change the PIN, the old one stops working.`, ["Sign in", "#/console"]],
     ["group", "The APSG page", ["In the console, open <b>ASLP Groups</b>", "Update what the APSG does", "Add or update members and their roles", "Select <b>Save</b>: it's live straight away"], "Members' emails don't show on the website; they only let people sign in.", ["See the APSG page", "#/group/apsg"]],
     ["post", "Posting an APSG update", ["In the console, open <b>Updates</b> › <b>Post an update</b>", "<b>Write a post</b>: Quick Note or Megaphone for announcements", "<b>Write an article</b>: General, or Activity for APSG activities", "Or upload a PDF or PowerPoint"], "Pick the template that matches what you're sharing. Every group uses the same templates, so updates look consistent.", ["Open Updates", "#/programmatic"]],
@@ -4095,7 +4166,7 @@ function guideSlides(kind, c) {
     ["help", "Need help?", [`Ask ${esc(c.leadName)}, ${esc(c.leadTitle)}`, "Can't sign in? Check your email is on the APSG page", "Forgot the PIN? Ask the APSG lead"], "Close by asking each member to sign in once this week.", null]];
   return [
     ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Your territory's profile", "CD Strategies and the Calendar", "Funding for your territory"], `Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.`, null],
-    why, can, menu,
+    why, safe, can, menu,
     ["cwg", `Your CWG and others`, ["Every CWG, with its territories, commands and regions", "Group them by <b>thematic area</b>, <b>strength</b> or <b>technical support</b>", "Find who works on the same things", "Open any territory to see its profile and contacts"], `Use "By technical support" to show who can help with what: territories write it in their profiles.`, ["Open the CWGs page", "#/cwgs"]],
     ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", `Use your email and the <b>${esc(c.cwg)} PIN</b> (6 numbers)`, "It signs you in as soon as the 6th number is in", "Your email must be registered for your territory", "You see and edit your own territory only"], `Share the ${c.cwg} PIN privately after the meeting. If you change it, the old one stops working, so share the new one.`, ["Sign in", "#/console"]],
     ["profile", "Your territory's profile", ["In the console, open <b>Territory profiles</b>", "Where you work, thematic areas and strengths", "The technical support you can offer others", "This is how other territories find you"], "Ask everyone to check their profile before the next CWG meeting.", ["Sign in to edit", "#/console"]],
@@ -4167,6 +4238,98 @@ async function gmPlay(host, sc, ctx, tok) {
     await wait(1600);
   }
 }
+// ---- live scenes: the real website plays in a frame, in guide-demo mode (it only reads; nothing is saved) ----
+// a scene is { path, out?, steps(ctx) }; steps: ["go", hash], ["wait", ms], ["look", sel], ["tap", sel], ["type", sel, text], ["ring", sel], ["zoom", sel, x], ["unzoom"], ["scroll", px], ["top"]
+// a selector is CSS, optionally with "::text" to pick the first match containing that text
+const GL_W = 1100;
+async function glPlay(host, L, ctx, tok, fallback) {
+  const wait = ms => new Promise(r => setTimeout(r, ms)), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const src = `${location.pathname}?gdemo=${L.out ? "out" : "1"}${L.path.startsWith("#") ? L.path : ""}`, url = L.path.startsWith("#") ? "/" + L.path : L.path;
+  const frameSrc = L.path.startsWith("#") ? src : `${L.path}${L.path.includes("?") ? "&" : "?"}gdemo=1`;
+  host.innerHTML = `<div class="gm gl"><div class="gm-chrome"><i></i><i></i><i></i><span class="gm-url">asia-sharing-and-learning-programme.github.io${esc(url)}</span><span class="gl-live">Live website</span></div>
+    <div class="gm-scr gl-scr"><div class="gl-vp"><iframe class="gl-if" title="The live ASLP website" tabindex="-1" src="${esc(frameSrc)}" loading="eager"></iframe></div><span class="gl-hi" aria-hidden="true"></span>
+    <span class="gm-cur" aria-hidden="true">${GM_CUR}<i class="gm-ring"></i></span><div class="gl-load"><span></span>Opening the live website…</div></div></div>`;
+  const scr = host.querySelector(".gl-scr"), vp = host.querySelector(".gl-vp"), fr = host.querySelector("iframe"), cur = host.querySelector(".gm-cur"), hi = host.querySelector(".gl-hi"), ld = host.querySelector(".gl-load");
+  const fit = () => { const k = scr.clientWidth / GL_W; fr.style.width = GL_W + "px"; fr.style.height = Math.ceil(scr.clientHeight / k) + "px"; fr.style.transform = `scale(${k})`; };
+  fit(); const ro = new ResizeObserver(fit); ro.observe(scr);
+  const ok = await new Promise(r => { const t = setTimeout(() => r(false), 15000); fr.addEventListener("load", () => { clearTimeout(t); r(true); }, { once: true }); });
+  const W = () => fr.contentWindow, D = () => { try { return fr.contentDocument; } catch (e) { return null; } };
+  if (!ok || !D()) { ro.disconnect(); if (fallback && !tok.stop) return fallback(); return; }
+  const q = spec => { const d = D(); if (!d || !spec) return null; if (spec.includes(" || ")) { for (const x of spec.split(" || ")) { const e = q(x); if (e) return e; } return null; } const [css, txt] = spec.split("::"); const all = [...d.querySelectorAll(css)].filter(e => { const r = e.getBoundingClientRect(); return r.width || r.height; });
+    return txt ? all.find(e => (e.innerText || e.value || "").toLowerCase().includes(txt.toLowerCase())) || null : all[0] || null; };
+  const find = async (spec, ms = 7000) => { const t0 = Date.now(); let e; while (!(e = q(spec)) && Date.now() - t0 < ms && !tok.stop) await wait(150); return e; };
+  // where an element inside the frame sits on the slide (the frame is scaled, and may be zoomed)
+  const at = e => { const a = e.getBoundingClientRect(), f = fr.getBoundingClientRect(), s = scr.getBoundingClientRect(), k = f.width / GL_W;
+    return { x: f.left - s.left + a.left * k, y: f.top - s.top + a.top * k, w: a.width * k, h: a.height * k }; };
+  const point = e => { const p = at(e); cur.style.transform = `translate(${p.x + Math.min(p.w * .5, 70)}px, ${p.y + Math.min(p.h * .55, 40)}px)`; };
+  const ring = e => { const p = at(e); Object.assign(hi.style, { left: p.x - 6 + "px", top: p.y - 6 + "px", width: p.w + 12 + "px", height: p.h + 12 + "px" }); hi.classList.add("on"); };
+  const glide = async (y, ms = 1100) => { const w = W(), y0 = w.scrollY, y1 = Math.max(0, Math.min(y, D().documentElement.scrollHeight - w.innerHeight)); if (reduce) { w.scrollTo(0, y1); return; }
+    const t0 = performance.now(); await new Promise(r => { const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; w.scrollTo(0, y0 + (y1 - y0) * e); if (p < 1 && !tok.stop) requestAnimationFrame(f); else r(); }; requestAnimationFrame(f); }); };
+  const bring = async e => { const r = e.getBoundingClientRect(), w = W(), top = r.top + w.scrollY, h = w.innerHeight; if (r.top < h * .12 || r.bottom > h * .8) await glide(top - Math.max(80, (h - Math.min(r.height, h * .6)) * .35)); };
+  const typeIn = async (e, text) => { e.focus(); const ce = e.isContentEditable;
+    for (const ch of text) { if (tok.stop) return; if (ce) e.ownerDocument.execCommand("insertText", false, ch); else { e.value += ch; e.dispatchEvent(new Event("input", { bubbles: true })); } await wait(ch === " " ? 38 : 30); } };
+  const unzoom = () => { vp.style.transform = ""; }, setUrl = t => { const u = host.querySelector(".gm-url"); if (u) u.textContent = "asia-sharing-and-learning-programme.github.io" + t; };
+  const steps = L.steps(ctx);
+  ld.classList.add("done"); await wait(500);
+  let first = true;
+  while (!tok.stop && host.isConnected) {
+    if (!first) { hi.classList.remove("on"); unzoom(); ld.classList.remove("done"); const back = new Promise(r => fr.addEventListener("load", r, { once: true })); fr.src = frameSrc; await Promise.race([back, wait(15000)]); if (tok.stop) break; ld.classList.add("done"); setUrl(url); await wait(500); }
+    first = false;
+    if (reduce) { for (const [s, a] of steps) if (s === "go") { W().location.hash = a; await wait(800); } const t = steps.find(x => x[0] === "look" || x[0] === "ring"); const e = t && await find(t[1], 3000); if (e) await bring(e); cur.hidden = true; await new Promise(r => { const iv = setInterval(() => { if (tok.stop || !host.isConnected) { clearInterval(iv); r(); } }, 500); }); break; }
+    cur.style.transition = "none"; cur.style.transform = `translate(${scr.clientWidth * .82}px, ${scr.clientHeight * .86}px)`; await wait(60); cur.style.transition = "";
+    for (const [s, a, b] of steps) {
+      if (tok.stop || !host.isConnected) break;
+      if (s === "wait") { await wait(a); continue; }
+      if (s === "go") { hi.classList.remove("on"); unzoom(); W().location.hash = a; setUrl("/" + a); await wait(900); W().scrollTo(0, 0); await wait(300); continue; }
+      if (s === "top") { hi.classList.remove("on"); await glide(0, 800); continue; }
+      if (s === "scroll") { hi.classList.remove("on"); await glide(W().scrollY + a, 1300); await wait(300); continue; }
+      if (s === "unzoom") { unzoom(); await wait(650); continue; }
+      if (s === "unring") { hi.classList.remove("on"); continue; }
+      if (s === "call") { try { await W()[a](); } catch (x) {} await wait(600); continue; }
+      const e = await find(a); if (!e) { console.warn("guide: not found", a); (window.__glMiss = window.__glMiss || []).push(a); continue; }
+      hi.classList.remove("on"); await bring(e);
+      if (s === "zoom") { const p = at(e), k = b || 1.6, cx = p.x + p.w / 2, cy = p.y + p.h / 2; vp.style.transformOrigin = `${cx}px ${cy}px`; vp.style.transform = `scale(${k})`; await wait(900); ring(e); await wait(1500); continue; }
+      point(e); await wait(750);
+      if (s === "look") { await wait(500); continue; }
+      if (s === "ring") { if (!reduce && L.zoom !== false) { const p = at(e), sw = scr.clientWidth, sh = scr.clientHeight, k = Math.min(1.35, Math.max(1, Math.min(sw * .9 / p.w, sh * .8 / p.h)));
+          if (k > 1.05) { const cx = p.x + p.w / 2, cy = p.y + p.h / 2, cl = (v, lo) => Math.max(lo, Math.min(0, v));
+            const tx = cl(sw / 2 - cx * k, sw - sw * k), ty = cl(sh / 2 - cy * k, sh - sh * k);
+            vp.style.transformOrigin = "0 0"; vp.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`; await wait(850); point(e); await wait(400); } }
+        ring(e); await wait(b || 1800); hi.classList.remove("on"); unzoom(); await wait(500); continue; }
+      if (s === "tap") { cur.classList.add("clk"); await wait(260); cur.classList.remove("clk"); try { e.click(); } catch (x) {} await wait(b || 900); continue; }
+      if (s === "type") { await typeIn(e, b); await wait(400); continue; }
+    }
+    await wait(1800);
+  }
+  ro.disconnect();
+}
+// the live scenes the guides use: the real pages, with a cursor showing where to look and what to select
+const HK_UP = "f5482870-ab0b-4022-a1d3-110944de6d31";
+const conTab = id => [["go", "#/console"], ["wait", 600], ["tap", `.con-sub [data-jump="${id}"]`, 700]];
+const LIVE = {
+  ascwho: { path: "#/group/asc", steps: () => [["ring", ".mini-hero, h1"], ["look", "#ms-about"], ["ring", "#ms-members"], ["look", "#ms-purpose"], ["ring", "#dg-stage-asc"], ["look", "#ms-cal"]] },
+  home: { path: "#/", steps: () => [["ring", "section.hero h1"], ["look", "section.hero a.btn::Cluster"], ["ring", "section.zones"], ["look", "#finder-h"], ["ring", "section.sec::Find a territory"], ["ring", ".cds-band"], ["look", "a.btn.blue"], ["ring", "section.band-navy"], ["ring", "section.sec.tight"], ["top"]] },
+  menu: { path: "#/", zoom: false, steps: () => [["wait", 600], ["tap", "#hm-btn, #menu-btn", 800], ["ring", "#hm-panel, #menu", 2400], ["look", "#hm-panel a::Activities"], ["look", "#hm-panel a::Groups"], ["look", "#hm-panel a::Updates"], ["look", "#hm-panel a::CD Strategies"], ["look", "#hm-panel a::Calendar || #menu a::Calendar"], ["wait", 800], ["tap", "#hm-btn, #menu-btn", 500]] },
+  about: { path: "#/about", steps: () => [["ring", "h1"], ["ring", "section.ab-sec::Three focus areas"], ["ring", "section.ab-sec::How ASLP works"], ["look", "section.ab-25"], ["go", "#/history"], ["ring", "section.hi-hero"], ["ring", "#y-2018"], ["look", "#y-2021"], ["ring", "#y-2025"], ["look", ".hi-mission"]] },
+  zone: { path: "#/zone/spea", steps: () => [["ring", "section.zt"], ["ring", "button.zt-tile::updates"], ["ring", "#zx-cds"], ["ring", "#zx-soon"], ["ring", "#zx-up"], ["ring", "section.fund-panel"], ["tap", ".view-sw button::thematic", 1200], ["ring", "section.zone-sec"], ["tap", ".view-sw button::strength", 1200], ["tap", ".view-sw button::CWG", 800], ["look", "#zx-map"]] },
+  cwg: { path: "#/cwgs", steps: () => [["ring", "h1"], ["look", "section.explain"], ["ring", "#zx-cds"], ["look", ".view-sw"], ["tap", ".view-sw button::thematic", 1300], ["ring", "section.zone-sec"], ["tap", ".view-sw button::strength", 1300], ["tap", ".view-sw button::technical", 1300], ["ring", "section.zone-sec"], ["tap", ".view-sw button::CWG", 800], ["look", "#map-all"]] },
+  cwgpage: { path: "#/", steps: c => [["go", `#/cwg/${cwgSlug(c.cwg && c.kind === "cwg" ? c.cwg : "SPEA 1")}`], ["ring", ".cwg-hero"], ["ring", "#ms-overview"], ["ring", "#cwg-x"], ["ring", "#ms-updates"], ["ring", "#ms-terr"], ["tap", "details.tcard summary", 1200], ["ring", "details.tcard[open]"], ["ring", "#ms-support"], ["ring", "#ms-cds"], ["look", "#ms-cal"], ["ring", "#ms-members"], ["look", "#ms-map"]] },
+  terr: { path: "#/", steps: () => [["go", `#/territory/${(terrs().find(t => ((t.profile || {}).thematic || []).length && (t.profile || {}).techSupport) || terrs()[0] || {}).id || ""}`], ["ring", "h1"], ["ring", "h2::Where they work"], ["ring", "h2::Thematic"], ["ring", "h2::Technical support"], ["look", "h2::Contact persons"], ["ring", "h2::CD Strategy"]] },
+  updates: { path: "#/", steps: c => [["go", c.kind === "cwg" ? "#/updates" : "#/programmatic"], ["ring", "h1"], ["ring", "section.up-sec"], ["tap", c.kind === "cwg" ? "section.up-sec a[href^='#/update/']" : `a[href*='${HK_UP.slice(0, 8)}']`, 1500], ["ring", "h1.a-title"], ["ring", "[data-ushare]"], ["ring", "[data-onepager]"], ["scroll", 650], ["look", "section.x-key || .a-main h2"], ["look", "section.a-car"], ["ring", "section.ud-more"]] },
+  fund: { path: "#/activities", steps: () => [["ring", "h1"], ["ring", "#act-strategy"], ["ring", "article.is-fund"], ["look", "#act-capacity"], ["ring", "#act-programme-to-programme-learning-visits"], ["ring", "#act-capacity-development-trainings"], ["look", "#act-resources"]] },
+  newsletter: { path: "#/newsletter", steps: () => [["ring", "h1"], ["scroll", 400], ["look", "main h2, #view h2"]] },
+  cds: { path: "/cd-strategy/", steps: () => [["wait", 1500], ["ring", ".cwg-bar"], ["ring", "#chart"], ["ring", "#cons-card"], ["ring", "#db-list"]] },
+  cal: { path: CAL_URL, steps: () => [["wait", 2000], ["ring", ".ac-h1"], ["ring", ".cal-next"], ["ring", ".ytabs"], ["ring", ".stats"], ["ring", ".mgrid, .list"], ["look", ".mev"]] },
+  signin: { path: "#/console", out: true, steps: c => [["ring", ".pin"], ["tap", "#pin-email"], ["type", "#pin-email", c.email], ["tap", "#pin-dig-0"], ["type", "#pin-dig-0", "12345"], ["ring", "#pin-dig"], ["ring", "#pin-first"], ["ring", "#pin-forgot"]] },
+  approve: { path: "#/", steps: () => [...conTab("cc-updates"), ["call", "gdemoSample"], ["ring", "#up-list"], ["ring", ".up-li:has([data-uap])"], ["look", ".up-li:has([data-uap]) ::View"], ["tap", "[data-uap]", 1400], ["ring", "#up-list"]] },
+  post: { path: "#/", steps: () => [...conTab("cc-updates"), ["tap", "#up-new", 900], ["ring", "#ue-cwg"], ["ring", "#ue-links"], ["ring", "#ue-date"], ["tap", ".chip-btn::Write an article", 900], ["ring", ".art-tpls"], ["tap", ".art-tpl[data-tpl='activity'] || .art-tpl::Activity", 900], ["ring", ".chip-btn::Upload a PDF"], ["ring", ".chip-btn::PowerPoint"]] },
+  postfill: { path: "#/", steps: c => [...conTab("cc-updates"), ["tap", "#up-new", 900], ["tap", ".chip-btn::Write an article", 900], ["tap", ".art-tpl[data-tpl='activity'] || .art-tpl::Activity", 900], ["tap", "textarea.a-title"], ["type", "textarea.a-title", c.pfTitle], ["ring", ".a-fact"], ["tap", ".a-rich"], ["type", ".a-rich", c.pfEx], ["ring", ".a-slot-tools"], ["ring", ".a-add::Photo carousel"], ["ring", "#ue-chk"], ["ring", "#ue-prev"], ["ring", "#ue-save"]] },
+  group: { path: "#/", steps: c => [...conTab("cc-groups"), ["ring", "#g-pick"], ["ring", "#g-desc"], ["ring", "#gm-box"], ["ring", "#g-save"]] },
+  profile: { path: "#/", steps: () => [...conTab("cc-terr"), ["ring", "#t-pick"], ["ring", "#p-work"], ["ring", "#p-them"], ["ring", "#p-str"], ["ring", "#p-tech"]] },
+  contacts: { path: "#/", steps: () => [...conTab("cc-terr"), ["ring", "#con-box"], ["ring", "#con-box .ed-add"]] },
+  draft: { path: "#/", steps: () => [...conTab("cc-terr"), ["ring", "#terr-draft"], ["ring", "#terr-preview"], ["ring", "#terr-save"], ["ring", "#t-hist"]] }
+};
+LIVE.calapsg = LIVE.cal;
 function guideHtml(v) {
   const on = v.guides_on || {}, adm = v.is_full_admin || v.ro, kinds = [];
   if ((adm || (v.lead_cwgs || []).length) && (adm || on.cwg !== false)) kinds.push("cwg");
@@ -4199,7 +4362,8 @@ function mountGuide(v) {
           <button type="button" class="gd-fs" data-gfs>${document.fullscreenElement ? "Exit full screen" : "Present full screen"}</button></div>
         <div class="gd-prog"><i style="width:${(S.i / (n - 1)) * 100}%"></i></div></div>
       <details class="gd-notes"><summary>Notes for you</summary><p>${esc(notes)}</p><p class="small">Use the arrow keys or the buttons to move between slides. Full screen hides these notes and your console.</p></details>`;
-    S.tok = { stop: false }; gmPlay($("gd-mock"), GM[sc], c, S.tok);
+    S.tok = { stop: false }; const host = $("gd-mock"), tok = S.tok, mock = () => GM[sc] ? gmPlay(host, GM[sc], c, tok) : (host.innerHTML = `<p class="empty">The live website couldn't open here. Use the link on this slide to show it instead.</p>`);
+    if (LIVE[sc] && !(S.kind === "cwg" && sc === "updates" && !c.cwg)) glPlay(host, LIVE[sc], c, tok, mock); else mock();
   };
   const stage = () => $("gd-stage"), move = d => { S.i += d; draw(); const s = stage(); if (s) s.focus({ preventScroll: true }); };
   root.addEventListener("click", e => {
@@ -7245,6 +7409,7 @@ load().then(async () => {
     if (em === String(V().email || "").toLowerCase()) return;   // same person (e.g. the tab came back into view): leave the page and its typing alone
     setTimeout(() => refresh().then(() => { route(); if (em) hello(); }), 0);
   });
+  if (GDEMO) { practiceOn(); window.gdemoSample = () => TOURS.approve()[0].before(); }
   buildMenus(); route(); updateAuthLinks();
 }).catch(e => { $("view").innerHTML = `<div class="wrap loading">The site couldn't load its content. Check your connection and refresh the page.</div>`; console.error(e); });
 </script>
