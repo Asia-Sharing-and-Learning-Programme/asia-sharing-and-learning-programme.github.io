@@ -6404,7 +6404,7 @@ function pageUpdate(id) {
     <div class="wrap page-body">
       ${isPending(u) ? `<div class="wait-note"><b>Waiting for approval.</b> Only you${V().can_approve ? " and other approvers" : " and the ASC members and admins who approve updates"} can see this. ${V().can_approve ? `<button type="button" class="btn fill sm" data-uap-page="${esc(u.id)}">Approve and publish</button>` : ""}</div>` : ""}
       ${comp ? `<div class="art-wrap">${artPage({ tpl: f.template, photos: f.photos, gal: u.id + ":art", title: u.title, date: u.date, src: (isGrp(u) ? "group|" : "cwg|") + u.cwg,
-          html: u.kind === "article" ? sanitizeArt(u.body) : sanitizeArt(artDocHtml(f.doc, f.template)), facts: factsBox(factsOf(tplOf(tplKey(f.template)), f.doc)), fv: (f.doc && f.doc.facts) || {}, lay: f.doc || {} })}</div>` : u.body ? `<div class="ud-body">${fmtBody(u.body)}</div>` : ""}
+          html: f.doc ? sanitizeArt(artDocHtml(f.doc, f.template)) : sanitizeArt(u.body), facts: factsBox(factsOf(tplOf(tplKey(f.template)), f.doc)), fv: (f.doc && f.doc.facts) || {}, lay: f.doc || {} })}</div>` : u.body ? `<div class="ud-body">${fmtBody(u.body)}</div>` : ""}
       ${photos.length ? `<div class="ud-photos">${photos.map((p, k) => `<button type="button" data-gal="${esc(u.id)}:photos" data-k="${k}" aria-label="Open photo ${k + 1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       ${pages.length ? `<div class="reader" id="reader"></div>` : ""}
       ${secs ? `<div class="ua">${secs.map(x => { const im = x.images || [];
