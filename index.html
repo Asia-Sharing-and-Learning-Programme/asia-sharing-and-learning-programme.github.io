@@ -5044,7 +5044,7 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
   const off = new Set(L.phOff || []), extra = (L.xph || []).filter(x => !off.has(x));
   const filled = [...T.photos.filter(x => !off.has(x)), ...extra].filter(x => P[x] && P[x].src);
   const pos = ph => ` style="object-position:${esc((ph && ph.pos) || "50% 50%")}"`;
-  const shp = ph => { const sh = (ph && ph.shape) || ""; return sh === "auto" ? { c: " x-auto", s: "" } : PH_AR[sh] ? { c: " x-shaped", s: ` style="--ar:${PH_AR[sh]}"` } : { c: "", s: "" }; };
+  const shp = ph => { const sh = (ph && ph.shape) || ""; return sh === "auto" ? { c: " x-auto", s: ph.ar ? ` style="--fr:${+ph.ar}"` : "" } : PH_AR[sh] ? { c: " x-shaped", s: ` style="--ar:${PH_AR[sh]}"` } : { c: "", s: "" }; };
   const slot = (key, cls) => { const ph = P[key]; if (off.has(key) && !demo) return "";
     if (edit) { const sh = shp(ph);
       return `<figure class="a-slot ${cls}${sh.c}"${sh.s} data-slot="${key}"><div class="a-frame">${ph && ph.src ? `<img src="${esc(ph.src)}" alt="" draggable="false" data-drag="${key}"${pos(ph)}><span class="a-drag-hint">Drag to move the photo in the frame</span><button type="button" class="a-slot-c" data-slot-crop="${key}">Crop</button><button type="button" class="a-slot-x" data-slot-x="${key}" aria-label="Remove this photo">×</button>`
@@ -5054,7 +5054,7 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
     if (demo) return `<figure class="a-slot ${cls}"><div class="a-frame"><span class="a-slot-demo"></span></div></figure>`;
     if (!ph || !ph.src) return ""; const sh = shp(ph);
     return `<figure class="a-slot ${cls}${sh.c}"${sh.s}><button type="button" class="a-frame a-slot-v" data-gal="${esc(gal || "")}" data-k="${filled.indexOf(key)}" aria-label="Open photo"><img src="${esc(ph.src)}" alt="${esc(ph.cap || "")}" loading="lazy"${pos(ph)}></button>${ph.cap ? `<figcaption>${esc(ph.cap)}</figcaption>` : ""}</figure>`; };
-  const row = (keys, cls) => { const xs = keys.map(x => slot(x, "")).filter(Boolean); return xs.length ? `<div class="a-row ${cls} n${Math.min(xs.length, 4)}">${xs.join("")}</div>` : ""; };
+  const row = (keys, cls) => { const xs = keys.map(x => slot(x, "")).filter(Boolean), ks = keys.filter(x => P[x] && P[x].src && !off.has(x)), jst = !edit && !demo && ks.length > 1 && ks.every(x => P[x].shape === "auto" && +P[x].ar) ? " x-just" : ""; return xs.length ? `<div class="a-row ${cls}${jst} n${Math.min(xs.length, 4)}">${xs.join("")}</div>` : ""; };
   const moreRow = row(extra, "x-more") + (edit && !demo ? `<div class="a-phbar"><button type="button" class="a-add" data-ph-add${extra.length >= 8 ? " disabled" : ""}>+ Add a photo box</button>${off.size ? `<button type="button" class="a-add ghost" data-ph-back>Bring back removed photo boxes (${off.size})</button>` : ""}<span>Photos are optional. Empty boxes don't show on the website.</span></div>` : "");
   const cwgLogo = b.h ? `<img class="a-cwg" src="${b.h}" alt="${esc(b.full)}">` : `<span class="a-grp">${esc(b.name)}</span>`;
   const mDate = edit && !demo ? `<span class="a-mdate"><input type="date" class="a-md" data-af="udate" aria-label="Date of the update" title="Change the date of this update" value="${esc(date || "")}"></span>` : date ? esc(fmtDate(date)) : "";
