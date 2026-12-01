@@ -2857,6 +2857,10 @@ function fillMiniCal(boxId, keysFn, who) {
   }).catch(() => { const b = $(boxId); if (b) b.innerHTML = `<p class="empty">The calendar dates couldn't load. <a class="textlink" href="${CAL_URL}">Open the Calendar</a>.</p>`; });
 }
 // latest updates for one CWG or group; loads them if needed without redrawing the page
+// the moving bar of countries: the shapes between names take turns, so the same shape never sits twice in a row (also where the bar loops)
+const tickLoop = (ts, g) => { let L = Array(Math.ceil(10 / ts.length)).fill(ts).flat(); if (g === 2 && L.length % 2) L = [...L, ...L]; return L; };
+const tickSeps = (n, g) => { if (g < 2) return Array(n).fill(0); const s = Array.from({ length: n }, (_, i) => i % g);
+  if (n > 1 && s[n - 1] === s[0]) s[n - 1] = [...Array(g).keys()].find(x => x !== s[0] && x !== s[n - 2]) ?? s[n - 1]; return s; };
 function fillMiniUpdates(boxId, pick, who, allHref) {
   const draw = () => { const b = $(boxId); if (!b) return; const us = liveUpdates().filter(pick);
     b.innerHTML = us.length ? `${upGrid(us.slice(0, 6))}${us.length > 6 ? `<div class="mini-more"><a class="btn sm" href="${allHref}">See all ${us.length} ${esc(who)} updates</a></div>` : ""}`
@@ -2951,7 +2955,8 @@ function pageCwg(cs) {
       <div class="side">${ts.length ? `<div class="hero-terrs"><span>Our territories and regions</span><div>${ts.map(t => `<button type="button" class="ht-chip" data-tgo="${esc(t.id)}">${esc(shortName(t.name))}</button>`).join("")}</div></div>` : ""}
         ${l ? `<div class="lead-card"><div class="who">CWG lead</div>${contactHtml({ name: l.name, role: [l.role, l.territory && terrName(l.territory)].filter(Boolean).join(", "), email: "" })}</div>` : ""}</div>
     </div></section>
-    ${ts.length ? `<div class="cwg-tick" aria-hidden="true"><div class="tk-in">${[0, 1].map(() => `<span>${Array(Math.ceil(10 / ts.length)).fill(ts).flat().map(t => `${esc(shortName(t.name))}<i>${set.length ? `<img src="brand/el/${set[(t.name.length) % set.length]}.webp" alt="">` : "✦"}</i>`).join("")}</span>`).join("")}</div></div>` : ""}
+    ${ts.length ? `<div class="cwg-tick" aria-hidden="true"><div class="tk-in">${(() => { const L = tickLoop(ts, set.length), sep = tickSeps(L.length, set.length);
+      const one = `<span>${L.map((t, i) => `${esc(shortName(t.name))}<i>${set.length ? `<img src="brand/el/${set[sep[i]]}.webp" alt="">` : "✦"}</i>`).join("")}</span>`; return one + one; })()}</div></div>` : ""}
     ${miniNav([["overview", "Overview"], ["updates", "Updates"], ["terr", "Territories"], ["support", "Support offered"], ["cds", "CD Strategies"], ["cal", "Calendar"], ["members", "Members"], ["fund", "Funding"], ["map", "Map"]])}
     <div class="wrap page-body" style="padding-top:var(--g6)">
       ${miniSec("overview", `${ic(0)}About ${esc(c)}`, `<p class="lede">${esc(c)} is one of four <a class="textlink" href="#/cwgs">Cluster Working Groups</a>. Its members meet online through the year and in person every two years to share what works, build their teams' skills and shape their territories' Community Development Strategies.</p>
