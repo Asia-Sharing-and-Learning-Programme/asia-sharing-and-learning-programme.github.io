@@ -1326,7 +1326,8 @@
   .art .a-chip-p button { border: 0; background: rgba(255,255,255,.25); color: #fff; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-size: 13px; line-height: 1; }
   .art .a-pk-h { display: block; margin-top: 4px; font-size: 11.5px; color: #888; } .art .a-facts [data-pick-other] { margin-top: 6px; }
   .art .a-facts.is-form .a-pk, .art .a-facts.is-form .a-dates { grid-column: 1 / -1; }
-  .art .a-dt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .art .a-dt label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; color: #666; } .art .a-dt em { font-style: normal; font-weight: 500; color: #999; }
+  .art .a-dt { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; } .art .a-dt input { min-width: 0; width: 100%; box-sizing: border-box; }
+  .art .a-fxopt { margin: 0 0 8px; } .art .a-dt label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; color: #666; } .art .a-dt em { font-style: normal; font-weight: 500; color: #999; }
   .art .a-p2pfx { display: grid; grid-template-columns: minmax(0, 1fr) 36%; gap: 4%; align-items: center; margin-bottom: 2.4em; } .art .a-visa { padding: 8px 4px; } .art .a-p2pfx .a-facts { margin: 0; grid-template-columns: 1fr 1fr; }
   .art .a-visa > div { transform: rotate(4deg); } .art .a-p2pfx > :only-child { grid-column: 1 / -1; }
   .art .a-visa .a-stp { color: color-mix(in srgb, var(--cwg-a) 55%, #7a1f3d); }
@@ -4745,7 +4746,7 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
     general: () => `${head}<div class="a-main">${slot("hero", "x-hero")}${h1}${meta}${body}${row(["g1", "g2"], "x-duo")}</div>`,
     p2p: () => { const v = fv || {}, visa = "", duo = row(["a", "b"], "x-duo x-tall");
       const taped = duo ? `<div class="a-tape-row"><img class="a-tape t1" src="brand/el/g7-04.webp" alt="" aria-hidden="true"><img class="a-tape t2" src="brand/el/g7-02.webp" alt="" aria-hidden="true">${duo}${visa}</div>` : "";
-      return `${head}<div class="a-main"><div class="a-kicker">Programme-to-programme learning visit</div>${h1}${meta}${edit ? `<div class="a-p2pfx">${fx}</div>` : ""}<div data-stamp="pass">${p2pPass(v, edit)}</div>${taped}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`; },
+      return `${head}<div class="a-main"><div class="a-kicker">Programme-to-programme learning visit</div>${h1}${meta}${edit ? `<div class="a-p2pfx">${fx}</div>` : ""}${edit || v.from || v.to || v.whenStart || v.when || v.where || v.who ? `<div data-stamp="pass">${p2pPass(v, edit)}</div>` : ""}${taped}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`; },
     training: () => `${cover("Training")}<div class="a-main">${slot("hero", "x-hero x-lift")}${fx}${body}${row(["g1", "g2", "g3", "g4"], "x-quad")}</div>`,
     workshop: () => `${head}<div class="a-main"><div class="a-kicker a-notes"><i></i><i></i><i></i>Workshop</div>${h1}${meta}${fx}${slot("hero", "x-hero x-wide")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
     meeting: () => `${head}<div class="a-main"><div class="a-kicker a-table"><i></i><i></i><i></i><i></i>CWG meeting</div>${h1}${meta}${fx}${slot("hero", "x-hero x-wide")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
@@ -4980,7 +4981,7 @@ function updateEditor(u, redraw) {
       ${ann ? `<label><span>Time <em>optional</em></span><input type="time" class="a-in a-fact" data-af="fdate" data-p="whenTime" value="${esc(F.whenTime || "")}"></label>`
         : `<label><span>To <em>if more than one day</em></span><input type="date" class="a-in a-fact" data-af="fdate" data-p="whenEnd" value="${esc(F.whenEnd || "")}" min="${esc(F.whenStart || "")}"></label>`}</div>
       ${F.when && !F.whenStart ? `<small class="a-pk-h">Was: ${esc(F.when)}. Pick the date on the calendar.</small>` : ""}</dd></div>`; };
-  const factsForm = T => (T.facts || []).length ? `<div class="a-fxw">${T.k === "p2p" ? `<p class="a-hint a-p2pq"><b>Where was the visit?</b> Choose who visited (a whole CWG, or one or more territories, regions or countries) and who hosted; the same CWG or a different one both work. These details fill the travel pass and stamps below, as they'll appear on the website.</p>` : ""}<dl class="a-facts is-form">${T.facts.map(([k, l, ex, req]) => T.k === "p2p" && (k === "from" || k === "to") ? pickField(k, l, ex) : k === "when" ? dateField(T, l) : `<div><dt>${esc(l)}${req ? "" : ` <em>optional</em>`}</dt><dd><input class="a-in a-fact" data-af="fact" data-k="${k}" value="${esc(((st.art.doc.facts || {})[k]) || "")}" placeholder="e.g. ${esc(ex)}" aria-label="${esc(l)}"></dd></div>`).join("")}</dl></div>` : "";
+  const factsForm = T => (T.facts || []).length ? `<div class="a-fxw">${T.k === "p2p" ? `<p class="a-hint a-p2pq"><b>Where was the visit?</b> Choose who visited (a whole CWG, or one or more territories, regions or countries) and who hosted; the same CWG or a different one both work. These details fill the travel pass and stamps below, as they'll appear on the website.</p>` : ""}<p class="a-hint a-fxopt">All the details in this box are optional. Fill in what you know; anything left empty won't show.</p><dl class="a-facts is-form">${T.facts.map(([k, l, ex, req]) => T.k === "p2p" && (k === "from" || k === "to") ? pickField(k, l, ex) : k === "when" ? dateField(T, l) : `<div><dt>${esc(l)}</dt><dd><input class="a-in a-fact" data-af="fact" data-k="${k}" value="${esc(((st.art.doc.facts || {})[k]) || "")}" placeholder="e.g. ${esc(ex)}" aria-label="${esc(l)}"></dd></div>`).join("")}</dl></div>` : "";
   function drawArticle() {
     const P = artProps(), list = tplsFor(st.kind, P.src);
     if (!list.some(t => t.k === st.art.tpl)) st.art.tpl = list[0].k;
@@ -5240,9 +5241,8 @@ function updateEditor(u, redraw) {
       quote: T.quote || T.free ? clean(dd.quote) : "", by: T.quote || T.free ? clean(dd.by) : "" } : null;
     const title = $("ue-title").value.trim(), body = isArt ? sanitizeArt(artDocHtml(doc, st.art.tpl)) : isPost ? postText(doc, st.art.tpl) : $("ue-body").value.trim();
     if (!title) return msg("Give the update a title: it's the first box on the page.", "err");
-    if (comp) { const miss = (T.facts || []).find(([k, , , req]) => req && !doc.facts[k]);
+    if (comp) {
       if (!doc.intro) return msg(`Fill in "${esc(T.intro[0])}" first.`, "err");
-      if (miss) return msg(`Fill in "${esc(miss[1])}" in the box near the top.`, "err");
       if (T.free) { const e0 = doc.sections.find(x => x.h && !x.t); if (e0) return msg(`The section "${esc(e0.h)}" has no text yet. Write something in it, or remove the section.`, "err"); }
       else if ((T.secs || []).length && isArt && !Object.keys(doc.s).length) return msg(`Write at least one of the sections, for example "${esc(T.secs[0][1])}".`, "err"); }
     if (!comp && !(st.file && st.file.type === st.kind)) return msg(`Upload the ${st.kind === "pdf" ? "PDF" : "PowerPoint"} first.`, "err");
