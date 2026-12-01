@@ -1221,6 +1221,9 @@
   .row-head .view-sw { margin: 0; }
   .view-sw button { border: 0; background: none; font: inherit; font-weight: 700; font-size: 14.5px; padding: 8px 16px; border-radius: 999px; cursor: pointer; color: var(--ink-2); transition: background-color .35s, color .35s; }
   .view-sw button.on { background: var(--ink); color: var(--paper); }
+  /* pills that wrap onto two lines become soft rounded boxes instead of stretched ovals */
+  .chip, .chip-btn { border-radius: 19px; } .btn { border-radius: min(999px, 26px); }
+  @media (max-width: 600px) { .view-sw { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; width: 100%; } .view-sw button { border-radius: 14px; line-height: 1.2; } }
   .gv-lede { margin-bottom: var(--g4); }
   .gv-flow { display: grid; gap: var(--g4); margin-top: var(--g4); } .gv-grp > .h3 { margin-bottom: var(--g2); font-size: 17px; }
   .gv-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
@@ -1742,7 +1745,7 @@
   .cx { margin-top: var(--g5); } .cx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--g3); }
   @media (max-width: 760px) { .cx-grid { grid-template-columns: 1fr; } }
   .cx-next { position: relative; display: grid; gap: 4px; align-content: start; text-align: left; font: inherit; color: #fff; background: var(--cwg-a); border: 0; border-radius: 20px; padding: 20px 22px; cursor: pointer; overflow: hidden; min-height: 150px; }
-  .cx-next.none { background: var(--paper-2); color: inherit; cursor: default; } .cx-next small { font-weight: 800; opacity: .85; } .cx-next > b { font-size: 21px; line-height: 1.15; padding-right: 110px; } .cx-next > span { opacity: .92; padding-right: 110px; }
+  .cx-next.none { background: var(--paper-2); color: inherit; cursor: default; } .cx-next small { font-weight: 800; opacity: .85; } .cx-next > b { font-size: 21px; line-height: 1.15; padding-right: 110px; } .cx-next > span:not(.cx-count) { opacity: .92; padding-right: 110px; }
   .cx-count { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.18); text-align: center; align-content: center; }
   .cx-count b { font-size: 30px; font-weight: 900; line-height: 1; } .cx-count em { font-style: normal; font-size: 11px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
   .cx-next:hover .cx-count { background: rgba(255,255,255,.28); }
