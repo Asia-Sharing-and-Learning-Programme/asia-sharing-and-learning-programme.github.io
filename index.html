@@ -1647,6 +1647,10 @@
   @container (max-width: 520px) { .art .a-deco.m { display: none; } .art .a-slot.x-hero::before, .art .a-slot.x-portrait::before { width: 32px; top: -12px; left: -8px; } }
   .art .a-main, .art .a-head, .art .a-foot, .art .a-cover, .art .a-grid { position: relative; z-index: 1; }
   .art .a-body h2 { position: relative; } .art .a-body h2::before { content: ""; display: inline-block; width: .55em; height: .55em; border-radius: 3px; background: var(--cwg-a); transform: rotate(45deg) translateY(-.12em); margin-right: .45em; }
+  /* the update's date on the article page, editable while writing */
+  .art .a-mdate { display: inline-flex; } .art .a-md { font: inherit; color: inherit; background: transparent; border: 1.5px dashed currentColor; border-radius: 8px; padding: 1px 6px; cursor: pointer; opacity: .95; }
+  .art .a-cover .a-md { color-scheme: dark; } .art .a-md::-webkit-calendar-picker-indicator { cursor: pointer; }
+  .art .a-md:hover, .art .a-md:focus { border-style: solid; outline: none; }
   /* updates from a PDF or PowerPoint: suggested templates */
   .sg-box { display: grid; gap: 12px; margin-top: var(--g4); padding: var(--g4); border-radius: 18px; background: var(--paper-2); }
   .sg-h { display: grid; gap: 4px; } .sg-h b { font-size: 17px; }
@@ -4729,7 +4733,8 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
     return `<figure class="a-slot ${cls}"><button type="button" class="a-frame a-slot-v" data-gal="${esc(gal || "")}" data-k="${filled.indexOf(key)}" aria-label="Open photo"><img src="${esc(ph.src)}" alt="${esc(ph.cap || "")}" loading="lazy"${pos(ph)}></button>${ph.cap ? `<figcaption>${esc(ph.cap)}</figcaption>` : ""}</figure>`; };
   const row = (keys, cls) => { const xs = keys.map(x => slot(x, "")).filter(Boolean); return xs.length ? `<div class="a-row ${cls} n${xs.length}">${xs.join("")}</div>` : ""; };
   const cwgLogo = b.h ? `<img class="a-cwg" src="${b.h}" alt="${esc(b.full)}">` : `<span class="a-grp">${esc(b.name)}</span>`;
-  const meta = `<div class="a-meta"><span>${esc(b.full || b.name)}</span>${date ? `<span>${esc(fmtDate(date))}</span>` : ""}</div>`;
+  const mDate = edit && !demo ? `<span class="a-mdate"><input type="date" class="a-md" data-af="udate" aria-label="Date of the update" title="Change the date of this update" value="${esc(date || "")}"></span>` : date ? esc(fmtDate(date)) : "";
+  const meta = `<div class="a-meta"><span>${esc(b.full || b.name)}</span>${mDate ? `<span>${mDate}</span>` : ""}</div>`;
   const h1 = edit ? `<div class="a-f a-tf"><span class="a-lab">Title</span><textarea class="a-title a-in" data-af="title" rows="1" placeholder="Write the title here" aria-label="Title">${esc(title || "")}</textarea></div>` : `<h1 class="a-title">${tt}</h1>`;
   const body = edit ? form || "" : `<div class="a-body">${html || ""}</div>`, fx = facts || "";
   const tri = `<div class="a-tri"><i></i><i></i><i></i></div>`;
@@ -4744,7 +4749,7 @@ function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, f
     training: () => `${cover("Training")}<div class="a-main">${slot("hero", "x-hero x-lift")}${fx}${body}${row(["g1", "g2", "g3", "g4"], "x-quad")}</div>`,
     workshop: () => `${head}<div class="a-main"><div class="a-kicker a-notes"><i></i><i></i><i></i>Workshop</div>${h1}${meta}${fx}${slot("hero", "x-hero x-wide")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
     meeting: () => `${head}<div class="a-main"><div class="a-kicker a-table"><i></i><i></i><i></i><i></i>CWG meeting</div>${h1}${meta}${fx}${slot("hero", "x-hero x-wide")}${body}${row(["g1", "g2", "g3"], "x-trio")}</div>`,
-    field: () => `<div class="a-grid"><aside class="a-side">${b.v ? `<img class="a-cwgv" src="${b.v}" alt="${esc(b.full)}">` : `<span class="a-grp">${esc(b.name)}</span>`}<div class="a-k">From</div><div class="a-v">${esc(b.full || b.name)}</div>${date ? `<div class="a-k">Date</div><div class="a-v">${esc(fmtDate(date))}</div>` : ""}
+    field: () => `<div class="a-grid"><aside class="a-side">${b.v ? `<img class="a-cwgv" src="${b.v}" alt="${esc(b.full)}">` : `<span class="a-grp">${esc(b.name)}</span>`}<div class="a-k">From</div><div class="a-v">${esc(b.full || b.name)}</div>${date ? `<div class="a-k">Date</div><div class="a-v">${mDate}</div>` : ""}
         ${fx}${slot("s1", "x-side")}${slot("s2", "x-side")}<img class="a-acr" src="brand/aslp-acronym.webp" alt="ASLP">${b.map ? `<img class="a-map" src="${b.map}" alt="" aria-hidden="true">` : ""}</aside>
         <div class="a-main"><div class="a-kicker">From the field</div>${h1}${slot("hero", "x-hero")}${body}</div></div>`,
     story: () => `${head}<div class="a-main"><div class="a-kicker">In their words</div><div class="a-story">${slot("portrait", "x-portrait")}<div>${h1}${meta}${fx}</div></div>${body}${slot("g1", "x-hero")}</div>`,
@@ -4831,7 +4836,7 @@ function updateEditor(u, redraw) {
   const cwgs = acctKind(V()) === "member" ? [] : [...(V().post_cwgs || []), ...(V().submit_cwgs || [])], grps = Object.keys(PGROUPS).filter(canGroupPost);
   const fixSrc = v => !v ? "" : v.includes("|") ? v : "cwg|" + v;   // older drafts kept just the CWG name
   const srcs = [...cwgs.map(c => "cwg|" + c), ...grps.map(k => "group|" + k)];
-  const st = { id: u.id || null, src: fixSrc(u.src) || (u.cwg ? (isGrp(u) ? "group|" : "cwg|") + u.cwg : "") || srcs[0], kind: u.kind || "text", file: u.file || null, pages: u.pages || [], slides: u.slides || [], photos: [...(u.photos || [])], busy: false,
+  const st = { dateSet: !!u.date, id: u.id || null, src: fixSrc(u.src) || (u.cwg ? (isGrp(u) ? "group|" : "cwg|") + u.cwg : "") || srcs[0], kind: u.kind || "text", file: u.file || null, pages: u.pages || [], slides: u.slides || [], photos: [...(u.photos || [])], busy: false,
     sections: Array.isArray(u.sections) ? JSON.parse(JSON.stringify(u.sections)) : (u.kind === "pptx" && (u.slides || []).length ? slidesToSections(u.slides).sections : []),
     folder: (u.file && pathOf(u.file.url).replace(/\/[^/]+$/, "")) || "",
     art: (() => { const f = u.file || {}, comp = u.kind === "article" || (u.kind === "text" && f.type === "post");
@@ -4860,7 +4865,7 @@ function updateEditor(u, redraw) {
       <label><span>Post to</span><select id="ue-cwg">
         ${cwgs.length ? `<optgroup label="CWG Updates">${cwgs.map(c => `<option value="cwg|${esc(c)}"${"cwg|" + c === st.src ? " selected" : ""}>${esc(c)}${canSubmitCwg(c) ? " (sent for approval)" : ""}</option>`).join("")}</optgroup>` : ""}
         ${grps.length ? `<optgroup label="Programmatic Updates">${grps.map(k => `<option value="group|${k}"${"group|" + k === st.src ? " selected" : ""}>${esc(grpOf(k).short)}${grpOf(k).name ? ` (${esc(grpOf(k).name)})` : ""}</option>`).join("")}</optgroup>` : ""}</select></label>
-      <label><span>Date of the activity <span class="ed-hint">or of the update</span></span><input type="date" id="ue-date" value="${esc(u.date || new Date().toISOString().slice(0, 10))}"></label>
+      <label><span>Date of the update <span class="ed-hint">today unless you change it; for a past activity, pick the day it happened</span></span><input type="date" id="ue-date" value="${esc(u.date || new Date().toISOString().slice(0, 10))}"></label>
       <label class="full"><span>Title</span><input id="ue-title" value="${esc(u.title || "")}" placeholder="e.g. SASIA 1 meeting on disaster response, Dhaka; or ASC decisions, March 2027"></label>
       <div class="full ed-field"><span>How do you want to share it?</span><div class="seg-pick" role="radiogroup">
         ${[["text", "Write a post"], ["article", "Write an article"], ["pdf", "Upload a PDF"], ["pptx", "Upload a PowerPoint"]].map(([k, l]) => `<button type="button" class="chip-btn${st.kind === k ? " on" : ""}" role="radio" aria-checked="${st.kind === k}" data-kind="${k}">${l}</button>`).join("")}</div></div>
@@ -4980,8 +4985,10 @@ function updateEditor(u, redraw) {
   $("ue-file").addEventListener("input", e => {
     const f = e.target.closest("[data-af]"); if (!f || (st.kind !== "article" && st.kind !== "text")) return; grow(f);
     const k = f.dataset.af, d = st.art.doc, sec = f.closest("[data-si]");
+    if (k === "udate") { $("ue-date").value = f.value; st.dateSet = true; keep(); return; }
     if (k === "title") $("ue-title").value = f.value.replace(/\s*\n\s*/g, " ");
     else if (k === "fdate") { d.facts[f.dataset.p] = f.value;
+      if (f.dataset.p === "whenStart" && f.value && !st.dateSet) { $("ue-date").value = f.value; box.querySelectorAll(".art-desk [data-af=udate]").forEach(x => x.value = f.value); }
       if (d.facts.whenEnd && d.facts.whenStart && d.facts.whenEnd < d.facts.whenStart) d.facts.whenEnd = "";
       d.facts.when = whenText(d.facts); const en = box.querySelector('.art-desk [data-p="whenEnd"]'); if (en) en.min = d.facts.whenStart || "";
       if (st.art.tpl === "p2p") { const r = box.querySelector(".art-desk [data-stamp=round]"), v = box.querySelector(".art-desk [data-stamp=visa]");
@@ -5052,7 +5059,7 @@ function updateEditor(u, redraw) {
   });
   // the page shows the title, date and CWG as they're typed or chosen
   $("ue-title").addEventListener("input", e => { if (st.kind === "article" || st.kind === "text") { const tt = box.querySelector(".art-desk [data-af=title]"); if (tt && tt !== document.activeElement) { tt.value = e.target.value; grow(tt); } } });
-  ["ue-cwg", "ue-date"].forEach(id => $(id).addEventListener("change", () => { if (st.kind === "article" || st.kind === "text") drawArticle(); }));
+  ["ue-cwg", "ue-date"].forEach(id => $(id).addEventListener("change", () => { if (id === "ue-date") st.dateSet = true; if (st.kind === "article" || st.kind === "text") drawArticle(); }));
   if (!window.__artFit) { window.__artFit = 1; addEventListener("resize", () => document.querySelectorAll(".art-thumb").forEach(t => { const w = t.clientWidth; if (w) t.style.setProperty("--s", (w / 820).toFixed(4)); })); }
   // ---- writing check ----
   const checkParts = () => { const parts = [{ type: "title", el: $("ue-title"), text: $("ue-title").value }];
