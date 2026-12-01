@@ -4026,7 +4026,7 @@ const GM = {
     script: c => [["wait", 400], ...[0, 3, 4].map(i => ["move", `f${i}`]), ["tap", `f${c.fundHi || 0}`], ["show", "sheet"], ["move", "ask"], ["on", "ask"], ["wait", 1500]] },
   updates: { url: "/#/updates", html: c => `${gmBar(1)}${gmCrumb("Home", "CWG Updates")}<div class="gm-ch"><b>CWG Updates</b></div><div class="gm-seg">${[c.cwg, "All CWGs"].map((x, i) => `<span${i ? "" : ' class="on"'}>${esc(x)}</span>`).join("")}</div>
       <div class="gm-grid3">${[["Passport Stamp", "P2P learning visit", "2025-group-work"], ["Round the Table", `${c.cwg} meeting, February`, "2025-plenary"], ["Skill Up", "MEAL training", "2018-workshop"], ["Field Notes", "Visit to a savings group", "2016-myanmar"], ["Workshop", "Planning for 2027", "2025-presentation"], ["Spotlight", "A community's story", "2022-group"]].map(([t, x, ph], i) => `<span class="gm-up" data-g="u${i}"><i style="background:url(photos/${ph}.webp)"></i><small>${esc(t)}</small><b>${esc(x)}</b></span>`).join("")}</div>
-      <div class="gm-toast gm-pop" data-g="tip">Have news or photos? Send them to your CWG lead.</div>`,
+      <div class="gm-toast gm-pop" data-g="tip">Have news or photos? Post them in the console.</div>`,
     script: () => [["wait", 400], ["move", "u0"], ["on", "u0"], ["wait", 500], ["off", "u0"], ["move", "u1"], ["on", "u1"], ["wait", 500], ["off", "u1"], ["move", "u2"], ["on", "u2"], ["wait", 500], ["off", "u2"], ["move", "u4"], ["on", "u4"], ["show", "tip"], ["wait", 1700]] },
   help: { url: "/", html: c => `${c.kind === "cwg" ? gmCwgPg(c.cwg).replace(/<p class="gm-cp">[\s\S]*$/, "") : gmGrpPg(c.kind).replace(/<div class="gm-g2">[\s\S]*$/, "")}<div class="gm-help">${c.kind === "cwg" ? "" : `<span class="gm-person big"><i></i><b>${esc(c.leadName)}</b><small>${esc(c.leadTitle)}</small></span>`}
       <b style="font-size:1.05em">Need help?</b><ul><li data-g="h0">Can't sign in? Check the email you use is the one registered.</li><li data-g="h1">Forgot the PIN? Ask ${esc(c.leadFirst)}.</li><li data-g="h2">Something looks wrong? Tell ${esc(c.leadFirst)}.</li><li data-g="h3">5 wrong PINs lock it for 30 minutes. The message tells you whom to contact.</li></ul><div class="gm-links"><span>Sign in</span><span>Set up your PIN</span><span>${c.kind === "cwg" ? `${esc(c.cwg)} page` : `${esc(c.grp)} page`}</span></div></div><div class="gm-foot">${["About ASLP", "ASLP Activities", "Cluster Working Groups", "ASLP Groups", "CWG Updates", "Calendar 2027–2028"].map(x => `<span>${x}</span>`).join("")}</div>`,
@@ -4099,7 +4099,7 @@ function guideSlides(kind, c) {
     ["cds", "CD Strategies", ["Your territory's community development strategy", "Select <b>Update</b> to record status and progress", "It shows on the website automatically", "You're already signed in there"], "Status and progress here feed the ASLP's reporting, so keep it current.", ["Open CD Strategies", CDS_URL]],
     ["cal", "The Calendar 2027–2028", [`See ${esc(c.cwg)}'s entries in full`, "ASC and APSG meetings show as summaries", "Suggest a change to an entry", `${esc(c.leadFirst)} approves the changes`], "Show this month's entries for the CWG.", ["Open the Calendar", CAL_URL]],
     ["fund", "Funding for your territory", ["Six activities the ASLP can fund", "All or part of the cost, depending on your plan", "Including P2P learning visits and trainings", `Interested? Talk to ${esc(c.leadFirst)}`], "Territories didn't know about this in past years; encourage each one to think of one activity for 2027.", ["Open ASLP Activities", "#/activities"]],
-    ["updates", `News from ${esc(c.cwg)}`, ["CWG meetings, visits and trainings appear in <b>Updates</b>", "Every CWG uses the same templates", "Have news or photos? Send them to your CWG lead", "They post it for the CWG"], "Ask for photos (with permission) after every activity.", ["Open Updates", "#/updates"]],
+    ["updates", `News from ${esc(c.cwg)}`, ["CWG meetings, visits and trainings appear in <b>Updates</b>", "Every CWG uses the same templates", "Have news or photos? Post them in the console under <b>Updates</b>", "Your CWG lead or an ASC member checks it, then it goes live", "You and your CWG lead can edit your CWG's updates"], "Ask for photos (with permission) after every activity.", ["Open Updates", "#/updates"]],
     ["help", "Need help?", [`Ask ${esc(c.leadName)}, ${esc(c.cwg)} CWG lead`, "Can't sign in? Check your email is registered", "Forgot the PIN? Ask your CWG lead", "Something looks wrong? Let them know"], "Close by asking everyone to sign in and check their profile this week.", null]];
 }
 // the ASC's members as guide points: CWG leads, the APSG lead, then everyone else on the ASC page
@@ -4421,9 +4421,9 @@ function pageConsole(a, b) {
   const selT = a === "territory" && terrIds.includes(b) ? b : a === "territory" && unitIds.includes(b) ? "u:" + b : terrIds[0] || (unitIds[0] ? "u:" + unitIds[0] : "");
   const selC = a === "cwg" ? cwgs.find(c => cwgSlug(c) === b) : null;
   pendingMaps.push(() => mountConsole());
-  // CWG members and contact persons (signed in with the CWG's PIN) get only their own territory: no updates, PINs, access or other settings
+  // CWG members and contact persons (signed in with the CWG's PIN) get their own territory and their CWG's updates (new ones go for approval); no PINs, access or other settings
   const memberOnly = acctKind(v) === "member";
-  const canUpd = memberOnly ? Object.keys(PGROUPS).some(canGroupPost) : ((v.post_cwgs || []).length || (v.submit_cwgs || []).length || Object.keys(PGROUPS).some(canGroupPost));
+  const canUpd = memberOnly ? ((v.submit_cwgs || []).length || Object.keys(PGROUPS).some(canGroupPost)) : ((v.post_cwgs || []).length || (v.submit_cwgs || []).length || Object.keys(PGROUPS).some(canGroupPost));
   const secs = [["cc-welcome", "Welcome"], canUpd && ["cc-updates", "Updates"], toggleIds.length && ["cc-units", "Regions and countries"], cwgs.length && ["cc-members", "CWG members"], (terrIds.length || unitIds.length) && ["cc-terr", "Territory profiles"], groups.length && ["cc-groups", "ASLP Groups"], v.is_full_admin && ["cc-pages", "Pages and newsletter"], v.is_full_admin && ["cc-access", "Access"], (!memberOnly || v.apsg_lead) && guideHtml(v).length && ["cc-guide", "Member guide"], !memberOnly && ["cc-pin", pinApprover(v) || v.ro || acctKind(v) === "lead" ? "PINs" : acctKind(v) === "member" ? "How you sign in" : "My PIN"]].filter(Boolean);
   return head + `<div class="wrap page-body">
     ${secs.length > 1 ? `<nav class="con-sub" role="tablist" aria-label="Console sections">${secs.map(([id, l]) => `<button type="button" role="tab" data-jump="${id}">${l}</button>`).join("")}</nav>` : ""}
@@ -4796,7 +4796,7 @@ function updatesConsole(sel) {
     list.innerHTML = us.length ? `<div class="up-list">${us.map(u => { const cov = upCover(u);
       return `<div class="up-li" style="${srcVars(u)}"><div class="th">${cov ? `<img src="${esc(cov)}" alt="">` : ""}</div>
         <div><b>${esc(u.title)}</b><p class="small">${isPending(u) ? `<span class="wait-tag">Waiting for approval</span> ` : ""}${esc(srcLabel(u))} · ${isGrp(u) ? "Programmatic Updates" : "CWG Updates"}${u.date ? ` · ${esc(fmtDate(u.date))}` : ""}${UKIND[u.kind] ? ` · ${UKIND[u.kind]}` : ""}${u.by ? ` · sent by ${esc(u.by)}` : ""}</p></div>
-        <div class="acts">${isPending(u) && V().can_approve ? `<button type="button" class="btn fill sm" data-uap="${esc(u.id)}">Approve</button>` : ""}<a class="btn sm" href="#/update/${esc(u.id)}">View</a><button type="button" class="btn sm" data-ue="${esc(u.id)}">Edit</button><button type="button" class="btn sm" data-ud="${esc(u.id)}">Delete</button></div></div>`; }).join("")}</div>`
+        <div class="acts">${isPending(u) && V().can_approve ? `<button type="button" class="btn fill sm" data-uap="${esc(u.id)}">Approve</button>` : ""}<a class="btn sm" href="#/update/${esc(u.id)}">View</a>${canEditUp(u) ? `<button type="button" class="btn sm" data-ue="${esc(u.id)}">Edit</button>` : ""}<button type="button" class="btn sm" data-ud="${esc(u.id)}">${canEditUp(u) ? "Delete" : "Turn down"}</button></div></div>`; }).join("")}</div>`
       : `<p class="empty" style="margin-top:var(--g3)">No updates yet. Select "Post an update" to share your first one.</p>`; };
   list.onclick = async e => {
     const ap = e.target.closest("[data-uap]");
@@ -5216,7 +5216,7 @@ function fitDoc(d, tpl) {
 }
 function updateEditor(u, redraw) {
   const box = $("up-editor"); if (!box || !u) return;
-  const cwgs = acctKind(V()) === "member" ? [] : [...(V().post_cwgs || []), ...(V().submit_cwgs || [])], grps = Object.keys(PGROUPS).filter(canGroupPost);
+  const cwgs = acctKind(V()) === "member" ? [...(V().submit_cwgs || [])] : [...(V().post_cwgs || []), ...(V().submit_cwgs || [])], grps = Object.keys(PGROUPS).filter(canGroupPost);
   const fixSrc = v => !v ? "" : v.includes("|") ? v : "cwg|" + v;   // older drafts kept just the CWG name
   const srcs = [...cwgs.map(c => "cwg|" + c), ...grps.map(k => "group|" + k)];
   const st = { links: [...((u.file && u.file.links) || [])], dateSet: !!u.date, id: u.id || null, src: fixSrc(u.src) || (u.cwg ? (isGrp(u) ? "group|" : "cwg|") + u.cwg : "") || srcs[0], kind: u.kind || "text", file: u.file || null, pages: u.pages || [], slides: u.slides || [], photos: [...(u.photos || [])], busy: false,
@@ -6681,7 +6681,10 @@ const canGroupPost = k => k in PGROUPS && (V().post_groups || []).includes(k);
 const canPostCwg = c => (V().post_cwgs || []).includes(c);
 const canSubmitCwg = c => (V().submit_cwgs || []).includes(c);
 const isPending = u => u && u.status === "pending";
-const canPost = u => (isGrp(u) ? canGroupPost(u.cwg) : canPostCwg(u.cwg)) || !!V().can_approve || (isPending(u) && u.mine);
+// editing an update: a CWG's lead and members (and admins) for CWG updates; those who post for ASC or APSG for theirs; and whoever sent a pending one
+const canEditUp = u => (isGrp(u) ? canGroupPost(u.cwg) : !!(V().is_full_admin || (V().lead_cwgs || []).includes(u.cwg) || (V().submit_cwgs || []).includes(u.cwg))) || (isPending(u) && !!u.mine);
+// shown in the console: updates people can edit, plus those waiting for an approver
+const canPost = u => canEditUp(u) || (isPending(u) && !!V().can_approve);
 const liveUpdates = () => (updates || []).filter(u => !isPending(u));
 const UP_ART = [["g11-02", "g7-05"], ["g2-04", "g8-05"], ["g7-03", "g11-04"], ["g8-08", "g2-01"], ["g6-09", "g11-01"]];
 const upArt = u => { const h = [...String(u.id)].reduce((a, c) => a + c.charCodeAt(0), 0), [a, b] = UP_ART[h % UP_ART.length];
@@ -6778,8 +6781,8 @@ function pageUpdate(id) {
             ${imgs.length ? `<div class="sl-imgs">${imgs.map(src => `<button type="button" data-gal="${esc(u.id)}:slides" data-k="${si++}" aria-label="Open picture"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}</article>`; }).join("")}</div>` : ""}
       ${f && f.url ? `<div class="ud-acts"><a class="btn fill" href="${esc(f.download || f.url)}" target="_blank" rel="noopener noreferrer" download>Download the ${u.kind === "pptx" ? "PowerPoint" : "PDF"}</a>
         ${office ? `<a class="btn" href="${esc(office)}" target="_blank" rel="noopener noreferrer">View the original slides</a>` : ""}
-        ${canPost(u) ? `<a class="btn" href="#/console/updates/${srcSlug(u)}/${esc(u.id)}">Edit this update</a>` : ""}</div>`
-        : canPost(u) ? `<div class="ud-acts"><a class="btn" href="#/console/updates/${srcSlug(u)}/${esc(u.id)}">Edit this update</a></div>` : ""}
+        ${canEditUp(u) ? `<a class="btn" href="#/console/updates/${srcSlug(u)}/${esc(u.id)}">Edit this update</a>` : ""}</div>`
+        : canEditUp(u) ? `<div class="ud-acts"><a class="btn" href="#/console/updates/${srcSlug(u)}/${esc(u.id)}">Edit this update</a></div>` : ""}
       ${more.length ? `<section class="ud-more"><div class="row-head"><h2 class="h2">More from ${esc(isGrp(u) ? "the " + lab : lab)}</h2><a class="btn sm" href="${srcList(u)}">All ${esc(lab)} updates</a></div><div style="margin-top:var(--g4)">${upGrid(more)}</div></section>` : ""}
     </div></div>`;
 }
