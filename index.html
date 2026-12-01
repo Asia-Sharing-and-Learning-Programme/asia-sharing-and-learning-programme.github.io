@@ -1710,6 +1710,10 @@
   .art .a-md:hover, .art .a-md:focus { border-style: solid; outline: none; }
   /* first and last name boxes sit as two cells in whatever grid holds them */
   .np { display: contents; }
+  /* linked groups on updates */
+  .lk-pick { display: flex; flex-wrap: wrap; gap: 6px; } .up-with { font-weight: 600; opacity: .85; }
+  .ud-with { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 var(--g3); font-size: 14.5px; } .ud-with > span { font-weight: 700; color: var(--muted, #666); }
+  .ud-with a { font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1.5px solid currentColor; color: var(--cwg-a, #24215f); text-decoration: none; } .ud-with a:hover { background: color-mix(in srgb, var(--cwg-a, #24215f) 10%, transparent); }
   /* PIN keeper */
   .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   .pk-card { text-align: left; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--line, rgba(127,127,127,.3)); border-radius: 12px; }
@@ -2861,7 +2865,7 @@ function openPeek(kind, who, isG) {
     <div class="pk-foot"><button type="button" class="btn sm" data-close>Close</button><a class="btn sm fill" href="${more[0]}"${/^\//.test(more[0]) ? "" : " data-close-go"}>${esc(more[1])}</a></div>`;
   const body = () => $("pk-body"), fail = () => { if (body()) body().innerHTML = `<p class="empty">This couldn't load. Check your connection and try again.</p>`; };
   if (kind === "up") (updates ? Promise.resolve() : loadUpdates()).then(() => {
-    const us = liveUpdates().filter(u => isG ? isGrp(u) && u.cwg === who : !isGrp(u) && u.cwg === who).slice(0, 4);
+    const us = liveUpdates().filter(u => upIn(u, isG ? "group" : "cwg", who)).slice(0, 4);
     body().innerHTML = us.length ? us.map(u => { const cv = upCover(u); return `<a class="pk-up" href="#/update/${esc(u.id)}" data-close-go><span class="cv">${cv ? `<img src="${esc(cv)}" alt="" loading="lazy">` : ""}</span>
         <span><small>${esc([fmtDate(u.date), ukind(u)].filter(Boolean).join(" · "))}</small><b>${esc(u.title)}</b>${upExcerpt(u) ? `<p>${esc(upExcerpt(u))}</p>` : ""}</span></a>`; }).join("")
       : `<p class="empty">No updates from ${esc(name)} yet.${!isG && canCwg(who) ? ` <a class="textlink" href="#/console/updates/${cwgSlug(who)}" data-close-go>Post the first one</a>.` : ""}</p>`;
@@ -2911,7 +2915,7 @@ function pageCwg(cs) {
   const set = (CWG_SET[cwgKey(c)] || []).map(x => x[0]), ic = i => set.length ? `<img class="sec-el" src="brand/el/${set[i % set.length]}.webp" alt="" aria-hidden="true">` : "";
   const allThemes = [...new Set(ts.flatMap(t => themesOf(t.profile || {})))].sort();
   pendingMaps.push(() => mountCwgPage(c));
-  pendingMaps.push(() => mountPins("map-cwg", ts), mountMiniNav, () => fillMiniUpdates("mini-up", u => !isGrp(u) && u.cwg === c, c, `#/updates/${cwgSlug(c)}`), () => fillMiniCal("mini-cal", () => calKeyOf(c), c));
+  pendingMaps.push(() => mountPins("map-cwg", ts), mountMiniNav, () => fillMiniUpdates("mini-up", u => upIn(u, "cwg", c), c, `#/updates/${cwgSlug(c)}`), () => fillMiniCal("mini-cal", () => calKeyOf(c), c));
   return `<div style="${cwgVars(c)}">
     ${crumbs([["Home", "#/"], ["Cluster Working Groups", "#/cwgs"], ...(z ? [[z.label, `#/zone/${z.key.toLowerCase()}`]] : []), [c]])}
     <section class="cwg-hero">${a ? tintMap(a.map, a.ratio, "map-bg") : ""}${cwgDecor(c)}<div class="wrap">
@@ -3397,7 +3401,7 @@ function pageGroup(key) {
   const gs = data.groups || [], i = gs.findIndex(x => x.key === key), g = gs[i]; if (!g) return notFound();
   const hasUp = g.key in PGROUPS, ms = g.members || [], edit = (V().can_groups || []).includes(g.key);
   pendingMaps.push(mountMiniNav, () => fillMiniCal("mini-cal", () => [g.key], g.short));
-  if (hasUp) pendingMaps.push(() => fillMiniUpdates("mini-up", u => isGrp(u) && u.cwg === g.key, g.short, `#/programmatic/${g.key}`));
+  if (hasUp) pendingMaps.push(() => fillMiniUpdates("mini-up", u => upIn(u, "group", g.key), g.short, `#/programmatic/${g.key}`));
   const purpose = groupPurpose(g.key) + (DIAGRAMS[g.key] ? (pendingMaps.push(() => mountDiagram(g.key)), diagramHtml(g.key)) : "");
   return `${crumbs([["Home", "#/"], ["ASLP Groups", "#/groups"], [g.short]])}
     <div class="wrap"><div class="grp-hero" style="background:${GBG[i % 4]};${i % 4 === 2 ? "color:#000" : ""}">${decor(GSHAPES[i % 4])}<h1><b>${esc(g.short)}</b></h1><div class="gn">${esc(g.name)}</div></div></div>
@@ -5023,7 +5027,7 @@ function updateEditor(u, redraw) {
   const cwgs = acctKind(V()) === "member" ? [] : [...(V().post_cwgs || []), ...(V().submit_cwgs || [])], grps = Object.keys(PGROUPS).filter(canGroupPost);
   const fixSrc = v => !v ? "" : v.includes("|") ? v : "cwg|" + v;   // older drafts kept just the CWG name
   const srcs = [...cwgs.map(c => "cwg|" + c), ...grps.map(k => "group|" + k)];
-  const st = { dateSet: !!u.date, id: u.id || null, src: fixSrc(u.src) || (u.cwg ? (isGrp(u) ? "group|" : "cwg|") + u.cwg : "") || srcs[0], kind: u.kind || "text", file: u.file || null, pages: u.pages || [], slides: u.slides || [], photos: [...(u.photos || [])], busy: false,
+  const st = { links: [...((u.file && u.file.links) || [])], dateSet: !!u.date, id: u.id || null, src: fixSrc(u.src) || (u.cwg ? (isGrp(u) ? "group|" : "cwg|") + u.cwg : "") || srcs[0], kind: u.kind || "text", file: u.file || null, pages: u.pages || [], slides: u.slides || [], photos: [...(u.photos || [])], busy: false,
     sections: Array.isArray(u.sections) ? JSON.parse(JSON.stringify(u.sections)) : (u.kind === "pptx" && (u.slides || []).length ? slidesToSections(u.slides).sections : []),
     folder: (u.file && pathOf(u.file.url).replace(/\/[^/]+$/, "")) || "",
     art: (() => { const f = u.file || {}, comp = u.kind === "article" || (u.kind === "text" && f.type === "post");
@@ -5052,6 +5056,7 @@ function updateEditor(u, redraw) {
       <label><span>Post to</span><select id="ue-cwg">
         ${cwgs.length ? `<optgroup label="CWG Updates">${cwgs.map(c => `<option value="cwg|${esc(c)}"${"cwg|" + c === st.src ? " selected" : ""}>${esc(c)}${canSubmitCwg(c) ? " (sent for approval)" : ""}</option>`).join("")}</optgroup>` : ""}
         ${grps.length ? `<optgroup label="Programmatic Updates">${grps.map(k => `<option value="group|${k}"${"group|" + k === st.src ? " selected" : ""}>${esc(grpOf(k).short)}${grpOf(k).name ? ` (${esc(grpOf(k).name)})` : ""}</option>`).join("")}</optgroup>` : ""}</select></label>
+      <div class="full ed-field"><span>Also show on <span class="ed-hint">optional: other CWGs or groups this activity involved; it shows on their pages too</span></span><div class="lk-pick" id="ue-links"></div></div>
       <label><span>Date of the update <span class="ed-hint">today unless you change it; for a past activity, pick the day it happened</span></span><input type="date" id="ue-date" value="${esc(u.date || new Date().toISOString().slice(0, 10))}"></label>
       <label class="full"><span>Title</span><input id="ue-title" value="${esc(u.title || "")}" placeholder="e.g. SASIA 1 meeting on disaster response, Dhaka; or ASC decisions, March 2027"></label>
       <div class="full ed-field"><span>How do you want to share it?</span><div class="seg-pick" role="radiogroup">
@@ -5066,7 +5071,7 @@ function updateEditor(u, redraw) {
   const msg = (t, c = "") => { const m = $("ue-msg"); m.className = "ed-msg " + c; m.innerHTML = t; };
   if (u.kind === "pptx" && !Array.isArray(u.sections) && !(u.body || "").trim() && (u.slides || []).length) $("ue-body").value = slidesToSections(u.slides).intro;
   const dkey = `upd:${st.id || "new"}`; box.dataset.draft = dkey;
-  const fieldsNow = () => ({ cwg: $("ue-cwg").value, title: $("ue-title").value, date: $("ue-date").value, body: $("ue-body").value });
+  const fieldsNow = () => ({ cwg: $("ue-cwg").value, title: $("ue-title").value, date: $("ue-date").value, body: $("ue-body").value, links: st.links });
   const base = JSON.stringify({ f: fieldsNow(), kind: st.kind, file: st.file, photos: st.photos, sections: st.sections, art: st.art });
   let kt = 0;
   const keep = () => { clearTimeout(kt); kt = setTimeout(() => { if (box.dataset.draft !== dkey || !$("ue-title")) return;
@@ -5480,6 +5485,8 @@ function updateEditor(u, redraw) {
     const p = { type: ptype === "group" ? "group" : "cwg", cwg: psrc, title, date: $("ue-date").value, kind: st.kind, body, photos: st.photos,
       file: comp ? { type: isPost ? "post" : "article", template: st.art.tpl, doc, photos: Object.fromEntries(Object.entries(st.art.photos || {}).filter(([k, v]) => v && v.src && (T.photos.includes(k) || (doc.xph || []).includes(k)))) } : keep ? st.file : null, pages: st.kind === "pdf" ? st.pages : [], slides: st.kind === "pptx" ? st.slides : [],
       sections: st.kind === "pptx" ? st.sections.map(x => ({ h: (x.h || "").trim(), t: (x.t || "").trim(), images: x.images || [] })).filter(x => x.h || x.t || x.images.length) : null };
+    const lks = st.links.filter(l => l !== `${p.type}:${p.cwg}`);   // linked CWGs and groups go with the file details
+    if (p.file) p.file = { ...p.file, links: lks }; else if (lks.length) p.file = { links: lks };
     $("ue-save").disabled = true; msg(loader("Saving…", "sm inline"));
     const { data: id, error } = await db.rpc("aslp_save_update", { p_id: st.id, p_update: p });
     $("ue-save").disabled = false;
@@ -5491,13 +5498,20 @@ function updateEditor(u, redraw) {
     const waits = isPending((updates || []).find(x => x.id === id));
     box.innerHTML = `<p class="ed-msg ok" style="margin-top:var(--g3)">${waits ? `Sent for approval. An ASC member or admin will check it before it appears on the website. <a class="textlink" href="#/update/${esc(id)}">Preview it</a>` : `${st.id ? "Changes saved." : "Published."} <a class="textlink" href="#/update/${esc(id)}">See it on the website</a>`}</p>`;
   };
-  drawKind(); drawPhotos();
+  const drawLinks = () => { const el = $("ue-links"); if (!el) return; const me = $("ue-cwg").value.replace("|", ":");
+    const all = [...cwgList().map(c => "cwg:" + c), ...Object.keys(PGROUPS).map(k => "group:" + k)].filter(l => l !== me);
+    st.links = st.links.filter(l => l !== me);
+    el.innerHTML = all.map(l => `<button type="button" class="chip-btn${st.links.includes(l) ? " on" : ""}" aria-pressed="${st.links.includes(l)}" data-lk="${esc(l)}">${esc(linkLabel(l))}</button>`).join(""); };
+  $("ue-links").addEventListener("click", e => { const b = e.target.closest("[data-lk]"); if (!b) return; const l = b.dataset.lk;
+    st.links = st.links.includes(l) ? st.links.filter(x => x !== l) : [...st.links, l]; drawLinks(); keep(); });
+  $("ue-cwg").addEventListener("change", drawLinks);
+  drawLinks(); drawKind(); drawPhotos();
   setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
   // bring back an unfinished draft of this update
   getDraft(dkey).then(d => {
     if (!d || !d.f || box.dataset.draft !== dkey || !$("ue-title")) return;
     const f = d.f, sv = fixSrc(f.cwg); if ([...$("ue-cwg").options].some(o => o.value === sv)) $("ue-cwg").value = sv;
-    $("ue-title").value = f.title || ""; $("ue-date").value = f.date || $("ue-date").value; $("ue-body").value = f.body || "";
+    $("ue-title").value = f.title || ""; $("ue-date").value = f.date || $("ue-date").value; $("ue-body").value = f.body || ""; if (Array.isArray(f.links)) { st.links = f.links; drawLinks(); }
     Object.assign(st, { kind: d.kind || st.kind, file: d.file || null, pages: d.pages || [], slides: d.slides || [], photos: d.photos || [], folder: d.folder || st.folder });
     if (Array.isArray(d.sections)) st.sections = d.sections;
     if (d.art) st.art = d.art; if (d.extract) { st.extract = d.extract; st.sugg = d.sugg || []; }
@@ -6410,6 +6424,11 @@ const srcLabel = u => isGrp(u) ? grpOf(u.cwg).short : u.cwg;
 const srcVars = u => isGrp(u) ? `--cwg-a:${(PGROUPS[u.cwg] || PGROUPS.asc).c};--cwg-b:${(PGROUPS[u.cwg] || PGROUPS.asc).b};` : cwgVars(u.cwg);
 const srcSlug = u => isGrp(u) ? u.cwg : cwgSlug(u.cwg);
 const srcList = u => isGrp(u) ? `#/programmatic/${u.cwg}` : `#/updates/${cwgSlug(u.cwg)}`;
+// linked groups: an update can also show on other CWGs' or groups' pages ("cwg:SPEA 1", "group:apsg")
+const linksOf = u => ((u && u.file && Array.isArray(u.file.links)) ? u.file.links : []).filter(l => /^(cwg|group):./.test(l) && l !== (isGrp(u) ? "group:" : "cwg:") + u.cwg);
+const upIn = (u, type, key) => ((type === "group" ? isGrp(u) : !isGrp(u)) && u.cwg === key) || linksOf(u).includes(`${type}:${key}`);
+const linkLabel = l => { const [t, k] = [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1)]; return t === "group" ? (grpOf(k) || {}).short || k.toUpperCase() : k; };
+const linkHref = l => { const [t, k] = [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1)]; return t === "group" ? `#/group/${k}` : `#/cwg/${cwgSlug(k)}`; };
 const canGroupPost = k => k in PGROUPS && (V().post_groups || []).includes(k);
 const canPostCwg = c => (V().post_cwgs || []).includes(c);
 const canSubmitCwg = c => (V().submit_cwgs || []).includes(c);
@@ -6424,14 +6443,14 @@ function upCard(u) {
   const cov = upCover(u), doc = !u.cover && !(u.photos || []).length && (u.pages || []).length;
   return `<a class="up-card" href="#/update/${esc(u.id)}" style="${srcVars(u)}">
     <div class="up-cov${doc ? " doc" : ""}">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy">` : upArt(u)}</div>
-    <div class="up-in"><div class="up-meta"><span>${esc(srcLabel(u))}</span>${u.date ? `<span>${esc(fmtDate(u.date))}</span>` : ""}${ukind(u) ? `<span class="up-kind">${ukind(u)}</span>` : ""}</div>
+    <div class="up-in"><div class="up-meta"><span>${esc(srcLabel(u))}${linksOf(u).length ? `<span class="up-with"> with ${esc(linksOf(u).map(linkLabel).join(", "))}</span>` : ""}</span>${u.date ? `<span>${esc(fmtDate(u.date))}</span>` : ""}${ukind(u) ? `<span class="up-kind">${ukind(u)}</span>` : ""}</div>
       <div class="up-t">${esc(u.title)}</div>${upExcerpt(u) ? `<div class="up-x">${esc(upExcerpt(u))}</div>` : ""}</div></a>`;
 }
 function pageUpdates(cs) {
   if (!updates) return needUpdates();
   const cwgs = cwgList(), sel = cs ? cwgs.find(c => cwgSlug(c) === cs) : null;
   if (cs && !sel) return notFound();
-  const sec = (c, all) => { const us = liveUpdates().filter(u => !isGrp(u) && u.cwg === c), a = ART(c), show = all ? us : us.slice(0, 3);
+  const sec = (c, all) => { const us = liveUpdates().filter(u => upIn(u, "cwg", c)), a = ART(c), show = all ? us : us.slice(0, 3);
     return `<section class="up-sec" style="${cwgVars(c)}" aria-label="${esc(c)} updates"><div class="up-sec-h">${a ? `<a href="#/cwg/${cwgSlug(c)}"><img src="${a.h}" alt="${esc(c)} Cluster Working Group"></a>` : `<h2 class="h2">${esc(c)}</h2>`}
         ${canCwg(c) ? `<a class="btn sm" href="#/console/updates/${cwgSlug(c)}">Post a ${esc(c)} update</a>` : ""}</div>
       ${show.length ? `${upGrid(show)}${!all && us.length > 3 ? `<div class="up-more"><a class="btn sm" href="#/updates/${cwgSlug(c)}">See all ${us.length} ${esc(c)} updates</a></div>` : ""}`
@@ -6456,7 +6475,7 @@ function pageProgrammatic(ks) {
   if (!updates) return needUpdates();
   const keys = Object.keys(PGROUPS), sel = ks ? keys.find(k => k === ks) : null;
   if (ks && !sel) return notFound();
-  const sec = (k, all) => { const g = grpOf(k), us = liveUpdates().filter(u => isGrp(u) && u.cwg === k), show = all ? us : us.slice(0, 3);
+  const sec = (k, all) => { const g = grpOf(k), us = liveUpdates().filter(u => upIn(u, "group", k)), show = all ? us : us.slice(0, 3);
     return `<section class="up-sec" style="--cwg-a:${PGROUPS[k].c};--cwg-b:${PGROUPS[k].b}" aria-label="${esc(g.short)} updates"><div class="up-sec-h">
         <a class="up-gh" href="#/group/${k}"><b>${esc(g.short)}</b><span>${esc(g.name)}</span></a>
         ${canGroupPost(k) ? `<a class="btn sm" href="#/console/updates/${k}">Post an ${esc(g.short)} update</a>` : ""}</div>
@@ -6493,6 +6512,7 @@ function pageUpdate(id) {
     ${comp ? "" : `<div class="wrap ud-head"><div class="up-meta"><a class="ud-cwg" href="${srcList(u)}">${esc(lab)}</a>${u.date ? `<span>${esc(fmtDate(u.date))}</span>` : ""}${ukind(u) ? `<span class="up-kind">${ukind(u)}</span>` : ""}</div>
       <h1 class="h1">${esc(u.title)}</h1></div>`}
     <div class="wrap page-body">
+      ${linksOf(u).length ? `<p class="ud-with"><span>Also involving</span>${linksOf(u).map(l => `<a href="${linkHref(l)}">${esc(linkLabel(l))}</a>`).join("")}</p>` : ""}
       ${isPending(u) ? `<div class="wait-note"><b>Waiting for approval.</b> Only you${V().can_approve ? " and other approvers" : " and the ASC members and admins who approve updates"} can see this. ${V().can_approve ? `<button type="button" class="btn fill sm" data-uap-page="${esc(u.id)}">Approve and publish</button>` : ""}</div>` : ""}
       ${comp ? `<div class="art-wrap">${artPage({ tpl: f.template, photos: f.photos, gal: u.id + ":art", title: u.title, date: u.date, src: (isGrp(u) ? "group|" : "cwg|") + u.cwg,
           html: f.doc ? sanitizeArt(artDocHtml(f.doc, f.template)) : sanitizeArt(u.body), facts: factsBox(factsOf(tplOf(tplKey(f.template)), f.doc)), fv: (f.doc && f.doc.facts) || {}, lay: f.doc || {} })}</div>` : u.body ? `<div class="ud-body">${fmtBody(u.body)}</div>` : ""}
