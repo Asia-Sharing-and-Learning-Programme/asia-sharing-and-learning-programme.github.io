@@ -1712,6 +1712,9 @@
   .gm-gh { margin: .55em 1em 0; border-radius: .9em; padding: .9em 1.2em; color: #fff; position: relative; overflow: hidden; } .gm-gh b { display: block; font-size: 3em; font-weight: 900; letter-spacing: -.045em; line-height: .85; } .gm-gh span { display: block; font-size: .7em; font-weight: 650; margin-top: .4em; }
   .gm-gh::after { content: "✷"; position: absolute; right: .3em; top: -.25em; font-size: 3.4em; line-height: 1; opacity: .95; }
   .gm-g2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1em; padding: .8em 1em; align-items: start; } .gm-g2 h5 { margin: 0 0 .3em; font-size: 1.05em; font-weight: 900; letter-spacing: -.02em; } .gm-g2 p { margin: 0 0 .4em; font-size: .56em; color: #333; line-height: 1.5; }
+  .gm-who { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: .4em; padding: .7em; } .gm-who .gm-person { position: relative; font-size: .64em; border: 2px solid transparent; transition: border-color .3s, transform .3s; }
+  .gm-who .gm-person em { grid-column: 2; font-style: normal; font-weight: 800; font-size: .78em; color: #005fc0; } .gm-who .gm-person.ld i { background: linear-gradient(135deg, #ffd84d, #e14b1e); }
+  .gm-who .gm-person.on { border-color: #f5c400; transform: translateY(-2px); }
   .gm-mem { background: #f4f4f2; border-radius: .7em; padding: .6em .7em; display: grid; gap: .35em; } .gm-mem > b { font-size: .7em; } .gm-mem .gm-person { background: #fff; font-size: .62em; }
   .gm-pane.pg { height: 100%; } .gm-pane.pg.show { animation: gmSlide .65s cubic-bezier(.2,.7,.2,1); }
   .gm-dg { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3em; } .gm-dg .gm-in { text-align: center; padding: .25em 0; font-weight: 900; min-height: 1.8em; } .gm-sign .gm-auto { font-size: .62em; color: #1f7a45; font-weight: 700; }
@@ -3710,6 +3713,12 @@ const GM = {
   cover: { url: "/", html: c => `<div class="gm-pane pg show" data-g="p0">${gmHomePg()}</div><div class="gm-pane pg" data-g="p1">${c.kind === "cwg" ? gmCwgPg(c.cwg) : gmGrpPg(c.kind)}</div>${c.kind === "cwg" ? "" : gmMenu()}`,
     script: c => { if (c.kind !== "cwg") return [["wait", 1200], ["tap", "menu"], ["show", "panel"], ["move", "m3"], ["on", "m3"], ["wait", 250], ["off", "m3"], ["tap", "m4"], ["on", "m4"], ["wait", 200], ["hide", "panel"], ["url", `/#/group/${c.kind}`], ["pane", "p", 1], ["wait", 3800]];
       const i = Math.max(0, cwgList().indexOf(c.cwg)); return [["wait", 1200], ["move", `zc${i}`], ["on", `zc${i}`], ["wait", 350], ["tap", `zc${i}`], ["url", `/#/cwg/${cwgSlug(c.cwg)}`], ["pane", "p", 1], ["wait", 3800]]; } },
+  ascwho: { url: "/#/group/asc", html: () => { const gi = (data.groups || []).findIndex(g => g.key === "asc"), g = (data.groups || [])[gi] || {}, mem = (g.members || []).filter(m => m.name);
+      const tag = m => { const c = /CWG\s*Lead/i.test(m.groupRole || ""), a = /APSG\s*Lead/i.test(m.groupRole || ""); return c && a ? "CWG lead and APSG lead" : c ? "CWG lead" : a ? "APSG lead" : ""; };
+      return `<div class="gm-pg">${gmBar()}${gmCrumb("Home", "ASLP Groups", "ASC")}<div class="gm-gh" style="background:${GBG[Math.max(0, gi) % 4]}"><b>ASC</b><span>${esc(g.name || "ASLP Steering Committee")}</span></div>
+        <div class="gm-who">${(mem.length ? mem : [{ name: "CWG lead", groupRole: "SPEA 1 CWG Lead" }, { name: "APSG lead", groupRole: "APSG Lead" }]).map((m, i) => `<span class="gm-person${tag(m) ? " ld" : ""}" data-g="w${i}"><i></i><b>${esc(m.name)}</b><small>${esc(String(m.groupRole || "ASC member").replace(/\s+/g, " "))}</small>${tag(m) ? `<em>${tag(m)}</em>` : ""}</span>`).join("")}</div></div>`; },
+    script: () => { const mem = ((((data.groups || []).find(g => g.key === "asc") || {}).members) || []).filter(m => m.name), ix = mem.map((m, i) => /(CWG|APSG)\s*Lead/i.test(m.groupRole || "") ? i : -1).filter(i => i >= 0);
+      return [["wait", 700], ...(ix.length ? ix : [0, 1]).flatMap(i => [["move", `w${i}`], ["on", `w${i}`], ["wait", 650]]), ["wait", 1600], ...(ix.length ? ix : [0, 1]).map(i => ["off", `w${i}`])]; } },
   home: { url: "/", html: () => gmHomePg(), script: () => [["wait", 500], ...cwgList().flatMap((x, i) => [["move", `zc${i}`], ["on", `zc${i}`], ["wait", 400], ["off", `zc${i}`]]), ["wait", 900]] },
   menu: { url: "/", html: () => `${gmHomePg()}${gmMenu()}`,
     script: () => [["wait", 400], ["tap", "menu"], ["show", "panel"], ...[0, 2, 3, 4, 5, 7, 8].flatMap(i => [["move", `m${i}`], ["on", `m${i}`], ["wait", 380], ["off", `m${i}`]]), ["wait", 400], ["hide", "panel"]] },
@@ -3805,9 +3814,9 @@ function guideSlides(kind, c) {
   const W = "What's on the website", menu = ["menu", W, ["<b>Home</b>: what the ASLP is and the latest news", "<b>Cluster Working Groups</b>: every CWG and its territories", "<b>Updates</b>: news from CWGs and the ASLP groups", "<b>ASLP Activities</b>, <b>CD Strategies</b> and the <b>Calendar</b>"],
     "Anyone can look around without signing in. Point out the Menu button at the top of every page.", ["Open the website", "#/"]];
   if (kind === "asc") return [
-    ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Signing in", "Approving updates", "Posting ASC updates", "The ASC page and the Calendar", "Following CWGs and territories"], "Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.", null],
-    why, can, menu,
-    ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and <b>your own PIN</b>", "First time? Choose <b>Set up your PIN</b>; an admin approves it", "Your email must be listed on the ASC page"], "Each ASC member has their own PIN; there is no shared ASC PIN.", ["Sign in", "#/console"]],
+    ["cover", "Using the ASLP website", ["Why this website, and what you can do", "Who's on the ASC", "Signing in", "Approving updates", "Posting ASC updates", "The ASC page and the Calendar", "Following CWGs and territories"], "Welcome everyone. This takes about 15 minutes; afterwards everyone can sign in and try it.", null],
+    why, can, ["ascwho", "Who's on the ASC", ascWho(), "The ASC brings the CWG leads and the APSG lead together with the other ASLP group leads, so each of them uses this guide too, alongside their CWG or APSG guide.", ["See the ASC page", "#/group/asc"]], menu,
+    ["signin", "Signing in", ["Select <b>Sign in</b> at the top right", "Use your email and <b>your own PIN</b>", "<b>CWG leads and the APSG lead:</b> the same email and PIN you already use", "First time? Choose <b>Set up your PIN</b>; an admin approves it", "Your email must be listed on the ASC page"], "Each ASC member has their own PIN; there is no shared ASC PIN. CWG leads and the APSG lead don't need a second one.", ["Sign in", "#/console"]],
     ["approve", "Approving updates", ["Updates that CWG members send in wait for approval", "In <b>Updates</b> they show as <b>Waiting for approval</b>", "Select <b>View</b> or <b>Edit</b> to check it", "Then <b>Approve</b>: it goes live straight away"], "Any ASC member or admin can approve. Agree among yourselves who checks them each week.", ["Open the console", "#/console"]],
     ["post", "Posting an ASC update", ["In the console, open <b>Updates</b> › <b>Post an update</b>", "<b>Write a post</b>: Quick Note, or Megaphone for announcements", "<b>Write an article</b>: General, or Activity for ASC activities", "ASC and APSG updates go to Programmatic Updates"], "Use the same templates as everyone else so updates look consistent.", ["Open Programmatic Updates", "#/programmatic"]],
     ["postfill", "Filling in the template", ["Fill in each box; every box has an example", "Add photos and crop them to the frame", "Select <b>Check my writing</b> for grammar and tips", "<b>Publish</b>: it goes to Programmatic Updates, ASC part"], "Short pieces are fine: empty sections don't show.", null],
@@ -3840,6 +3849,20 @@ function guideSlides(kind, c) {
     ["updates", `News from ${esc(c.cwg)}`, ["CWG meetings, visits and trainings appear in <b>Updates</b>", "Every CWG uses the same templates", "Have news or photos? Send them to your CWG lead", "They post it for the CWG"], "Ask for photos (with permission) after every activity.", ["Open Updates", "#/updates"]],
     ["help", "Need help?", [`Ask ${esc(c.leadName)}, ${esc(c.cwg)} CWG lead`, "Can't sign in? Check your email is registered", "Forgot the PIN? Ask your CWG lead", "Something looks wrong? Let them know"], "Close by asking everyone to sign in and check their profile this week.", null]];
 }
+// the ASC's members as guide points: CWG leads, the APSG lead, then everyone else on the ASC page
+function ascWho() {
+  const mem = (((data.groups || []).find(g => g.key === "asc") || {}).members || []).filter(m => m.name);
+  const role = m => String(m.groupRole || "").replace(/\s+/g, " ");
+  const isCwg = m => /CWG\s*Lead/i.test(role(m)), isApsg = m => /APSG\s*Lead/i.test(role(m));
+  const cwgL = mem.filter(isCwg), apsgL = mem.filter(isApsg), rest = mem.filter(m => !isCwg(m) && !isApsg(m));
+  const nm = m => `<b>${esc(m.name)}</b>`, cwgOf = m => (role(m).match(/([A-Z]+\s*\d*)\s*CWG\s*Lead/i) || [])[1] || "";
+  const pts = [];
+  pts.push(cwgL.length ? `<b>CWG leads:</b> ${cwgL.map(m => `${nm(m)}${cwgOf(m) ? ` (${esc(cwgOf(m).replace(/\s+/, " "))})` : ""}`).join(", ")}` : "<b>CWG leads</b> of every Cluster Working Group");
+  pts.push(apsgL.length ? `<b>APSG lead:</b> ${apsgL.map(nm).join(", ")}` : "<b>The APSG lead</b>");
+  if (rest.length) pts.push(`<b>Also:</b> ${rest.map(m => `${nm(m)}${role(m) ? ` (${esc(role(m))})` : ""}`).join(", ")}`);
+  pts.push("So CWG leads and the APSG lead use this guide as well as their own");
+  return pts;
+}
 function guideCtx(kind, cwg) {
   const grpK = kind === "cwg" ? null : kind, G = grpK ? (data.groups || []).find(g => g.key === grpK) || {} : {}, mem = G.members || [];
   const ld = kind === "cwg" ? leadOf(cwg) || {} : kind === "apsg" ? mem.find(m => /lead/i.test(m.groupRole || "")) || {} : {};
@@ -3850,7 +3873,7 @@ function guideCtx(kind, cwg) {
     leadFirst: ld.name ? (ld.name.replace(/^((Lt|Lieut|Capt|Cpt|Maj|Major|Col|Lt-Col|Lt\. Col|Comm|Commissioner|Colonel|Captain|Lieutenant|Envoy|Mr|Mrs|Ms|Miss|Dr|Sr|Br)\.?\s+)+/i, "").split(" ")[0] || ld.name) : name,
     leadTitle: ld.groupRole || ld.title || (kind === "apsg" ? "APSG lead" : kind === "asc" ? "ASLP admins" : "CWG lead"), fundHi: kind === "apsg" ? 1 : 4, fundAsk: kind === "apsg" ? "Contact the APSG" : "Contact your CWG lead",
     calAct: "Suggest a change", calDone: "Sent to your CWG lead to approve",
-    grp: gs, grpFull: (grpOf(grpK) || {}).name || gs, grpPeople: mem.slice(0, 2).map(m => [m.name || "Member", m.groupRole || m.role || `${gs} member`]).concat([["Member", `${gs} member`]]).slice(0, 2),
+    grp: gs, grpFull: (grpOf(grpK) || {}).name || gs, grpPeople: (kind === "asc" ? [...mem.filter(m => /(CWG|APSG)\s*Lead/i.test(m.groupRole || "")), ...mem.filter(m => !/(CWG|APSG)\s*Lead/i.test(m.groupRole || ""))] : mem).slice(0, 2).map(m => [m.name || "Member", m.groupRole || m.role || `${gs} member`]).concat([["Member", `${gs} member`]]).slice(0, 2),
     grpAbout: kind === "asc" ? "The ASC steers the ASLP and its yearly activity plan." : "The APSG supports territories with MEAL and programme quality.",
     pfTitle: kind === "asc" ? "ASC Year End Meeting 2026" : "APSG planning workshop", pfEx: kind === "asc" ? "The ASC met in Kuala Lumpur to review 2026 and agree the 2027 plan." : "The APSG met in Bangkok to plan MEAL support with territories.",
     calLink: kind === "asc" ? "ASC meeting added. Every CWG can see it." : "APSG linked to the SPEA 1 workshop",
@@ -3890,7 +3913,7 @@ function guideHtml(v) {
   const on = v.guides_on || {}, adm = v.is_full_admin || v.ro, kinds = [];
   if ((adm || (v.lead_cwgs || []).length) && (adm || on.cwg !== false)) kinds.push("cwg");
   if ((adm || v.apsg_lead) && (adm || on.apsg !== false)) kinds.push("apsg");
-  if (adm || v.asc_presenter) kinds.push("asc");
+  if (adm || v.asc_presenter || (v.lead_cwgs || []).length || v.apsg_lead) kinds.push("asc");   // CWG leads and the APSG lead sit on the ASC
   return kinds;
 }
 function mountGuide(v) {
@@ -3905,7 +3928,7 @@ function mountGuide(v) {
     const off = adm && ((S.kind === "cwg" && on.cwg === false) || (S.kind === "apsg" && on.apsg === false));
     root.innerHTML = `<div class="gd-pick">${kinds.length > 1 ? `<div class="seg" role="radiogroup" aria-label="Which guide">${kinds.map(k => `<button type="button" role="radio" aria-checked="${S.kind === k}" class="${S.kind === k ? "on" : ""}" data-gk="${k}">${({ cwg: "For CWG members", apsg: "For APSG members", asc: "For ASC members" })[k]}</button>`).join("")}</div>` : ""}
         ${S.kind === "cwg" && myCwgs.length > 1 ? `<label class="gd-cwg">CWG <select id="gd-cwg">${myCwgs.map(x => `<option${x === S.cwg ? " selected" : ""}>${esc(x)}</option>`).join("")}</select></label>` : ""}
-        ${adm && S.kind === "asc" ? `<span class="gd-off">Only the ASC members ticked under Access can see this guide.</span>` : ""}${off ? `<span class="gd-off">Switched off: ${S.kind === "cwg" ? "CWG leads" : "the APSG lead"} can't see this guide. Switch it on under Access.</span>` : ""}</div>
+        ${adm && S.kind === "asc" ? `<span class="gd-off">CWG leads, the APSG lead and the ASC members ticked under Access see this guide.</span>` : ""}${off ? `<span class="gd-off">Switched off: ${S.kind === "cwg" ? "CWG leads" : "the APSG lead"} can't see this guide. Switch it on under Access.</span>` : ""}</div>
       <div class="gd-stage" id="gd-stage" tabindex="0" aria-roledescription="presentation" aria-label="${S.kind === "cwg" ? `Guide for ${esc(S.cwg)} members` : `Guide for ${S.kind.toUpperCase()} members`}">
         <div class="gd-slide${cover ? " cover" : ""}">
           <div class="gd-text">${cover ? `<div class="gd-logos"><img src="brand/lockup-v1.webp" alt="Asia-Pacific Sharing & Learning Programme">${art ? `<img src="${art.h}" alt="${esc(S.cwg)} Cluster Working Group">` : `<b class="gd-grp">${S.kind.toUpperCase()}</b>`}</div>
@@ -5372,7 +5395,7 @@ async function accessEditor() {
     <label class="toggle"><input type="checkbox" id="ac-lead" ${on("lead_web") ? "checked" : ""}><div><b>CWG leads edit their CWG on this website</b><span>Their CWG's members, and the profiles and contacts of its territories.</span></div></label>
     <label class="toggle"><input type="checkbox" id="ac-gcwg" ${on("guide_cwg") ? "checked" : ""}><div><b>Member guide for CWG members</b><span>CWG leads see a Member guide in their console to present the website to their members. Admins always see it.</span></div></label>
     <label class="toggle"><input type="checkbox" id="ac-gapsg" ${on("guide_apsg") ? "checked" : ""}><div><b>Member guide for APSG members</b><span>The APSG lead sees it in their console to present to APSG members.</span></div></label>
-    <div class="ac-asc"><b>Member guide for ASC members: who can present it</b><span class="small">Tick the ASC members who should see the ASC guide in their console. Admins always see it.</span>
+    <div class="ac-asc"><b>Member guide for ASC members: who can present it</b><span class="small">Tick the ASC members who should see the ASC guide in their console. Admins, CWG leads and the APSG lead always see it, as they sit on the ASC.</span>
       <div class="ac-asc-list">${(((data.groups || []).find(g => g.key === "asc") || {}).members || []).map(m => { const em = String(m.email || "").trim().toLowerCase();
         return `<label class="ac-asc-row${em ? "" : " no"}"><input type="checkbox" data-gasc="${esc(em)}" ${em && (st.guide_asc || []).includes(em) ? "checked" : ""} ${em ? "" : "disabled"}><span><b>${esc(m.name || "Member")}</b><small>${em ? esc(em) : "No email yet: add it on the ASC page first"}</small></span></label>`; }).join("") || `<p class="small">No ASC members listed yet.</p>`}</div></div>
     ${V().ro ? "" : `<h3 class="h3" style="margin-top:var(--g4)">Admins</h3>
