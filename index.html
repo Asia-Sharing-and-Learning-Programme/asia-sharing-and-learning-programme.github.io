@@ -1270,6 +1270,43 @@
   .art .a-in.a-q { font-size: 1.14em; font-weight: 600; } .art .a-in.a-by { font-size: 14px; }
   .art .a-add { justify-self: start; font: inherit; font-size: 14px; font-weight: 800; color: var(--cwg-a); background: none; border: 1.5px dashed var(--cwg-a); border-radius: 999px; padding: 7px 16px; cursor: pointer; }
   .art .a-add:hover { background: color-mix(in srgb, var(--cwg-a) 8%, #fff); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* text looks people can pick: each has a set font, size and colour */
+  .art .a-body section.x-hl { background: color-mix(in srgb, var(--cwg-a) 10%, #fff); border-radius: 12px; padding: .9em 1.1em; margin: .6em 0 1.1em; }
+  .art .a-body section.x-hl > :first-child { margin-top: 0; } .art .a-body section.x-hl > :last-child { margin-bottom: 0; }
+  .art .a-body section.x-big { font-size: 1.32em; line-height: 1.38; font-weight: 700; color: #16161d; letter-spacing: -.01em; margin: .4em 0 1em; }
+  .art .a-body section.x-big p { margin: 0 0 .5em; }
+  .art .a-body section.x-key { border: 2px solid var(--cwg-a); border-radius: 12px; padding: .8em 1.1em; margin: .6em 0 1.1em; }
+  .art .a-body section.x-key ul { list-style: none; padding-left: 0; } .art .a-body section.x-key li { position: relative; padding-left: 1.6em; margin: .35em 0; }
+  .art .a-body section.x-key li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 900; color: var(--cwg-a); }
+  .art .a-body section.x-key > p:first-child { font-weight: 800; }
+  /* photo carousel: each photo keeps its own shape */
+  .art .a-body section.a-car { position: relative; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 1.2em 0; padding-bottom: 6px; scrollbar-width: thin; }
+  .art .a-body section.a-car figure { flex: 0 0 auto; margin: 0; scroll-snap-align: start; max-width: 88%; }
+  .art .a-body section.a-car img { display: block; height: clamp(200px, 34vw, 360px); width: auto; max-width: 100%; object-fit: cover; border-radius: 8px; }
+  .art .a-body section.a-car figcaption { font-size: .82em; color: #555; margin-top: .35em; max-width: 36ch; }
+  .car-wrap { position: relative; } .car-nav { position: absolute; top: calc(50% - 30px); z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); color: #111; font-size: 20px; font-weight: 800; box-shadow: 0 2px 8px rgba(0,0,0,.25); cursor: pointer; }
+  .car-nav.prev { left: 6px; } .car-nav.next { right: 6px; } .car-nav[hidden] { display: none; }
+  /* photo boxes: shapes, removing and adding */
+  .art .a-row { align-items: start; } .art .a-row.x-more.x-more { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .art .a-slot.x-auto .a-frame { aspect-ratio: auto; background: transparent; display: flex; justify-content: center; } .art .a-slot.x-auto .a-frame > img { position: static; width: auto; max-width: 100%; height: auto; max-height: min(75vh, 640px); object-fit: contain; border-radius: 8px; }
+  .art .a-slot.x-auto .a-frame:has(.a-slot-add) { aspect-ratio: 3 / 2; }
+  .art .a-slot-tools { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; margin-top: 6px; font-size: 13px; }
+  .art .a-slot-tools select { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 8px; border: 1px solid #bbb; background: #fff; color: #222; max-width: 100%; }
+  .art .a-slot-rm { white-space: nowrap; font: inherit; font-size: 13px; background: none; border: 0; color: #a3341f; text-decoration: underline; cursor: pointer; padding: 2px 0; }
+  .art .a-slot-add small { display: block; font-size: .75em; font-weight: 600; opacity: .7; margin-top: 2px; }
+  .art .a-phbar, .art .a-addbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 1em 0; font-size: 14px; }
+  .art .a-phbar span { color: #666; font-size: 13px; } .art .a-addbar > span { font-weight: 800; }
+  .art .a-add.ghost { border-style: solid; border-color: #ccc; color: #555; }
+  .art .a-h3 { font-size: 1.05em !important; font-weight: 800; color: var(--cwg-a) !important; margin-top: 4px; }
+  .art .a-sty { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; } .art .a-sty > span { font-weight: 700; color: #555; }
+  .art .a-sty button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #ccc; background: #fff; color: #333; cursor: pointer; }
+  .art .a-sty button.on { background: var(--cwg-a); border-color: var(--cwg-a); color: #fff; }
+  .art .a-blk { border: 1.5px dashed color-mix(in srgb, var(--cwg-a) 45%, #fff); border-radius: 12px; padding: 10px 12px; margin: 1em 0; display: grid; gap: 6px; }
+  .art .a-carx { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+  .art .a-carx figure { position: relative; flex: 0 0 auto; margin: 0; width: 170px; } .art .a-carx img { display: block; height: 120px; width: auto; max-width: 170px; border-radius: 8px; object-fit: cover; }
+  .art .a-carx input { width: 100%; font-size: 13px !important; margin-top: 4px; }
+  .art .a-carx-add { flex: 0 0 auto; width: 150px; height: 120px; border: 2px dashed #bbb; border-radius: 8px; background: #f6f6f6; font: inherit; font-size: 14px; font-weight: 700; color: #555; cursor: pointer; } .art .a-carx-add b { display: block; font-size: 24px; }
   .art .a-body[contenteditable]:empty::before { content: attr(data-ph); color: #9a9a9a; }
   .art .a-tri { display: flex; height: 5px; } .art .a-tri i { flex: 1; } .art .a-tri i:nth-child(1) { background: #0a84ff; } .art .a-tri i:nth-child(2) { background: #f5c400; } .art .a-tri i:nth-child(3) { background: #e14b1e; }
   .art .a-foot { display: flex; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; padding: 14px 8%; border-top: 1px solid #eee; font-size: 12px; color: #6b6b6b; margin-top: auto; }
@@ -4589,7 +4626,8 @@ const artBrand = src => { const [t, x] = String(src || "").split("|");
 // only safe formatting survives, on the website and when pasting from Word
 function sanitizeArt(html) {
   const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html"), out = document.createElement("div");
-  const OK = { STRONG: "strong", B: "strong", EM: "em", I: "em", U: "u", P: "p", H2: "h2", H3: "h3", UL: "ul", OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", A: "a", BR: "br", FIGURE: "figure", IMG: "img", FIGCAPTION: "figcaption", HR: "hr", H1: "h2", H4: "h3", DIV: "p" };
+  const OK = { STRONG: "strong", B: "strong", EM: "em", I: "em", U: "u", P: "p", H2: "h2", H3: "h3", UL: "ul", OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", A: "a", BR: "br", FIGURE: "figure", IMG: "img", FIGCAPTION: "figcaption", HR: "hr", H1: "h2", H4: "h3", DIV: "p", SECTION: "section" };
+  const SEC_CLS = new Set(["x-hl", "x-big", "x-key", "a-car"]);   // text styles and photo carousels
   const walk = (from, to) => from.childNodes.forEach(n => {
     if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.data)); return; }
     if (n.nodeType !== 1) return;
@@ -4599,6 +4637,7 @@ function sanitizeArt(html) {
     const el = document.createElement(tag);
     if (tag === "a") { const h = n.getAttribute("href") || ""; if (!/^(https?:|mailto:)/i.test(h)) { walk(n, to); return; } el.href = h; el.target = "_blank"; el.rel = "noopener noreferrer"; }
     if (tag === "img") { const s = n.getAttribute("src") || ""; if (!/^https:\/\//i.test(s)) return; el.src = s; el.alt = (n.getAttribute("alt") || "").slice(0, 200); el.loading = "lazy"; }
+    if (tag === "section") { const c = (n.getAttribute("class") || "").split(/\s+/).filter(x => SEC_CLS.has(x)); if (c.length) el.className = c.join(" "); }
     to.appendChild(el); if (tag !== "img" && tag !== "br" && tag !== "hr") walk(n, el);
   });
   walk(doc.body.firstChild, out);
@@ -4776,22 +4815,31 @@ const ART_DECO = { general: ["g7-01", "g6-09", ["g11-01", "g2-07", "g8-05", "g11
   meeting: ["g11-06", "g2-01", ["g8-04", "g6-09", "g11-05", "g2-07"], "g11-05"], field: ["g7-05", "g11-07", ["", "g11-04", "", "g8-05"], "g11-02"],
   story: ["g11-02", "g8-06", ["g2-03", "g11-01", "g11-07", "g2-05"], "g7-05"], activity: ["g2-02", "g8-05", ["g11-05", "g6-05", "g11-04", "g8-04"], "g11-04"],
   regular: ["g11-05", "g2-07", ["g6-09", "g11-01"], ""], announce: ["g11-03", "g8-05", ["g6-09", "g11-06"], "g2-02"] };
-function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, facts, fv }) {
-  const T = tplOf(tplKey(tpl)), k = T.k, b = artBrand(src), P = photos || {}, tt = esc(title || "");
-  const filled = T.photos.filter(x => P[x] && P[x].src);
+// photo shapes people can choose for any photo box; "" keeps the template's own shape
+const PH_SHAPES = [["", "Template shape"], ["wide", "Wide 16:9"], ["land", "Landscape 4:3"], ["square", "Square"], ["portrait", "Portrait"], ["auto", "As taken (whole photo)"]];
+const PH_AR = { wide: "16 / 9", land: "4 / 3", square: "1 / 1", portrait: "4 / 5" };
+function artPage({ tpl, title, date, src, html, edit, demo, photos, gal, form, facts, fv, lay }) {
+  const T = tplOf(tplKey(tpl)), k = T.k, b = artBrand(src), P = photos || {}, tt = esc(title || ""), L = lay || {};
+  const off = new Set(L.phOff || []), extra = (L.xph || []).filter(x => !off.has(x));
+  const filled = [...T.photos.filter(x => !off.has(x)), ...extra].filter(x => P[x] && P[x].src);
   const pos = ph => ` style="object-position:${esc((ph && ph.pos) || "50% 50%")}"`;
-  const slot = (key, cls) => { const ph = P[key];
-    if (edit) return `<figure class="a-slot ${cls}" data-slot="${key}"><div class="a-frame">${ph && ph.src ? `<img src="${esc(ph.src)}" alt="" draggable="false" data-drag="${key}"${pos(ph)}><span class="a-drag-hint">Drag to move the photo in the frame</span><button type="button" class="a-slot-c" data-slot-crop="${key}">Crop</button><button type="button" class="a-slot-x" data-slot-x="${key}" aria-label="Remove this photo">×</button>`
-        : `<button type="button" class="a-slot-add" data-slot-add="${key}"><b>+</b>Add a photo</button>`}</div><figcaption contenteditable="true" data-cap="${key}" data-ph="Caption: who, what and where">${esc((ph && ph.cap) || "")}</figcaption></figure>`;
+  const shp = ph => { const sh = (ph && ph.shape) || ""; return sh === "auto" ? { c: " x-auto", s: "" } : PH_AR[sh] ? { c: " x-shaped", s: ` style="--ar:${PH_AR[sh]}"` } : { c: "", s: "" }; };
+  const slot = (key, cls) => { const ph = P[key]; if (off.has(key) && !demo) return "";
+    if (edit) { const sh = shp(ph);
+      return `<figure class="a-slot ${cls}${sh.c}"${sh.s} data-slot="${key}"><div class="a-frame">${ph && ph.src ? `<img src="${esc(ph.src)}" alt="" draggable="false" data-drag="${key}"${pos(ph)}><span class="a-drag-hint">Drag to move the photo in the frame</span><button type="button" class="a-slot-c" data-slot-crop="${key}">Crop</button><button type="button" class="a-slot-x" data-slot-x="${key}" aria-label="Remove this photo">×</button>`
+        : `<button type="button" class="a-slot-add" data-slot-add="${key}"><b>+</b>Add a photo<small>Optional</small></button>`}</div>
+        <div class="a-slot-tools"><label><span class="sr-only">Photo shape</span><select data-slot-shape="${key}" aria-label="Photo shape">${PH_SHAPES.map(([v, l]) => `<option value="${v}"${((ph && ph.shape) || "") === v ? " selected" : ""}>${l}</option>`).join("")}</select></label><button type="button" class="a-slot-rm" data-slot-rm="${key}">Remove this box</button></div>
+        <figcaption contenteditable="true" data-cap="${key}" data-ph="Caption: who, what and where">${esc((ph && ph.cap) || "")}</figcaption></figure>`; }
     if (demo) return `<figure class="a-slot ${cls}"><div class="a-frame"><span class="a-slot-demo"></span></div></figure>`;
-    if (!ph || !ph.src) return "";
-    return `<figure class="a-slot ${cls}"><button type="button" class="a-frame a-slot-v" data-gal="${esc(gal || "")}" data-k="${filled.indexOf(key)}" aria-label="Open photo"><img src="${esc(ph.src)}" alt="${esc(ph.cap || "")}" loading="lazy"${pos(ph)}></button>${ph.cap ? `<figcaption>${esc(ph.cap)}</figcaption>` : ""}</figure>`; };
-  const row = (keys, cls) => { const xs = keys.map(x => slot(x, "")).filter(Boolean); return xs.length ? `<div class="a-row ${cls} n${xs.length}">${xs.join("")}</div>` : ""; };
+    if (!ph || !ph.src) return ""; const sh = shp(ph);
+    return `<figure class="a-slot ${cls}${sh.c}"${sh.s}><button type="button" class="a-frame a-slot-v" data-gal="${esc(gal || "")}" data-k="${filled.indexOf(key)}" aria-label="Open photo"><img src="${esc(ph.src)}" alt="${esc(ph.cap || "")}" loading="lazy"${pos(ph)}></button>${ph.cap ? `<figcaption>${esc(ph.cap)}</figcaption>` : ""}</figure>`; };
+  const row = (keys, cls) => { const xs = keys.map(x => slot(x, "")).filter(Boolean); return xs.length ? `<div class="a-row ${cls} n${Math.min(xs.length, 4)}">${xs.join("")}</div>` : ""; };
+  const moreRow = row(extra, "x-more") + (edit && !demo ? `<div class="a-phbar"><button type="button" class="a-add" data-ph-add${extra.length >= 8 ? " disabled" : ""}>+ Add a photo box</button>${off.size ? `<button type="button" class="a-add ghost" data-ph-back>Bring back removed photo boxes (${off.size})</button>` : ""}<span>Photos are optional. Empty boxes don't show on the website.</span></div>` : "");
   const cwgLogo = b.h ? `<img class="a-cwg" src="${b.h}" alt="${esc(b.full)}">` : `<span class="a-grp">${esc(b.name)}</span>`;
   const mDate = edit && !demo ? `<span class="a-mdate"><input type="date" class="a-md" data-af="udate" aria-label="Date of the update" title="Change the date of this update" value="${esc(date || "")}"></span>` : date ? esc(fmtDate(date)) : "";
   const meta = `<div class="a-meta"><span>${esc(b.full || b.name)}</span>${mDate ? `<span>${mDate}</span>` : ""}</div>`;
   const h1 = edit ? `<div class="a-f a-tf"><span class="a-lab">Title</span><textarea class="a-title a-in" data-af="title" rows="1" placeholder="Write the title here" aria-label="Title">${esc(title || "")}</textarea></div>` : `<h1 class="a-title">${tt}</h1>`;
-  const body = edit ? form || "" : `<div class="a-body">${html || ""}</div>`, fx = facts || "";
+  const body = (edit ? form || "" : `<div class="a-body">${html || ""}</div>`) + moreRow, fx = facts || "";
   const tri = `<div class="a-tri"><i></i><i></i><i></i></div>`;
   const head = `<header class="a-head"><img class="a-lock" src="brand/lockup-v1.webp" alt="Asia-Pacific Sharing & Learning Programme">${cwgLogo}</header>${tri}`;
   const cover = badge => `${head.replace(/<div class="a-tri">.*$/, "")}<header class="a-cover">${tri}<img class="a-dd" src="${b.doodles}" alt="" aria-hidden="true"><span class="a-badge">${badge}</span>${h1}${meta}</header>`;
@@ -4906,13 +4954,22 @@ function textToHtml(t) {
     ls.forEach(l => { const m = l.match(/^[-•*]\s+(.*)$/), n = l.match(/^\d{1,2}[.)]\s+(.*)$/);
       if (m) { if (buf.length || ol.length) flush(); ul.push(m[1]); } else if (n) { if (buf.length || ul.length) flush(); ol.push(n[1]); } else { if (ul.length || ol.length) flush(); buf.push(l); } }); flush(); return out; }).join("");
 }
-const docSecs = (T, d) => T.free ? (d.sections || []).filter(x => (x.h || "").trim() || (x.t || "").trim()).map(x => [(x.h || "").trim(), x.t || ""])
-  : (T.secs || []).map(([k, h]) => [h, ((d.s || {})[k]) || ""]).filter(x => x[1].trim());
+const docSecs = (T, d) => T.free ? (d.sections || []).filter(x => (x.h || "").trim() || (x.t || "").trim()).map(x => [(x.h || "").trim(), x.t || "", x.sub || "", x.style || ""])
+  : (T.secs || []).map(([k, h]) => [h, ((d.s || {})[k]) || "", ((d.ss || {})[k] || {}).sub || "", ((d.ss || {})[k] || {}).style || ""]).filter(x => x[1].trim());
+// text styles people can pick for a section's text; the colours and fonts of each are fixed
+const TXT_STYLES = [["", "Normal"], ["hl", "Highlight box"], ["big", "Big statement"], ["key", "Key points"]];
+const styled = (t, style) => { const h = textToHtml(t); return h && TXT_STYLES.some(x => x[0] === style && style) ? `<section class="x-${style}">${h}</section>` : h; };
+const quoteHtml = (q, by) => { q = String(q || "").trim().replace(/^["“”']+|["“”']+$/g, ""); return q ? `<blockquote>“${esc(q)}”${String(by || "").trim() ? `<br>— ${esc(String(by).trim())}` : ""}</blockquote>` : ""; };
+function blocksHtml(d) {
+  return (d.blocks || []).map(b => b.type === "quote" ? quoteHtml(b.q, b.by)
+    : b.type === "photos" ? ((b.items || []).filter(x => x.src).length ? `<section class="a-car">${b.items.filter(x => x.src).map(x => `<figure><img src="${esc(x.src)}" alt="${esc(x.cap || "")}">${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ""}</figure>`).join("")}</section>` : "")
+    : (String(b.t || "").trim() || String(b.h || "").trim() ? `${(b.h || "").trim() ? `<h2>${esc(b.h.trim())}</h2>` : ""}${(b.sub || "").trim() ? `<h3>${esc(b.sub.trim())}</h3>` : ""}${styled(b.t, b.style)}` : "")).join("");
+}
 function artDocHtml(d, tpl) {
-  d = d || {}; const T = tplOf(tplKey(tpl)), secs = docSecs(T, d);
-  const q = (d.quote || "").trim().replace(/^["“”']+|["“”']+$/g, ""), quote = q ? `<blockquote>“${esc(q)}”${(d.by || "").trim() ? `<br>— ${esc(d.by.trim())}` : ""}</blockquote>` : "";
+  d = d || {}; const T = tplOf(tplKey(tpl)), secs = docSecs(T, d), ss = d.ss || {};
+  const quote = quoteHtml(d.quote, d.by);
   const at = T.k === "story" || !secs.length ? 0 : 1;
-  return textToHtml(d.intro) + (at === 0 ? quote : "") + secs.map(([h, t], i) => `${h ? `<h2>${esc(h)}</h2>` : ""}${textToHtml(t)}` + (at && i === 0 ? quote : "")).join("");
+  return textToHtml(d.intro) + (at === 0 ? quote : "") + secs.map(([h, t, sub, style], i) => `${h ? `<h2>${esc(h)}</h2>` : ""}${(sub || "").trim() ? `<h3>${esc(sub.trim())}</h3>` : ""}${styled(t, style)}` + (at && i === 0 ? quote : "")).join("") + blocksHtml(d);
 }
 // plain text of a post, for the cards and for older pages
 const postText = (d, tpl) => { const T = tplOf(tplKey(tpl)); d = d || {};
@@ -4930,7 +4987,7 @@ function htmlToDoc(html) {
 // a saved doc fits whichever template it is opened in: matching section headings carry over
 function fitDoc(d, tpl) {
   d = d ? JSON.parse(JSON.stringify(d)) : {}; const T = tplOf(tplKey(tpl));
-  d.facts = d.facts || {}; d.s = d.s || {};
+  d.facts = d.facts || {}; d.s = d.s || {}; d.ss = d.ss || {}; d.blocks = d.blocks || []; d.xph = d.xph || []; d.phOff = d.phOff || [];
   ["from", "to"].forEach(k => { if (d.facts[k] && !d.facts[k + "List"]) d.facts[k + "List"] = [d.facts[k]]; }); d.sections = d.sections || []; d.intro = d.intro || ""; d.quote = d.quote || ""; d.by = d.by || "";
   (T.secs || []).forEach(([k, h]) => { if (!d.s[k]) { const m = d.sections.find(x => (x.h || "").trim().toLowerCase() === h.toLowerCase()); if (m) d.s[k] = m.t; } });
   if (T.free && !d.sections.length) { d.sections = Object.entries(d.s).filter(([, t]) => (t || "").trim()).map(([k, t]) => { const h = (ART_TPLS.flatMap(x => x.secs || []).find(x => x[0] === k) || [])[1] || ""; return { h, t }; });
@@ -5038,6 +5095,21 @@ function updateEditor(u, redraw) {
     sections: [{ h: "What we learnt", t: "Teams compared how they listen to communities before a project starts." }], quote: T.quote ? "We left with ideas we can use next week." : "", by: "" });
   function formHtml(T) {
     const d = st.art.doc, ph = "Write here, or paste your text";
+    const styleRow = (tgt, cur) => `<div class="a-sty" role="radiogroup" aria-label="How this text looks"><span>Look:</span>${TXT_STYLES.map(([v, l]) => `<button type="button" class="${(cur || "") === v ? "on" : ""}" role="radio" aria-checked="${(cur || "") === v}" data-sty="${tgt}" data-v="${v}">${l}</button>`).join("")}</div>`;
+    const subIn = (attrs, v, lab) => `<input class="a-in a-h3" ${attrs} value="${esc(v || "")}" placeholder="Subheading (optional)" aria-label="${esc(lab)} subheading">`;
+    const bBtns = (i, n) => `<span class="a-sec-btns"><button type="button" data-bm="-1" ${i ? "" : "disabled"} aria-label="Move up">↑</button><button type="button" data-bm="1" ${i < n - 1 ? "" : "disabled"} aria-label="Move down">↓</button><button type="button" data-bdel>Remove</button></span>`;
+    const blocks = (d.blocks || []).map((b, i, all) => b.type === "quote"
+      ? `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Quote</span>${bBtns(i, all.length)}</div>
+          <textarea class="a-in a-q" data-af="bq" rows="2" placeholder="The quote, without quotation marks" aria-label="Quote">${esc(b.q || "")}</textarea><input class="a-in a-by" data-af="bby" value="${esc(b.by || "")}" placeholder="Who said it" aria-label="Who said the quote"></div>`
+      : b.type === "photos"
+      ? `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Photo carousel</span>${bBtns(i, all.length)}</div>
+          <p class="a-hint">Photos show side by side and readers swipe or use the arrows to see them all. Each photo keeps its own shape, so wide and tall photos both fit.</p>
+          <div class="a-carx">${(b.items || []).map((x, ci) => `<figure><img src="${esc(x.src)}" alt=""><button type="button" class="a-slot-x" data-cx="${ci}" aria-label="Remove this photo">×</button><input class="a-in" data-af="bcap" data-ci="${ci}" value="${esc(x.cap || "")}" placeholder="Caption (optional)" aria-label="Caption for photo ${ci + 1}"></figure>`).join("")}
+            <button type="button" class="a-carx-add" data-car-add><b>+</b>Add photos</button></div></div>`
+      : `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Write-up</span>${bBtns(i, all.length)}</div>
+          <input class="a-in a-h2" data-af="bh" value="${esc(b.h || "")}" placeholder="Heading (optional)" aria-label="Heading">${subIn(`data-af="bsub"`, b.sub, "Write-up")}
+          <textarea class="a-in a-p" data-af="bt" rows="3" placeholder="Write here. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Write-up text">${esc(b.t || "")}</textarea>${styleRow(`blk:${i}`, b.style)}</div>`).join("");
+    const addBar = `${blocks}<div class="a-addbar"><span>Add a section:</span><button type="button" class="a-add" data-badd="text">+ Write-up</button><button type="button" class="a-add" data-badd="photos">+ Photo carousel</button><button type="button" class="a-add" data-badd="quote">+ Quote</button></div>`;
     const intro = `<div class="a-f"><span class="a-lab">${esc(T.intro[0])}</span>${guide(T.intro[1], T.intro[2])}<textarea class="a-in a-p" data-af="intro" rows="3" placeholder="${ph}">${esc(d.intro || "")}</textarea></div>`;
     const quote = T.quote || T.free ? `<div class="a-f"><span class="a-lab">${esc(T.quoteLabel || "Quote")} <em>optional</em></span>${guide("A few words from someone who took part, and who said it.", "We saw how groups keep going on their own. — Rina, savings group leader")}
         <textarea class="a-in a-q" data-af="quote" rows="2" placeholder="The quote, without quotation marks">${esc(d.quote || "")}</textarea><input class="a-in a-by" data-af="by" value="${esc(d.by || "")}" placeholder="Who said it" aria-label="Who said the quote"></div>` : "";
@@ -5045,12 +5117,12 @@ function updateEditor(u, redraw) {
       return `<div class="a-body a-form">${intro}
         ${d.sections.map((x, i) => `<div class="a-f a-sec" data-si="${i}"><div class="a-sec-bar"><span class="a-lab">Section ${i + 1}</span><span class="a-sec-btns">
             <button type="button" data-sm="-1" ${i ? "" : "disabled"} aria-label="Move section up">↑</button><button type="button" data-sm="1" ${i < n - 1 ? "" : "disabled"} aria-label="Move section down">↓</button><button type="button" data-sdel>Remove</button></span></div>
-          <input class="a-in a-h2" data-af="h" value="${esc(x.h || "")}" placeholder="Section heading" aria-label="Section ${i + 1} heading">
-          <textarea class="a-in a-p" data-af="t" rows="3" placeholder="Write this section. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Section ${i + 1} text">${esc(x.t || "")}</textarea></div>`).join("")}
-        <button type="button" class="a-add" data-sadd2>+ Add a section</button>${quote}</div>`; }
+          <input class="a-in a-h2" data-af="h" value="${esc(x.h || "")}" placeholder="Section heading" aria-label="Section ${i + 1} heading">${subIn(`data-af="sub"`, x.sub, `Section ${i + 1}`)}
+          <textarea class="a-in a-p" data-af="t" rows="3" placeholder="Write this section. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Section ${i + 1} text">${esc(x.t || "")}</textarea>${styleRow(`fs:${i}`, x.style)}</div>`).join("")}
+        ${quote}${addBar}</div>`; }
     return `<div class="a-body a-form">${intro}
-      ${(T.secs || []).map(([k, h, what, ex]) => `<div class="a-f a-sec"><h2 class="a-fh">${esc(h)}</h2>${guide(what, ex)}<textarea class="a-in a-p" data-af="sec" data-k="${k}" rows="3" placeholder="${ph}" aria-label="${esc(h)}">${esc((d.s || {})[k] || "")}</textarea></div>`).join("")}
-      ${quote}<p class="a-note">Every ${esc(st.art.tplName)} uses these same sections, so updates from all CWGs read the same way. Leave a section empty if it doesn't apply; it won't show.</p></div>`;
+      ${(T.secs || []).map(([k, h, what, ex]) => { const o = (d.ss || {})[k] || {}; return `<div class="a-f a-sec"><h2 class="a-fh">${esc(h)}</h2>${subIn(`data-af="ssub" data-k="${k}"`, o.sub, h)}${guide(what, ex)}<textarea class="a-in a-p" data-af="sec" data-k="${k}" rows="3" placeholder="${ph}" aria-label="${esc(h)}">${esc((d.s || {})[k] || "")}</textarea>${styleRow(`sec:${k}`, o.style)}</div>`; }).join("")}
+      ${quote}${addBar}<p class="a-note">Every ${esc(st.art.tplName)} uses these same sections, so updates from all CWGs read the same way. Leave a section empty if it doesn't apply; it won't show.</p></div>`;
   }
   // P2P "from" and "to": a whole CWG, one or more territories, regions or countries, or anything typed in
   const joinNames = xs => xs.length <= 2 ? xs.join(" & ") : `${xs.slice(0, -1).join(", ")} & ${xs[xs.length - 1]}`;
@@ -5083,9 +5155,9 @@ function updateEditor(u, redraw) {
       <div class="ed-field"><span>Template <span class="ed-hint">${isPost ? "A Megaphone for announcements of events, calls and deadlines; a Quick Note for everything else." : `Pick the one that matches the activity. Each has set sections with examples, the ASLP and ${esc(artBrand(P.src).name)} branding and spaces for photos. Use the General article only when nothing else fits.`} You can switch any time; what you've written stays.</span></span>
         <div class="art-tpls${isPost ? " two" : ""}" role="radiogroup" aria-label="Template">${list.map(t => `<button type="button" class="art-tpl${st.art.tpl === t.k ? " on" : ""}" role="radio" aria-checked="${st.art.tpl === t.k}" data-tpl="${t.k}">
           <span class="art-thumb${t.kind === "post" ? " post" : ""}" aria-hidden="true"><span class="art-thumb-in">${artPage({ tpl: t.k, title: P.title || "Your title here", date: P.date, src: P.src, html: artDocHtml(sampleDoc(t), t.k), facts: factsBox(factsOf(t, sampleDoc(t))), fv: sampleDoc(t).facts, demo: true })}</span></span><b>${esc(t.name)}</b><small>${esc(t.for)}</small></button>`).join("")}</div></div>
-      <div class="ed-field"><span>Your ${isPost ? "post" : "article"} <span class="ed-hint">Fill in the boxes on the page. Each one says what to write, with an example; you can paste from a report or email. Select a grey box to add a photo and write its caption. Fonts, colours and layout are set for you. Empty boxes don't show on the website.</span></span>
-        <div class="art-desk">${artPage({ tpl: st.art.tpl, ...P, edit: true, photos: st.art.photos, form: formHtml(T), facts: factsForm(T), fv: st.art.doc.facts })}</div>
-        <input type="file" id="art-slot-in" accept="image/*" hidden></div></div>`;
+      <div class="ed-field"><span>Your ${isPost ? "post" : "article"} <span class="ed-hint">Fill in the boxes on the page. Each one says what to write, with an example; you can paste from a report or email. <b>Photos are optional:</b> select a grey box to add one, choose its shape, or remove boxes you don't need. Add more write-ups, photo carousels or quotes at the end. Each heading, subheading and text look has its own set font and colour. Empty boxes don't show on the website.</span></span>
+        <div class="art-desk">${artPage({ tpl: st.art.tpl, ...P, edit: true, photos: st.art.photos, form: formHtml(T), facts: factsForm(T), fv: st.art.doc.facts, lay: st.art.doc })}</div>
+        <input type="file" id="art-slot-in" accept="image/*" hidden><input type="file" id="art-car-in" accept="image/*" multiple hidden></div></div>`;
     requestAnimationFrame(() => { fitThumbs(); box.querySelectorAll(".art-desk textarea").forEach(grow); });
   }
   $("ue-file").addEventListener("input", e => {
@@ -5105,6 +5177,9 @@ function updateEditor(u, redraw) {
         if (r) r.innerHTML = stampRound(dShort(d.facts), d.facts.where); if (v) v.innerHTML = stampVisa(d.facts.from, d.facts.to, dLong(d.facts));
         const ps = box.querySelector(".art-desk [data-stamp=pass]"); if (ps) ps.innerHTML = p2pPass(d.facts, true); } }
     else if (k === "sec") d.s[f.dataset.k] = f.value;
+    else if (k === "ssub") (d.ss[f.dataset.k] = d.ss[f.dataset.k] || {}).sub = f.value;
+    else if (f.closest("[data-bi]")) { const b = d.blocks[+f.closest("[data-bi]").dataset.bi]; if (!b) return;
+      if (k === "bcap") { const it = (b.items || [])[+f.dataset.ci]; if (it) it.cap = f.value; } else b[{ bh: "h", bsub: "sub", bt: "t", bq: "q", bby: "by" }[k]] = f.value; }
     else if (sec) d.sections[+sec.dataset.si][k] = f.value; else d[k] = f.value;
     keep(); });
   $("ue-file").addEventListener("pointerdown", e => {
@@ -5118,7 +5193,7 @@ function updateEditor(u, redraw) {
     const up = () => { fr.classList.remove("dragging"); im.removeEventListener("pointermove", move); im.removeEventListener("pointerup", up); im.removeEventListener("pointercancel", up); keep(); };
     im.addEventListener("pointermove", move); im.addEventListener("pointerup", up); im.addEventListener("pointercancel", up);
   });
-  $("ue-file").addEventListener("keydown", e => { if (e.target.matches("[data-af=title], [data-af=h], [data-af=by], [data-af=fact]") && e.key === "Enter") e.preventDefault(); });
+  $("ue-file").addEventListener("keydown", e => { if (e.target.matches("[data-af=title], [data-af=h], [data-af=by], [data-af=fact], [data-af=bh], [data-af=bsub], [data-af=sub], [data-af=ssub], [data-af=bby]") && e.key === "Enter") e.preventDefault(); });
   $("ue-file").addEventListener("click", async e => {
     if (e.target.closest("[data-fxclear]")) { st.art.doc.facts = {}; drawArticle(); keep(); msg("The details box is cleared.", "ok"); return; }
     const sg = e.target.closest("[data-sugg]"); if (sg && st.extract) { const k = sg.dataset.sugg, m = mapExtract(st.extract, k);
@@ -5136,6 +5211,23 @@ function updateEditor(u, redraw) {
         st.art.photos[key] = { ...ph, src: url, pos: "50% 50%" }; drawArticle(); keep(); msg("Photo cropped.", "ok"); }, () => msg("Stopped. The photo wasn't changed."));
       return; }
     const sx = e.target.closest("[data-slot-x]"); if (sx) { const ph = st.art.photos[sx.dataset.slotX]; st.art.photos[sx.dataset.slotX] = { src: "", cap: (ph && ph.cap) || "" }; drawArticle(); keep(); return; }
+    const sy = e.target.closest("[data-sty]"); if (sy) { const [w, x] = sy.dataset.sty.split(":"), d = st.art.doc, v = sy.dataset.v;
+      if (w === "sec") (d.ss[x] = d.ss[x] || {}).style = v; else if (w === "fs") d.sections[+x].style = v; else if (d.blocks[+x]) d.blocks[+x].style = v; drawArticle(); keep(); return; }
+    const ba = e.target.closest("[data-badd]"); if (ba) { const t = ba.dataset.badd; st.art.doc.blocks.push(t === "photos" ? { type: "photos", items: [] } : t === "quote" ? { type: "quote", q: "", by: "" } : { type: "text", h: "", sub: "", t: "", style: "" });
+      drawArticle(); keep(); const l = [...box.querySelectorAll(".art-desk [data-bi]")].pop(); if (l) { l.scrollIntoView({ block: "center" }); const fi = l.querySelector("input, textarea"); if (fi) fi.focus(); } return; }
+    const bk = e.target.closest("[data-bi]");
+    if (bk) { const i = +bk.dataset.bi, B = st.art.doc.blocks;
+      const bm = e.target.closest("[data-bm]"); if (bm) { const j = i + +bm.dataset.bm; if (B[j]) { [B[i], B[j]] = [B[j], B[i]]; drawArticle(); keep(); } return; }
+      const bd = e.target.closest("[data-bdel]"); if (bd) { if (!bd.classList.contains("sure")) { bd.classList.add("sure"); bd.textContent = "Select again to remove"; setTimeout(() => { if (bd.isConnected) { bd.classList.remove("sure"); bd.textContent = "Remove"; } }, 4000); return; }
+        B.splice(i, 1); drawArticle(); keep(); return; }
+      if (e.target.closest("[data-car-add]")) { if (st.busy) return; st.carIdx = i; $("art-car-in").click(); return; }
+      const cx = e.target.closest("[data-cx]"); if (cx) { B[i].items.splice(+cx.dataset.cx, 1); drawArticle(); keep(); return; } }
+    if (e.target.closest("[data-ph-add]")) { const d = st.art.doc; let n = 1; while (d.xph.includes("x" + n) || st.art.photos["x" + n] && st.art.photos["x" + n].src) n++; d.xph.push("x" + n); drawArticle(); keep();
+      const f = box.querySelector(`.art-desk [data-slot="x${n}"]`); if (f) f.scrollIntoView({ block: "center" }); return; }
+    if (e.target.closest("[data-ph-back]")) { st.art.doc.phOff = []; drawArticle(); keep(); return; }
+    const rm = e.target.closest("[data-slot-rm]"); if (rm) { const key = rm.dataset.slotRm, d = st.art.doc;
+      if (d.xph.includes(key)) { d.xph = d.xph.filter(x => x !== key); delete st.art.photos[key]; } else if (!d.phOff.includes(key)) d.phOff.push(key);
+      drawArticle(); keep(); msg("Photo box removed. Photos are optional, so the update is fine without it.", "ok"); return; }
     if (e.target.closest("[data-sadd2]")) { st.art.doc.sections.push({ h: "", t: "" }); drawArticle(); keep(); const l = [...box.querySelectorAll(".a-sec [data-af=h]")].pop(); if (l) l.focus(); return; }
     const card = e.target.closest(".a-sec[data-si]"); if (!card) return; const i = +card.dataset.si, S = st.art.doc.sections;
     const mv = e.target.closest("[data-sm]"); if (mv) { const j = i + +mv.dataset.sm; [S[i], S[j]] = [S[j], S[i]]; drawArticle(); keep(); return; }
@@ -5156,12 +5248,18 @@ function updateEditor(u, redraw) {
   $("ue-file").addEventListener("click", e => { const x = e.target.closest("[data-pkx]"); if (!x) return; const k = x.dataset.pkx, F = st.art.doc.facts, L = F[k + "List"] || [];
     L.splice(+x.dataset.i, 1); F[k] = joinNames(L); drawArticle(); keep(); });
   $("ue-file").addEventListener("change", async e => {
+    const sh = e.target.closest("[data-slot-shape]"); if (sh) { e.stopPropagation(); const key = sh.dataset.slotShape; st.art.photos[key] = { ...(st.art.photos[key] || { src: "", cap: "" }), shape: sh.value, pos: "50% 50%" }; drawArticle(); keep(); return; }
+    if (e.target.id === "art-car-in") { e.stopPropagation(); const fls = [...e.target.files], i = st.carIdx, b = st.art.doc.blocks[i]; e.target.value = ""; if (!fls.length || !b || st.busy) return;
+      await op(async () => { for (let n = 0; n < fls.length; n++) { msg(loader(`Uploading photo ${n + 1} of ${fls.length}…`, "sm inline"));
+          const im = await shrinkImage(fls[n], 1800); upCheck(); const url = await upPut(`${folder()}/car-${newId().slice(0, 8)}.${im.ext}`, im.blob, im.blob.type);
+          const bb = st.art.doc.blocks[i]; if (bb) (bb.items = bb.items || []).push({ src: url, cap: "" }); drawArticle(); keep(); }
+        msg(`${fls.length === 1 ? "Photo" : "Photos"} added to the carousel. Captions are optional.`, "ok"); }, () => msg("Upload stopped."));
+      return; }
     if (e.target.id !== "art-slot-in") return; e.stopPropagation(); const fl = e.target.files[0], key = st.slotKey; e.target.value = ""; if (!fl || !key || st.busy) return;
-    const frame = box.querySelector(`.art-desk [data-slot="${key}"] .a-frame`), ar = frame && frame.clientHeight ? frame.clientWidth / frame.clientHeight : 1.5;
-    const ou = URL.createObjectURL(fl), cr = await cropDialog(ou, ar); URL.revokeObjectURL(ou); if (!cr) return;
+    // the whole photo is kept, whatever its shape: people drag it in the frame, crop it, or choose another shape for the box
     await op(async () => { msg(loader("Uploading the photo…", "sm inline"));
-      const im = await shrinkImage(cr.blob, 1800); upCheck(); const url = await upPut(`${folder()}/art-${key}-${newId().slice(0, 8)}.${im.ext}`, im.blob, im.blob.type);
-      st.art.photos[key] = { src: url, cap: (st.art.photos[key] && st.art.photos[key].cap) || "", pos: "50% 50%" }; drawArticle(); keep(); msg("Photo added. Write its caption underneath.", "ok");
+      const im = await shrinkImage(fl, 1800); upCheck(); const url = await upPut(`${folder()}/art-${key}-${newId().slice(0, 8)}.${im.ext}`, im.blob, im.blob.type);
+      st.art.photos[key] = { ...(st.art.photos[key] || {}), src: url, cap: (st.art.photos[key] && st.art.photos[key].cap) || "", pos: "50% 50%" }; drawArticle(); keep(); msg("Photo added. Choose its shape under the photo, drag it to move it in the frame, or crop it. The caption is optional.", "ok");
       const c = box.querySelector(`[data-cap="${key}"]`); if (c) c.focus(); }, () => msg("Upload stopped. The photo was removed."));
   });
   // the page shows the title, date and CWG as they're typed or chosen
@@ -5220,7 +5318,7 @@ function updateEditor(u, redraw) {
   $("ue-prev").onclick = () => {
     if (st.kind !== "article" && st.kind !== "text") return msg("Pick a template first: the preview shows the article or post as it will look.", "err");
     const P = artProps(), T = tplOf(st.art.tpl), d = st.art.doc || {};
-    const page = () => artPage({ tpl: st.art.tpl, photos: st.art.photos, title: P.title || "Your title here", date: P.date, src: P.src, html: sanitizeArt(artDocHtml(d, st.art.tpl)), facts: factsBox(factsOf(T, d)), fv: d.facts || {} });
+    const page = () => artPage({ tpl: st.art.tpl, photos: st.art.photos, title: P.title || "Your title here", date: P.date, src: P.src, html: sanitizeArt(artDocHtml(d, st.art.tpl)), facts: factsBox(factsOf(T, d)), fv: d.facts || {}, lay: d });
     const dlg = document.createElement("dialog"); dlg.className = "pv-dlg"; dlg.setAttribute("aria-label", "Preview");
     dlg.innerHTML = `<div class="pv-bar"><b>Preview</b><span>This is how your ${st.kind === "text" ? "post" : "article"} will look once it's published. Nothing has been published yet.</span><button type="button" class="btn sm" data-pv-again>Play again</button><button type="button" class="btn fill sm" data-pv-close>Back to editing</button></div><div class="pv-body"><div class="wrap" style="padding:24px 0 48px"><div class="art-wrap" id="pv-art">${page()}</div></div></div>`;
     document.body.appendChild(dlg); dlg.showModal();
@@ -6165,9 +6263,19 @@ const fmtDate = d => { if (!d) return ""; const x = new Date(String(d).slice(0, 
 const upCover = u => u.cover || (u.file && u.file.photos ? (tplOf(tplKey(u.file.template)).photos.map(k => u.file.photos[k] && u.file.photos[k].src).find(Boolean) || "") : "") || (u.photos || [])[0] || (u.kind === "article" ? artImgs(u.body)[0] : "") || ((u.sections || []).find(s => (s.images || []).length) || { images: [] }).images[0] || (u.pages || [])[0] || ((u.slides || []).find(s => (s.images || []).length) || { images: [] }).images[0] || "";
 const upExcerpt = u => { const t = (u.kind === "article" ? artText(u.body) : (u.body || "")).trim() || (Array.isArray(u.sections) ? u.sections.map(x => x.t || "").filter(Boolean).join(" ") : (u.slides || []).flatMap(s => s.paras || []).map(p => p.t || p).slice(0, 4).join(" · ")); return stripMarks(t).replace(/^[-•]\s*/gm, "").replace(/^\d{1,2}[.)]\s+/gm, "").replace(/\s+/g, " ").slice(0, 220); };
 const linkify = t => fmtInline(esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a class="textlink" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'));
+// ---- photo carousels in updates: add arrows once they're on the page ----
+(function carousels() {
+  const fix = root => (root.querySelectorAll ? root.querySelectorAll(".art section.a-car:not([data-car])") : []).forEach(c => { c.dataset.car = "1";
+    const w = document.createElement("div"); w.className = "car-wrap"; c.before(w); w.appendChild(c);
+    const mk = (cls, t, dir) => { const b = document.createElement("button"); b.type = "button"; b.className = "car-nav " + cls; b.textContent = t; b.setAttribute("aria-label", dir < 0 ? "Previous photo" : "Next photo");
+      b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); c.scrollBy({ left: dir * Math.max(200, c.clientWidth * .8), behavior: "smooth" }); }); w.appendChild(b); return b; };
+    const pv = mk("prev", "‹", -1), nx = mk("next", "›", 1), upd = () => { pv.hidden = c.scrollLeft < 8; nx.hidden = c.scrollLeft + c.clientWidth >= c.scrollWidth - 8; };
+    c.addEventListener("scroll", upd, { passive: true }); setTimeout(upd, 300); c.querySelectorAll("img").forEach(i => i.addEventListener("load", upd)); });
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) fix(n); }))).observe(document.documentElement, { childList: true, subtree: true });
+})();
 // ---- formatting bar for update writing: bold, italic, underline and lists only (no fonts or sizes, so every update looks the same) ----
 (function fmtBar() {
-  const isBox = t => t && t.matches && t.matches('.art-desk textarea[data-af="intro"], .art-desk textarea[data-af="sec"], .art-desk textarea[data-af="t"], #ue-body');
+  const isBox = t => t && t.matches && t.matches('.art-desk textarea[data-af="intro"], .art-desk textarea[data-af="sec"], .art-desk textarea[data-af="t"], .art-desk textarea[data-af="bt"], #ue-body');
   let bar = null, cur = null, hideT = 0;
   const make = () => { bar = document.createElement("div"); bar.className = "fmt-bar"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Text formatting");
     bar.innerHTML = `<button type="button" data-fm="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" data-fm="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button><button type="button" data-fm="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><span class="fm-sep" aria-hidden="true"></span><button type="button" data-fm="ul" title="Bulleted list" aria-label="Bulleted list">• List</button><button type="button" data-fm="ol" title="Numbered list" aria-label="Numbered list">1. List</button><span class="fm-h">Shows as formatting once published. Use Preview to check.</span>`;
@@ -6296,7 +6404,7 @@ function pageUpdate(id) {
     <div class="wrap page-body">
       ${isPending(u) ? `<div class="wait-note"><b>Waiting for approval.</b> Only you${V().can_approve ? " and other approvers" : " and the ASC members and admins who approve updates"} can see this. ${V().can_approve ? `<button type="button" class="btn fill sm" data-uap-page="${esc(u.id)}">Approve and publish</button>` : ""}</div>` : ""}
       ${comp ? `<div class="art-wrap">${artPage({ tpl: f.template, photos: f.photos, gal: u.id + ":art", title: u.title, date: u.date, src: (isGrp(u) ? "group|" : "cwg|") + u.cwg,
-          html: u.kind === "article" ? sanitizeArt(u.body) : sanitizeArt(artDocHtml(f.doc, f.template)), facts: factsBox(factsOf(tplOf(tplKey(f.template)), f.doc)), fv: (f.doc && f.doc.facts) || {} })}</div>` : u.body ? `<div class="ud-body">${fmtBody(u.body)}</div>` : ""}
+          html: u.kind === "article" ? sanitizeArt(u.body) : sanitizeArt(artDocHtml(f.doc, f.template)), facts: factsBox(factsOf(tplOf(tplKey(f.template)), f.doc)), fv: (f.doc && f.doc.facts) || {}, lay: f.doc || {} })}</div>` : u.body ? `<div class="ud-body">${fmtBody(u.body)}</div>` : ""}
       ${photos.length ? `<div class="ud-photos">${photos.map((p, k) => `<button type="button" data-gal="${esc(u.id)}:photos" data-k="${k}" aria-label="Open photo ${k + 1}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       ${pages.length ? `<div class="reader" id="reader"></div>` : ""}
       ${secs ? `<div class="ua">${secs.map(x => { const im = x.images || [];
