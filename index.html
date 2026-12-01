@@ -1778,6 +1778,7 @@
   .wc-ctx { font-size: 14px; color: var(--ink-2); line-height: 1.45; } .wc-ctx mark { background: #ffe27a; color: #111; border-radius: 3px; padding: 0 2px; }
   .wc-i p { margin: 0; font-size: 14.5px; line-height: 1.45; }
   .wc-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .wc-rw { border-left: 3px solid #1e8c50; background: rgba(30,140,80,.08); border-radius: 0 8px 8px 0; padding: 8px 12px; } .wc-rw small { display: block; font-weight: 800; font-size: 12px; color: #1e7a46; margin-bottom: 2px; } .wc-rw p { margin: 0; line-height: 1.5; }
   .wc-s, .wc-ig { font: inherit; font-size: 13.5px; font-weight: 700; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
   .wc-s { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); } .wc-ig { border: 1px solid var(--line); background: none; color: var(--ink); }
   .wc-guide summary { cursor: pointer; font-weight: 700; font-size: 14.5px; } .wc-guide ul { margin: 8px 0 0; padding-left: 1.2em; font-size: 14.5px; line-height: 1.5; }
@@ -4834,11 +4835,39 @@ const toUK = w => { const lw = w.toLowerCase(); let r = UK_WORDS[lw];
   if (!r) return null; return w[0] === w[0].toUpperCase() ? r[0].toUpperCase() + r.slice(1) : r; };
 // a suggestion that only turns British spelling into American is left out
 const usOnly = (orig, sg) => { const a = String(orig).toLowerCase(), b = String(sg).toLowerCase(); return a !== b && toUK(b) && toUK(b).toLowerCase() === a; };
+// ---- a shorter way to say a long sentence: trim wordy phrases, then split it where it joins two ideas ----
+const WORDY = [[/\bin order to\b/gi, "to"], [/\bdue to the fact that\b/gi, "because"], [/\ba (large )?number of\b/gi, "several"], [/\bat this point in time\b/gi, "now"], [/\bin the event that\b/gi, "if"],
+  [/\bwith regard(s)? to\b/gi, "on"], [/\bin relation to\b/gi, "on"], [/\bfor the purpose of\b/gi, "for"], [/\bon a (monthly|weekly|quarterly|yearly|regular) basis\b/gi, (m, a) => ({ monthly: "monthly", weekly: "weekly", quarterly: "quarterly", yearly: "every year", regular: "regularly" })[a.toLowerCase()]],
+  [/\bin spite of the fact that\b/gi, "although"], [/\bit is important to note that\s*/gi, ""], [/\bthe fact that\b/gi, "that"], [/\bprior to\b/gi, "before"], [/\bsubsequent to\b/gi, "after"], [/\bin addition to\b/gi, "besides"], [/\bmake a decision\b/gi, "decide"], [/\bprovide support (to|for)\b/gi, "support"]];
+const SUBJ = /^(the|this|these|that|those|they|we|it|he|she|i|our|their|its|his|her|a|an|many|some|each|every|all|most|both|participants|members|territories|staff|everyone|there|[A-Z][\w'’-]+|\d+)\b/;
+const LS_JOIN = [ // [where it joins, how the second sentence starts, preference, needs its own subject]
+  [/\s*;\s+/g, r => r, 6, false], [/\s+[—–]\s+/g, r => r, 4, false], [/,\s+which\s+/gi, r => `This ${r}`, 5, false], [/,\s+including\s+/gi, r => `This includes ${r}`, 4, false],
+  [/,?\s+because\s+/gi, r => `This is because ${r}`, 4, false], [/,\s+but\s+/gi, r => `However, ${r}`, 4, true], [/,\s+so\s+(that\s+)?/gi, r => `As a result, ${r}`, 3, true],
+  [/,\s+while\s+/gi, r => `At the same time, ${r}`, 3, true], [/,\s+and\s+/gi, r => r, 2, true], [/,\s+where\s+/gi, r => `There, ${r}`, 2, true], [/,\s+as\s+/gi, r => `This is because ${r}`, 1, true]];
+const capF = t => t.charAt(0).toUpperCase() + t.slice(1), nW = t => t.trim().split(/\s+/).filter(Boolean).length;
+function splitOnce(s) {
+  const body = s.replace(/[.!?]+\s*$/, ""), end = (s.match(/[.!?]+\s*$/) || ["."])[0].trim() || ".", total = nW(body); let best = null;
+  for (const [re, make, pref, subj] of LS_JOIN) for (const m of body.matchAll(re)) {
+    const L = body.slice(0, m.index).replace(/[,\s]+$/, ""), R = body.slice(m.index + m[0].length).trim(), lw = nW(L), rw = nW(R);
+    if (lw < 6 || rw < 5 || (subj && !SUBJ.test(R)) || /\([^)]*$/.test(L)) continue;
+    const score = pref * 10 - Math.abs(lw - total / 2) / total * 20; if (!best || score > best.score) best = { score, L, R: make(R) };
+  }
+  return best ? [`${capF(best.L)}.`, `${capF(best.R)}${end}`] : null;
+}
+function shorterSentence(s) {
+  let t = s; for (const [re, r] of WORDY) t = t.replace(re, r); t = t.replace(/\s{2,}/g, " ").trim();
+  const out = [], go = (x, depth) => { const sp = nW(x) > 25 && depth < 3 ? splitOnce(x) : null; if (!sp) return out.push(x); go(sp[0], depth + 1); go(sp[1], depth + 1); };
+  go(t, 0); const res = out.join(" ");
+  return res !== s.trim() && (out.length > 1 || nW(res) < nW(s)) ? res : null;
+}
 function writingTips(text, isTitle) {
   const out = [], add = (offset, length, message, sugg = [], cat = "Clearer writing") => out.push({ offset, length, message, sugg, cat });
   if (isTitle) { if (text.length > 90) add(0, text.length, `The title has ${text.length} characters. Titles under 90 read best on the cards.`); if (/!/.test(text)) add(text.indexOf("!"), 1, "Leave exclamation marks out of titles."); return out; }
   const seenAcr = new Set();
-  for (const m of text.matchAll(/[^.!?\n]+[.!?]?/g)) { const w = m[0].trim().split(/\s+/).filter(Boolean).length; if (w > 30) add(m.index + m[0].search(/\S/), m[0].trim().length, `This sentence has ${w} words. Try splitting it into two: sentences under 25 words are easier to read.`, [], "Long sentence"); }
+  for (const m of text.matchAll(/[^.!?\n]+[.!?]?/g)) { const w = m[0].trim().split(/\s+/).filter(Boolean).length; if (w <= 30) continue;
+    const sn = m[0].trim(), rw = shorterSentence(sn);
+    if (rw) { out.push({ offset: m.index + m[0].search(/\S/), length: sn.length, message: `This sentence has ${w} words. Sentences under 25 words are easier to read. Here's a shorter way to say it; check that it still says what you mean.`, sugg: [rw], cat: "Long sentence", rewrite: true }); }
+    else add(m.index + m[0].search(/\S/), sn.length, `This sentence has ${w} words. Try splitting it into two: sentences under 25 words are easier to read.`, [], "Long sentence"); }
   let pos = 0; for (const p of text.split(/\n{2,}/)) { const w = p.trim().split(/\s+/).filter(Boolean).length; if (w > 120) add(pos, Math.min(p.length, 60), `This paragraph has ${w} words. Break it into shorter paragraphs of 3 to 5 sentences.`, [], "Long paragraph"); pos += p.length + 2; }
   for (const m of text.matchAll(/\b(is|are|was|were|been|being|be)\s+(\w+ed|done|made|given|held|taken|seen|built|run|led|met|sent|shown|taught)\b/gi)) add(m.index, m[0].length, "This may be passive. Say who did it, for example \"The team held the workshop\" rather than \"The workshop was held\".", [], "Active voice");
   for (const m of text.matchAll(/\b[A-Z]{2,7}s?\b/g)) { const a = m[0].replace(/s$/, ""), k = a.toUpperCase(); if (KNOWN_ACR.has(k) || KNOWN_ACR.has(m[0]) || seenAcr.has(k)) continue; seenAcr.add(k);
@@ -5163,7 +5192,8 @@ function updateEditor(u, redraw) {
     el.innerHTML = `<div class="wc-h"><b>${list.length ? `${list.length} ${list.length === 1 ? "suggestion" : "suggestions"} for your writing` : "No suggestions. Your writing reads well."}</b>
         <span class="small">${c.online ? "Grammar and spelling checked in British English, with ASLP writing tips." : "The grammar checker couldn't be reached, so only the ASLP writing tips are shown."} Select a suggestion to use it, or Ignore.</span>${list.length > 1 ? `<button type="button" class="ed-mini wc-all" data-wc-all>Ignore all</button>` : ""}<button type="button" class="ed-mini" data-wc-x>Hide</button></div>
       ${list.length ? `<div class="wc-list">${list.map(x => `<div class="wc-i" data-wc="${x.id}"><span class="wc-cat">${esc(x.cat)}</span><div class="wc-ctx">${ctx(x)}</div><p>${esc(x.message)}</p>
-        <div class="wc-acts">${x.sugg.map((sg, k) => `<button type="button" class="wc-s" data-wcs="${k}">${sg === "" ? "Remove it" : esc(sg)}</button>`).join("")}<button type="button" class="wc-ig" data-wci>Ignore</button></div></div>`).join("")}</div>` : ""}
+        ${x.rewrite ? `<div class="wc-rw"><small>Suggested wording</small><p>${esc(x.sugg[0])}</p></div>` : ""}
+        <div class="wc-acts">${x.rewrite ? `<button type="button" class="wc-s" data-wcs="0">Accept suggestion</button>` : x.sugg.map((sg, k) => `<button type="button" class="wc-s" data-wcs="${k}">${sg === "" ? "Remove it" : esc(sg)}</button>`).join("")}<button type="button" class="wc-ig" data-wci>Ignore</button></div></div>`).join("")}</div>` : ""}
       <details class="wc-guide"><summary>How to write a good ${st.kind === "article" ? "article" : "post"}</summary><ul>
         <li>Start with what happened, where, and who took part.</li><li>Say why it matters for the communities you work with.</li><li>Name the territories, commands or regions involved.</li>
         <li>Add a short quote from someone who took part.</li><li>End with what happens next, or how others can learn more.</li>
@@ -5182,7 +5212,7 @@ function updateEditor(u, redraw) {
     else { const sg = p.map.segs.find(q => loc >= q.start && loc + it.length <= q.start + q.node.data.length);
       if (!sg) return msg("This one spans formatting, so change it on the page yourself.", "err");
       const a0 = loc - sg.start; sg.node.data = sg.node.data.slice(0, a0) + rp + sg.node.data.slice(a0 + it.length); keep(); }
-    const d = rp.length - it.length; st.check.items.forEach(x => { if (x !== it && x.offset > it.offset) x.offset += d; });
+    const d = rp.length - it.length; st.check.items.forEach(x => { if (x === it) return; if (x.offset >= it.offset && x.offset < it.offset + it.length) x.ignored = true; else if (x.offset > it.offset) x.offset += d; });
     it.ignored = true; st.checkedText = checkText(checkParts()); keep(); drawCheck();
   });
   $("ue-chk").onclick = () => runCheck();
