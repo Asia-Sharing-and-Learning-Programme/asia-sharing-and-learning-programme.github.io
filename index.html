@@ -1296,6 +1296,8 @@
   .art .a-row { align-items: start; } .art .a-row.x-more.x-more { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
   .art .a-slot.x-auto .a-frame { aspect-ratio: auto; background: transparent; display: flex; justify-content: center; } .art .a-slot.x-auto .a-frame > img { position: static; width: auto; max-width: 100%; height: auto; max-height: min(75vh, 640px); object-fit: contain; border-radius: 8px; }
   .art .a-slot.x-auto .a-frame:has(.a-slot-add) { aspect-ratio: 3 / 2; }
+  .art .a-row.x-just { display: flex; align-items: flex-start; } .art .a-row.x-just > .a-slot { flex: var(--fr, 1) 1 0; } .art .a-row.x-just .a-slot.x-auto .a-frame > img { width: 100%; max-height: none; }
+  @media (max-width: 560px) { .art .a-row.x-just { flex-direction: column; align-items: stretch; } .art .a-row.x-just > .a-slot { flex: none; } }
   .art .a-slot-tools { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; margin-top: 6px; font-size: 13px; }
   .art .a-slot-tools select { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 8px; border: 1px solid #bbb; background: #fff; color: #222; max-width: 100%; }
   .art .a-slot-rm { white-space: nowrap; font: inherit; font-size: 13px; background: none; border: 0; color: #a3341f; text-decoration: underline; cursor: pointer; padding: 2px 0; }
@@ -5028,6 +5030,12 @@ const ART_DECO = { general: ["g7-01", "g6-09", ["g11-01", "g2-07", "g8-05", "g11
   meeting: ["g11-06", "g2-01", ["g8-04", "g6-09", "g11-05", "g2-07"], "g11-05"], field: ["g7-05", "g11-07", ["", "g11-04", "", "g8-05"], "g11-02"],
   story: ["g11-02", "g8-06", ["g2-03", "g11-01", "g11-07", "g2-05"], "g7-05"], activity: ["g2-02", "g8-05", ["g11-05", "g6-05", "g11-04", "g8-04"], "g11-04"],
   regular: ["g11-05", "g2-07", ["g6-09", "g11-01"], ""], announce: ["g11-03", "g8-05", ["g6-09", "g11-06"], "g2-02"] };
+// rows of whole ("as taken") photos: give every photo the same height, widths follow each photo's own shape
+function justRow(r) { if (!r) return; const fs = [...r.children].filter(f => f.classList.contains("a-slot"));
+  if (fs.length < 2 || fs.some(f => !f.classList.contains("x-auto") || f.hasAttribute("data-slot"))) return; const ims = fs.map(f => f.querySelector("img"));
+  if (ims.some(i => !i || !i.complete || !i.naturalWidth)) return; fs.forEach((f, i) => f.style.setProperty("--fr", (ims[i].naturalWidth / ims[i].naturalHeight).toFixed(4))); r.classList.add("x-just"); }
+document.addEventListener("load", e => { const i = e.target; if (i && i.tagName === "IMG") justRow(i.closest(".art .a-row")); }, true);
+let justQ = 0; new MutationObserver(() => { if (justQ) return; justQ = requestAnimationFrame(() => { justQ = 0; document.querySelectorAll(".art .a-row:not(.x-just)").forEach(justRow); }); }).observe(document.documentElement, { childList: true, subtree: true });
 // photo shapes people can choose for any photo box; "" keeps the template's own shape
 const PH_SHAPES = [["", "Template shape"], ["wide", "Wide 16:9"], ["land", "Landscape 4:3"], ["square", "Square"], ["portrait", "Portrait"], ["auto", "As taken (whole photo)"]];
 const PH_AR = { wide: "16 / 9", land: "4 / 3", square: "1 / 1", portrait: "4 / 5" };
