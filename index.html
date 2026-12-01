@@ -7241,6 +7241,7 @@ load().then(async () => {
   db.auth.onAuthStateChange((evt, ses) => {
     if (evt !== "SIGNED_IN" && evt !== "SIGNED_OUT") return;
     const em = evt === "SIGNED_OUT" ? "" : String((ses && ses.user && ses.user.email) || "").toLowerCase();
+    calPub = null; calPubP = null;   // the public sees calendar dates to the end of 2027; signed-in people see 2028 too
     if (em === String(V().email || "").toLowerCase()) return;   // same person (e.g. the tab came back into view): leave the page and its typing alone
     setTimeout(() => refresh().then(() => { route(); if (em) hello(); }), 0);
   });
