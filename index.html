@@ -1302,6 +1302,16 @@
   .art .a-sty { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; } .art .a-sty > span { font-weight: 700; color: #555; }
   .art .a-sty button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #ccc; background: #fff; color: #333; cursor: pointer; }
   .art .a-sty button.on { background: var(--cwg-a); border-color: var(--cwg-a); color: #fff; }
+  .art .a-rich { font-weight: 400; min-height: 5.2em; cursor: text; white-space: normal; overflow-wrap: anywhere; }
+  .art .a-rich > :last-child { margin-bottom: 0; } .art .a-rich p { margin: 0 0 .9em; }
+  .art .a-rich.is-empty::before { content: attr(data-ph); color: #9a9a9a; font-weight: 500; position: absolute; pointer-events: none; padding-right: 12px; } .art .a-rich { position: relative; }
+  .art .a-rich.x-hl { background: color-mix(in srgb, var(--cwg-a) 10%, #fff); border-radius: 12px; padding: .9em 1.1em; }
+  .art .a-rich.x-big { font-size: 1.32em; line-height: 1.38; font-weight: 700; color: #16161d; letter-spacing: -.01em; }
+  .art .a-rich.x-key { border: 2px solid var(--cwg-a); border-radius: 12px; padding: .8em 1.1em; background: #fff; }
+  .art .a-rich.x-key ul { list-style: none; padding-left: 0; } .art .a-rich.x-key li { position: relative; padding-left: 1.6em; }
+  .art .a-rich.x-key li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 900; color: var(--cwg-a); } .art .a-rich.x-key > p:first-child { font-weight: 800; }
+  .art .a-rich a { color: var(--cwg-a); }
+  .art .a-in.a-q { border-left: 4px solid var(--cwg-a); }
   .art .a-live { border: 1px solid #e3e3e3; border-radius: 12px; padding: 4px 14px 2px; background: #fff; margin-top: 4px; }
   .art .a-live-lab { display: block; font-size: 11.5px; font-weight: 800; color: #888; margin-top: 6px; }
   .art .a-live .a-body h2 { margin-top: .4em; } .art .a-live .a-body > :first-child { margin-top: .3em; } .art .a-live .is-sample { opacity: .55; }
@@ -5118,7 +5128,7 @@ function updateEditor(u, redraw) {
             <button type="button" class="a-carx-add" data-car-add><b>+</b>Add photos</button></div></div>`
       : `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Write-up</span>${bBtns(i, all.length)}</div>
           <input class="a-in a-h2" data-af="bh" value="${esc(b.h || "")}" placeholder="Heading (optional)" aria-label="Heading">${subIn(`data-af="bsub"`, b.sub, "Write-up")}
-          <textarea class="a-in a-p" data-af="bt" rows="3" placeholder="Write here. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Write-up text">${esc(b.t || "")}</textarea>${styleRow(`blk:${i}`, b.style)}<div class="a-live" data-live="blk:${i}" aria-live="polite">${liveSec(b.h, b.sub, b.t, b.style)}</div></div>`).join("");
+          <textarea class="a-in a-p" data-af="bt" rows="3" placeholder="Write here. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Write-up text">${esc(b.t || "")}</textarea>${styleRow(`blk:${i}`, b.style)}</div>`).join("");
     const addBar = `${blocks}<div class="a-addbar"><span>Add a section:</span><button type="button" class="a-add" data-badd="text">+ Write-up</button><button type="button" class="a-add" data-badd="photos">+ Photo carousel</button><button type="button" class="a-add" data-badd="quote">+ Quote</button></div>`;
     const intro = `<div class="a-f"><span class="a-lab">${esc(T.intro[0])}</span>${guide(T.intro[1], T.intro[2])}<textarea class="a-in a-p" data-af="intro" rows="3" placeholder="${ph}">${esc(d.intro || "")}</textarea></div>`;
     const quote = T.quote || T.free ? `<div class="a-f"><span class="a-lab">${esc(T.quoteLabel || "Quote")} <em>optional</em></span>${guide("A few words from someone who took part, and who said it.", "We saw how groups keep going on their own. — Rina, savings group leader")}
@@ -5128,10 +5138,10 @@ function updateEditor(u, redraw) {
         ${d.sections.map((x, i) => `<div class="a-f a-sec" data-si="${i}"><div class="a-sec-bar"><span class="a-lab">Section ${i + 1}</span><span class="a-sec-btns">
             <button type="button" data-sm="-1" ${i ? "" : "disabled"} aria-label="Move section up">↑</button><button type="button" data-sm="1" ${i < n - 1 ? "" : "disabled"} aria-label="Move section down">↓</button><button type="button" data-sdel>Remove</button></span></div>
           <input class="a-in a-h2" data-af="h" value="${esc(x.h || "")}" placeholder="Section heading (optional)" aria-label="Section ${i + 1} heading (optional)">${subIn(`data-af="sub"`, x.sub, `Section ${i + 1}`)}
-          <textarea class="a-in a-p" data-af="t" rows="3" placeholder="Write this section. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Section ${i + 1} text">${esc(x.t || "")}</textarea>${styleRow(`fs:${i}`, x.style)}<div class="a-live" data-live="fs:${i}" aria-live="polite">${liveSec(x.h, x.sub, x.t, x.style)}</div></div>`).join("")}
+          <textarea class="a-in a-p" data-af="t" rows="3" placeholder="Write this section. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Section ${i + 1} text">${esc(x.t || "")}</textarea>${styleRow(`fs:${i}`, x.style)}</div>`).join("")}
         ${quote}${addBar}</div>`; }
     return `<div class="a-body a-form">${intro}
-      ${(T.secs || []).map(([k, h, what, ex]) => { const o = (d.ss || {})[k] || {}; return `<div class="a-f a-sec"><h2 class="a-fh">${esc(h)}</h2>${subIn(`data-af="ssub" data-k="${k}"`, o.sub, h)}${guide(what, ex)}<textarea class="a-in a-p" data-af="sec" data-k="${k}" rows="3" placeholder="${ph}" aria-label="${esc(h)}">${esc((d.s || {})[k] || "")}</textarea>${styleRow(`sec:${k}`, o.style)}<div class="a-live" data-live="sec:${k}" aria-live="polite">${liveSec(h, o.sub, (d.s || {})[k], o.style)}</div></div>`; }).join("")}
+      ${(T.secs || []).map(([k, h, what, ex]) => { const o = (d.ss || {})[k] || {}; return `<div class="a-f a-sec"><h2 class="a-fh">${esc(h)}</h2>${subIn(`data-af="ssub" data-k="${k}"`, o.sub, h)}${guide(what, ex)}<textarea class="a-in a-p" data-af="sec" data-k="${k}" rows="3" placeholder="${ph}" aria-label="${esc(h)}">${esc((d.s || {})[k] || "")}</textarea>${styleRow(`sec:${k}`, o.style)}</div>`; }).join("")}
       ${quote}${addBar}<p class="a-note">Every ${esc(st.art.tplName)} uses these same sections, so updates from all CWGs read the same way. Leave a section empty if it doesn't apply; it won't show.</p></div>`;
   }
   // P2P "from" and "to": a whole CWG, one or more territories, regions or countries, or anything typed in
@@ -5168,6 +5178,7 @@ function updateEditor(u, redraw) {
       <div class="ed-field"><span>Your ${isPost ? "post" : "article"} <span class="ed-hint">Fill in the boxes on the page. Each one says what to write, with an example; you can paste from a report or email. <b>Photos are optional:</b> select a grey box to add one, choose its shape, or remove boxes you don't need. Add more write-ups, photo carousels or quotes at the end. Each heading, subheading and text look has its own set font and colour. Empty boxes don't show on the website.</span></span>
         <div class="art-desk">${artPage({ tpl: st.art.tpl, ...P, edit: true, photos: st.art.photos, form: formHtml(T), facts: factsForm(T), fv: st.art.doc.facts, lay: st.art.doc })}</div>
         <input type="file" id="art-slot-in" accept="image/*" hidden><input type="file" id="art-car-in" accept="image/*" multiple hidden></div></div>`;
+    richBoxes(box);
     requestAnimationFrame(() => { fitThumbs(); box.querySelectorAll(".art-desk textarea").forEach(grow); });
   }
   $("ue-file").addEventListener("input", e => {
@@ -6295,12 +6306,65 @@ const linkify = t => fmtInline(esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g
     c.addEventListener("scroll", upd, { passive: true }); setTimeout(upd, 300); c.querySelectorAll("img").forEach(i => i.addEventListener("load", upd)); });
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) fix(n); }))).observe(document.documentElement, { childList: true, subtree: true });
 })();
+// ---- writing boxes that look like the published page while people type or paste ----
+// The box is an editable page area; what's typed is kept as the same simple text as before
+// (**bold**, *italic*, __underline__, "- " bullets, "1. " numbers), in a hidden box, so saving, the checker and the drafts are unchanged.
+function richToText(root) {
+  const BLK = /^(P|DIV|UL|OL|H[1-6]|BLOCKQUOTE|SECTION|ARTICLE|TABLE|TBODY|THEAD|TR|TD|TH|LI|PRE|FIGURE|HEADER|FOOTER|MAIN|ASIDE|DL|DT|DD)$/;
+  const wrap = (c, m) => { const core = c.trim(); if (!core) return c; const lead = c.match(/^\s*/)[0], tail = c.match(/\s*$/)[0]; return lead + m + core.replace(/\n+/g, " ") + m + tail; };
+  const inl = n => { if (n.nodeType === 3) return n.data.replace(/ /g, " ").replace(/[ \t\r\n]+/g, " "); if (n.nodeType !== 1) return ""; const t = n.tagName;
+    if (t === "BR") return "\n"; if (/^(SCRIPT|STYLE|META|LINK|TITLE)$/.test(t)) return "";
+    let c = [...n.childNodes].map(inl).join(""); const st = n.getAttribute("style") || "";
+    if (t === "B" || t === "STRONG" || /font-weight\s*:\s*(bold|[6-9]00)/i.test(st)) c = wrap(c, "**");
+    if (t === "I" || t === "EM" || /font-style\s*:\s*italic/i.test(st)) c = wrap(c, "*");
+    if (t === "U" || /text-decoration[^;]*underline/i.test(st)) c = wrap(c, "__");
+    return c; };
+  const out = []; let buf = "";
+  const flush = () => { const x = buf.split("\n").map(l => l.trim()).join("\n").trim(); if (x) out.push(x); buf = ""; };
+  const block = n => {
+    if (n.nodeType === 3 || (n.nodeType === 1 && !BLK.test(n.tagName))) { buf += inl(n); return; }
+    if (n.nodeType !== 1) return; flush(); const t = n.tagName;
+    if (t === "UL" || t === "OL") { let k = 0; const items = [...n.querySelectorAll(":scope > li")].map(li => { const x = inl(li).replace(/\s*\n\s*/g, " ").trim(); return x ? (t === "OL" ? `${++k}. ` : "- ") + x : ""; }).filter(Boolean); if (items.length) out.push(items.join("\n")); return; }
+    if (t === "LI") { const x = inl(n).trim(); if (x) out.push("- " + x); return; }
+    if ([...n.children].some(c => BLK.test(c.tagName))) { [...n.childNodes].forEach(block); flush(); return; }
+    let x = inl(n).split("\n").map(l => l.trim()).join("\n").trim(); if (!x) return;
+    if (/^H[1-6]$/.test(t) && !/^\*\*.*\*\*$/.test(x)) x = `**${x}**`; out.push(x); };
+  [...root.childNodes].forEach(block); flush();
+  return out.join("\n\n").replace(/\n{3,}/g, "\n\n");
+}
+const RICH_SEL = '.art-desk textarea[data-af="intro"], .art-desk textarea[data-af="sec"], .art-desk textarea[data-af="t"], .art-desk textarea[data-af="bt"]';
+function richBoxes(root) {
+  try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch (e) {}
+  root.querySelectorAll(RICH_SEL).forEach(ta => {
+    if (ta.nextElementSibling && ta.nextElementSibling.classList.contains("a-rich")) ta.nextElementSibling.remove();
+    const look = ((ta.closest(".a-f") || ta.parentElement).querySelector(".a-sty button.on") || {}).dataset || {};
+    const rb = document.createElement("div"); rb.className = `a-in a-p a-rich${look.v ? " x-" + look.v : ""}`; rb.contentEditable = "true";
+    rb.setAttribute("role", "textbox"); rb.setAttribute("aria-multiline", "true"); rb.setAttribute("aria-label", ta.getAttribute("aria-label") || "Text");
+    rb.dataset.ph = ta.getAttribute("placeholder") || ""; ta.hidden = true; ta.after(rb); ta._rich = rb; rb._ta = ta;
+    const paint = () => { rb.innerHTML = textToHtml(ta.value) || "<p><br></p>"; rb.classList.toggle("is-empty", !ta.value.trim()); };
+    paint();
+    const sync = () => { ta._fromRich = true; ta.value = richToText(rb); rb.classList.toggle("is-empty", !rb.textContent.trim() && !rb.querySelector("li")); ta.dispatchEvent(new Event("input", { bubbles: true })); ta._fromRich = false; };
+    rb.addEventListener("input", e => { e.stopPropagation();
+      // "- " or "1. " at the start of a line becomes a list as you type
+      const sel = getSelection(), n = sel.anchorNode, p = n && (n.nodeType === 1 ? n : n.parentElement).closest("p, div");
+      if (p && p !== rb && rb.contains(p) && !p.closest("li")) { const m = p.textContent.match(/^\s*([-•*]|\d{1,2}[.)])\s/);
+        if (m) { const r = document.createRange(), tn = p.firstChild; if (tn && tn.nodeType === 3 && tn.data.length >= m[0].length) { r.setStart(tn, 0); r.setEnd(tn, m[0].length); sel.removeAllRanges(); sel.addRange(r); document.execCommand("delete"); document.execCommand(/\d/.test(m[1]) ? "insertOrderedList" : "insertUnorderedList"); } } }
+      sync(); });
+    rb.addEventListener("paste", e => { e.preventDefault(); const cd = e.clipboardData || window.clipboardData, html = cd.getData("text/html"), txt = cd.getData("text/plain") || "";
+      const md = html ? richToText(new DOMParser().parseFromString(html, "text/html").body) : txt.replace(/\r\n?/g, "\n");
+      if (!/\n/.test(md) && !/[*_]{1,2}\S/.test(md)) document.execCommand("insertText", false, md.trim());
+      else document.execCommand("insertHTML", false, textToHtml(md)); sync(); });
+    rb.addEventListener("drop", e => { const t = e.dataTransfer && e.dataTransfer.getData("text/plain"); if (t) { e.preventDefault(); document.execCommand("insertText", false, t); } });
+    // when the writing checker (or anything else) changes the hidden text, show it here too
+    ta.addEventListener("input", () => { if (!ta._fromRich) paint(); });
+  });
+}
 // ---- formatting bar for update writing: bold, italic, underline and lists only (no fonts or sizes, so every update looks the same) ----
 (function fmtBar() {
-  const isBox = t => t && t.matches && t.matches('.art-desk textarea[data-af="intro"], .art-desk textarea[data-af="sec"], .art-desk textarea[data-af="t"], .art-desk textarea[data-af="bt"], #ue-body');
+  const isBox = t => t && t.matches && t.matches('.art-desk .a-rich, #ue-body');
   let bar = null, cur = null, hideT = 0;
   const make = () => { bar = document.createElement("div"); bar.className = "fmt-bar"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Text formatting");
-    bar.innerHTML = `<button type="button" data-fm="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" data-fm="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button><button type="button" data-fm="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><span class="fm-sep" aria-hidden="true"></span><button type="button" data-fm="ul" title="Bulleted list" aria-label="Bulleted list">• List</button><button type="button" data-fm="ol" title="Numbered list" aria-label="Numbered list">1. List</button><span class="fm-h">Shows as formatting once published. Use Preview to check.</span>`;
+    bar.innerHTML = `<button type="button" data-fm="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" data-fm="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button><button type="button" data-fm="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><span class="fm-sep" aria-hidden="true"></span><button type="button" data-fm="ul" title="Bulleted list" aria-label="Bulleted list">• List</button><button type="button" data-fm="ol" title="Numbered list" aria-label="Numbered list">1. List</button><span class="fm-h">Select text, then choose a style.</span>`;
     bar.addEventListener("mousedown", e => e.preventDefault());
     bar.addEventListener("click", e => { const b = e.target.closest("[data-fm]"); if (b && cur) apply(cur, b.dataset.fm); });
     document.body.appendChild(bar); };
@@ -6320,7 +6384,8 @@ const linkify = t => fmtInline(esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g
     const lines = v.slice(a, z).split("\n"), rx = kind === "ul" ? /^[-•*]\s+/ : /^\d{1,2}[.)]\s+/, on = lines.filter(l => l.trim()).every(l => rx.test(l)); let n = 0;
     const out = lines.map(l => { if (!l.trim()) return l; const bare = l.replace(/^([-•*]|\d{1,2}[.)])\s+/, ""); return on ? bare : (kind === "ul" ? "- " : `${++n}. `) + bare; }).join("\n");
     t.setRangeText(out, a, z, "select"); };
-  const apply = (t, k) => { if (k === "b") wrap(t, "**", "bold text"); else if (k === "i") wrap(t, "*", "italic text"); else if (k === "u") wrap(t, "__", "underlined text"); else list(t, k);
+  const apply = (t, k) => { if (t.classList.contains("a-rich")) { t.focus(); document.execCommand({ b: "bold", i: "italic", u: "underline", ul: "insertUnorderedList", ol: "insertOrderedList" }[k]); t.dispatchEvent(new Event("input", { bubbles: true })); place(); return; }
+    if (k === "b") wrap(t, "**", "bold text"); else if (k === "i") wrap(t, "*", "italic text"); else if (k === "u") wrap(t, "__", "underlined text"); else list(t, k);
     t.dispatchEvent(new Event("input", { bubbles: true })); t.focus(); place(); };
   document.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || !isBox(e.target)) return; const k = { b: "b", i: "i", u: "u" }[e.key.toLowerCase()]; if (k) { e.preventDefault(); apply(e.target, k); } });
 })();
