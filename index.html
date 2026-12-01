@@ -1654,6 +1654,14 @@
   .art .a-mdate { display: inline-flex; } .art .a-md { font: inherit; color: inherit; background: transparent; border: 1.5px dashed currentColor; border-radius: 8px; padding: 1px 6px; cursor: pointer; opacity: .95; }
   .art .a-cover .a-md { color-scheme: dark; } .art .a-md::-webkit-calendar-picker-indicator { cursor: pointer; }
   .art .a-md:hover, .art .a-md:focus { border-style: solid; outline: none; }
+  /* the formatting bar above a writing box */
+  .fmt-bar { position: absolute; z-index: 70; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 12px; background: #16161d; color: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.2); max-width: calc(100vw - 16px); }
+  .fmt-bar[hidden] { display: none; }
+  .fmt-bar button { font: inherit; font-size: 14px; font-weight: 700; min-width: 34px; height: 32px; padding: 0 9px; border: 0; border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
+  .fmt-bar button:hover, .fmt-bar button:focus-visible { background: rgba(255,255,255,.16); } .fmt-bar b { font-weight: 900; } .fmt-bar i { font-style: italic; font-family: Georgia, serif; }
+  .fmt-bar .fm-sep { width: 1px; height: 20px; background: rgba(255,255,255,.25); margin: 0 4px; } .fmt-bar .fm-h { font-size: 12px; opacity: .7; padding: 0 8px 0 6px; white-space: nowrap; }
+  @media (max-width: 640px) { .fmt-bar .fm-h { display: none; } }
+  .art u { text-decoration-thickness: 1.5px; text-underline-offset: 2px; } .art ol { padding-left: 1.4em; } .art ol li { margin: .2em 0; }
   /* updates from a PDF or PowerPoint: suggested templates */
   .sg-box { display: grid; gap: 12px; margin-top: var(--g4); padding: var(--g4); border-radius: 18px; background: var(--paper-2); }
   .sg-h { display: grid; gap: 4px; } .sg-h b { font-size: 17px; }
@@ -4537,7 +4545,7 @@ const artBrand = src => { const [t, x] = String(src || "").split("|");
 // only safe formatting survives, on the website and when pasting from Word
 function sanitizeArt(html) {
   const doc = new DOMParser().parseFromString(`<div>${html || ""}</div>`, "text/html"), out = document.createElement("div");
-  const OK = { P: "p", H2: "h2", H3: "h3", UL: "ul", OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", A: "a", BR: "br", FIGURE: "figure", IMG: "img", FIGCAPTION: "figcaption", HR: "hr", H1: "h2", H4: "h3", DIV: "p" };
+  const OK = { STRONG: "strong", B: "strong", EM: "em", I: "em", U: "u", P: "p", H2: "h2", H3: "h3", UL: "ul", OL: "ol", LI: "li", BLOCKQUOTE: "blockquote", A: "a", BR: "br", FIGURE: "figure", IMG: "img", FIGCAPTION: "figcaption", HR: "hr", H1: "h2", H4: "h3", DIV: "p" };
   const walk = (from, to) => from.childNodes.forEach(n => {
     if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.data)); return; }
     if (n.nodeType !== 1) return;
@@ -4815,11 +4823,16 @@ function richMap(root) {
   return { text, segs };
 }
 // an update's parts (facts, introduction, sections, quote) become the page; bullets are lines starting with "- "
+// bold, italic and underline typed with the formatting bar: **bold**, *italic*, __underline__ (applied after escaping)
+const fmtInline = h => h.replace(/\*\*(?=\S)([^*\n]*?\S)\*\*/g, "<strong>$1</strong>").replace(/__(?=\S)([^_\n]*?\S)__/g, "<u>$1</u>").replace(/(^|[^*\w])\*(?=\S)([^*\n]*?\S)\*(?![*\w])/g, "$1<em>$2</em>");
+const stripMarks = t => String(t || "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1").replace(/(^|[^*\w])\*(\S[^*\n]*?)\*(?![*\w])/g, "$1$2");
 function textToHtml(t) {
-  const lk = x => esc(x).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1">$1</a>');
+  const lk = x => fmtInline(esc(x).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1">$1</a>'));
   return String(t || "").trim().split(/\n\s*\n/).map(p => { const ls = p.split("\n").map(l => l.trim()).filter(Boolean); let out = "", buf = [], ul = [];
-    const flush = () => { if (buf.length) out += `<p>${buf.map(lk).join("<br>")}</p>`; if (ul.length) out += `<ul>${ul.map(x => `<li>${lk(x)}</li>`).join("")}</ul>`; buf = []; ul = []; };
-    ls.forEach(l => { const m = l.match(/^[-•*]\s+(.*)$/); if (m) { if (buf.length) flush(); ul.push(m[1]); } else { if (ul.length) flush(); buf.push(l); } }); flush(); return out; }).join("");
+    let ol = [];
+    const flush = () => { if (buf.length) out += `<p>${buf.map(lk).join("<br>")}</p>`; if (ul.length) out += `<ul>${ul.map(x => `<li>${lk(x)}</li>`).join("")}</ul>`; if (ol.length) out += `<ol>${ol.map(x => `<li>${lk(x)}</li>`).join("")}</ol>`; buf = []; ul = []; ol = []; };
+    ls.forEach(l => { const m = l.match(/^[-•*]\s+(.*)$/), n = l.match(/^\d{1,2}[.)]\s+(.*)$/);
+      if (m) { if (buf.length || ol.length) flush(); ul.push(m[1]); } else if (n) { if (buf.length || ul.length) flush(); ol.push(n[1]); } else { if (ul.length || ol.length) flush(); buf.push(l); } }); flush(); return out; }).join("");
 }
 const docSecs = (T, d) => T.free ? (d.sections || []).filter(x => (x.h || "").trim() || (x.t || "").trim()).map(x => [(x.h || "").trim(), x.t || ""])
   : (T.secs || []).map(([k, h]) => [h, ((d.s || {})[k]) || ""]).filter(x => x[1].trim());
@@ -6016,13 +6029,43 @@ const UKIND = { pdf: "PDF", pptx: "Article", article: "Article" };
 const ukind = u => u.file && u.file.type === "post" ? (u.file.template === "announce" ? "Announcement" : "") : UKIND[u.kind];
 const fmtDate = d => { if (!d) return ""; const x = new Date(String(d).slice(0, 10) + "T00:00:00"); return isNaN(x) ? "" : x.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
 const upCover = u => u.cover || (u.file && u.file.photos ? (tplOf(tplKey(u.file.template)).photos.map(k => u.file.photos[k] && u.file.photos[k].src).find(Boolean) || "") : "") || (u.photos || [])[0] || (u.kind === "article" ? artImgs(u.body)[0] : "") || ((u.sections || []).find(s => (s.images || []).length) || { images: [] }).images[0] || (u.pages || [])[0] || ((u.slides || []).find(s => (s.images || []).length) || { images: [] }).images[0] || "";
-const upExcerpt = u => { const t = (u.kind === "article" ? artText(u.body) : (u.body || "")).trim() || (Array.isArray(u.sections) ? u.sections.map(x => x.t || "").filter(Boolean).join(" ") : (u.slides || []).flatMap(s => s.paras || []).map(p => p.t || p).slice(0, 4).join(" · ")); return t.replace(/^[-•]\s*/gm, "").replace(/\s+/g, " ").slice(0, 220); };
-const linkify = t => esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a class="textlink" href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+const upExcerpt = u => { const t = (u.kind === "article" ? artText(u.body) : (u.body || "")).trim() || (Array.isArray(u.sections) ? u.sections.map(x => x.t || "").filter(Boolean).join(" ") : (u.slides || []).flatMap(s => s.paras || []).map(p => p.t || p).slice(0, 4).join(" · ")); return stripMarks(t).replace(/^[-•]\s*/gm, "").replace(/^\d{1,2}[.)]\s+/gm, "").replace(/\s+/g, " ").slice(0, 220); };
+const linkify = t => fmtInline(esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a class="textlink" href="$1" target="_blank" rel="noopener noreferrer">$1</a>'));
+// ---- formatting bar for update writing: bold, italic, underline and lists only (no fonts or sizes, so every update looks the same) ----
+(function fmtBar() {
+  const isBox = t => t && t.matches && t.matches('.art-desk textarea[data-af="intro"], .art-desk textarea[data-af="sec"], .art-desk textarea[data-af="t"], #ue-body');
+  let bar = null, cur = null, hideT = 0;
+  const make = () => { bar = document.createElement("div"); bar.className = "fmt-bar"; bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Text formatting");
+    bar.innerHTML = `<button type="button" data-fm="b" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button><button type="button" data-fm="i" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button><button type="button" data-fm="u" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button><span class="fm-sep" aria-hidden="true"></span><button type="button" data-fm="ul" title="Bulleted list" aria-label="Bulleted list">• List</button><button type="button" data-fm="ol" title="Numbered list" aria-label="Numbered list">1. List</button><span class="fm-h">Shows as formatting once published. Use Preview to check.</span>`;
+    bar.addEventListener("mousedown", e => e.preventDefault());
+    bar.addEventListener("click", e => { const b = e.target.closest("[data-fm]"); if (b && cur) apply(cur, b.dataset.fm); });
+    document.body.appendChild(bar); };
+  const place = () => { if (!cur || !bar || bar.hidden) return; if (!cur.isConnected) { bar.hidden = true; cur = null; return; }
+    const r = cur.getBoundingClientRect(); bar.style.left = `${Math.max(8, Math.min(r.left, innerWidth - bar.offsetWidth - 8)) + scrollX}px`; bar.style.top = `${r.top + scrollY - bar.offsetHeight - 6}px`; };
+  document.addEventListener("focusin", e => { if (!isBox(e.target)) return; clearTimeout(hideT); cur = e.target; if (!bar) make(); bar.hidden = false; place(); });
+  document.addEventListener("focusout", e => { if (isBox(e.target)) hideT = setTimeout(() => { if (bar && !isBox(document.activeElement)) { bar.hidden = true; cur = null; } }, 120); });
+  addEventListener("scroll", place, { passive: true }); addEventListener("resize", place); document.addEventListener("input", e => { if (e.target === cur) place(); });
+  // wrap the selection in a mark, or take the mark off if it's already there
+  const wrap = (t, m, ph) => { const a = t.selectionStart, z = t.selectionEnd, v = t.value, sel = v.slice(a, z);
+    if (sel.length > 2 * m.length && sel.startsWith(m) && sel.endsWith(m)) { t.setRangeText(sel.slice(m.length, -m.length), a, z, "select"); return; }
+    if (v.slice(a - m.length, a) === m && v.slice(z, z + m.length) === m) { t.setRangeText(sel, a - m.length, z + m.length, "select"); return; }
+    const lead = sel.match(/^\s*/)[0], tail = sel.match(/\s*$/)[0], core = sel.trim() || ph;
+    t.setRangeText(lead + m + core + m + tail, a, z, "end"); const s0 = a + lead.length + m.length; t.setSelectionRange(s0, s0 + core.length); };
+  // turn the selected lines into a list, or back into plain lines
+  const list = (t, kind) => { const v = t.value, a = v.lastIndexOf("\n", t.selectionStart - 1) + 1; let z = v.indexOf("\n", Math.max(t.selectionEnd - (t.selectionEnd > t.selectionStart && v[t.selectionEnd - 1] === "\n" ? 1 : 0), t.selectionStart)); if (z < 0) z = v.length;
+    const lines = v.slice(a, z).split("\n"), rx = kind === "ul" ? /^[-•*]\s+/ : /^\d{1,2}[.)]\s+/, on = lines.filter(l => l.trim()).every(l => rx.test(l)); let n = 0;
+    const out = lines.map(l => { if (!l.trim()) return l; const bare = l.replace(/^([-•*]|\d{1,2}[.)])\s+/, ""); return on ? bare : (kind === "ul" ? "- " : `${++n}. `) + bare; }).join("\n");
+    t.setRangeText(out, a, z, "select"); };
+  const apply = (t, k) => { if (k === "b") wrap(t, "**", "bold text"); else if (k === "i") wrap(t, "*", "italic text"); else if (k === "u") wrap(t, "__", "underlined text"); else list(t, k);
+    t.dispatchEvent(new Event("input", { bubbles: true })); t.focus(); place(); };
+  document.addEventListener("keydown", e => { if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || !isBox(e.target)) return; const k = { b: "b", i: "i", u: "u" }[e.key.toLowerCase()]; if (k) { e.preventDefault(); apply(e.target, k); } });
+})();
 // typed text: a blank line starts a new paragraph; lines starting with "-" or "•" become a list
 function fmtBody(t) {
   return String(t || "").trim().split(/\n\s*\n/).map(b => {
     const ls = b.split("\n").map(x => x.trim()).filter(Boolean);
     if (ls.length && ls.every(x => /^[-•*]\s+/.test(x))) return `<ul>${ls.map(x => `<li>${linkify(x.replace(/^[-•*]\s+/, ""))}</li>`).join("")}</ul>`;
+    if (ls.length && ls.every(x => /^\d{1,2}[.)]\s+/.test(x))) return `<ol>${ls.map(x => `<li>${linkify(x.replace(/^\d{1,2}[.)]\s+/, ""))}</li>`).join("")}</ol>`;
     return ls.length ? `<p>${ls.map(linkify).join("<br>")}</p>` : "";
   }).join("");
 }
