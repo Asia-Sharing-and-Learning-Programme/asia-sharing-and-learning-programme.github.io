@@ -1302,6 +1302,9 @@
   .art .a-sty { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; } .art .a-sty > span { font-weight: 700; color: #555; }
   .art .a-sty button { font: inherit; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid #ccc; background: #fff; color: #333; cursor: pointer; }
   .art .a-sty button.on { background: var(--cwg-a); border-color: var(--cwg-a); color: #fff; }
+  .art .a-live { border: 1px solid #e3e3e3; border-radius: 12px; padding: 4px 14px 2px; background: #fff; margin-top: 4px; }
+  .art .a-live-lab { display: block; font-size: 11.5px; font-weight: 800; color: #888; margin-top: 6px; }
+  .art .a-live .a-body h2 { margin-top: .4em; } .art .a-live .a-body > :first-child { margin-top: .3em; } .art .a-live .is-sample { opacity: .55; }
   .art .a-blk { border: 1.5px dashed color-mix(in srgb, var(--cwg-a) 45%, #fff); border-radius: 12px; padding: 10px 12px; margin: 1em 0; display: grid; gap: 6px; }
   .art .a-carx { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
   .art .a-carx figure { position: relative; flex: 0 0 auto; margin: 0; width: 170px; } .art .a-carx img { display: block; height: 120px; width: auto; max-width: 170px; border-radius: 8px; object-fit: cover; }
@@ -4960,6 +4963,13 @@ const docSecs = (T, d) => T.free ? (d.sections || []).filter(x => (x.h || "").tr
 const TXT_STYLES = [["", "Normal"], ["hl", "Highlight box"], ["big", "Big statement"], ["key", "Key points"]];
 const styled = (t, style) => { const h = textToHtml(t); return h && TXT_STYLES.some(x => x[0] === style && style) ? `<section class="x-${style}">${h}</section>` : h; };
 const quoteHtml = (q, by) => { q = String(q || "").trim().replace(/^["“”']+|["“”']+$/g, ""); return q ? `<blockquote>“${esc(q)}”${String(by || "").trim() ? `<br>— ${esc(String(by).trim())}` : ""}</blockquote>` : ""; };
+// a small live view of one section, shown under it while people write
+const LIVE_SAMPLE = { "": "Your text shows like this: plain paragraphs, with bullet points for lines that start with “- ”.", hl: "Your text shows in a tinted box, good for something readers shouldn't miss.", big: "Your text shows large and bold, for one key message.", key: "- Your first point\n- Your second point\n- Each line that starts with “- ” gets a tick" };
+function liveSec(h, sub, t, style) {
+  const empty = !String(t || "").trim(), body = styled(empty ? LIVE_SAMPLE[style || ""] || LIVE_SAMPLE[""] : t, style) || "";
+  return `<span class="a-live-lab">${empty ? "How it will look" : "Live view of this section"}</span><div class="a-body${empty ? " is-sample" : ""}">${String(h || "").trim() ? `<h2>${esc(h.trim())}</h2>` : ""}${String(sub || "").trim() ? `<h3>${esc(sub.trim())}</h3>` : ""}${body}</div>`;
+}
+const liveQuote = (q, by) => `<span class="a-live-lab">${String(q || "").trim() ? "Live view of this quote" : "How it will look"}</span><div class="a-body${String(q || "").trim() ? "" : " is-sample"}">${quoteHtml(String(q || "").trim() ? q : "A few words from someone who took part", String(q || "").trim() ? by : "Their name and role")}</div>`;
 function blocksHtml(d) {
   return (d.blocks || []).map(b => b.type === "quote" ? quoteHtml(b.q, b.by)
     : b.type === "photos" ? ((b.items || []).filter(x => x.src).length ? `<section class="a-car">${b.items.filter(x => x.src).map(x => `<figure><img src="${esc(x.src)}" alt="${esc(x.cap || "")}">${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ""}</figure>`).join("")}</section>` : "")
@@ -5100,7 +5110,7 @@ function updateEditor(u, redraw) {
     const bBtns = (i, n) => `<span class="a-sec-btns"><button type="button" data-bm="-1" ${i ? "" : "disabled"} aria-label="Move up">↑</button><button type="button" data-bm="1" ${i < n - 1 ? "" : "disabled"} aria-label="Move down">↓</button><button type="button" data-bdel>Remove</button></span>`;
     const blocks = (d.blocks || []).map((b, i, all) => b.type === "quote"
       ? `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Quote</span>${bBtns(i, all.length)}</div>
-          <textarea class="a-in a-q" data-af="bq" rows="2" placeholder="The quote, without quotation marks" aria-label="Quote">${esc(b.q || "")}</textarea><input class="a-in a-by" data-af="bby" value="${esc(b.by || "")}" placeholder="Who said it" aria-label="Who said the quote"></div>`
+          <textarea class="a-in a-q" data-af="bq" rows="2" placeholder="The quote, without quotation marks" aria-label="Quote">${esc(b.q || "")}</textarea><input class="a-in a-by" data-af="bby" value="${esc(b.by || "")}" placeholder="Who said it" aria-label="Who said the quote"><div class="a-live" data-live="blk:${i}" aria-live="polite">${liveQuote(b.q, b.by)}</div></div>`
       : b.type === "photos"
       ? `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Photo carousel</span>${bBtns(i, all.length)}</div>
           <p class="a-hint">Photos show side by side and readers swipe or use the arrows to see them all. Each photo keeps its own shape, so wide and tall photos both fit.</p>
@@ -5108,20 +5118,20 @@ function updateEditor(u, redraw) {
             <button type="button" class="a-carx-add" data-car-add><b>+</b>Add photos</button></div></div>`
       : `<div class="a-f a-blk" data-bi="${i}"><div class="a-sec-bar"><span class="a-lab">Write-up</span>${bBtns(i, all.length)}</div>
           <input class="a-in a-h2" data-af="bh" value="${esc(b.h || "")}" placeholder="Heading (optional)" aria-label="Heading">${subIn(`data-af="bsub"`, b.sub, "Write-up")}
-          <textarea class="a-in a-p" data-af="bt" rows="3" placeholder="Write here. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Write-up text">${esc(b.t || "")}</textarea>${styleRow(`blk:${i}`, b.style)}</div>`).join("");
+          <textarea class="a-in a-p" data-af="bt" rows="3" placeholder="Write here. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Write-up text">${esc(b.t || "")}</textarea>${styleRow(`blk:${i}`, b.style)}<div class="a-live" data-live="blk:${i}" aria-live="polite">${liveSec(b.h, b.sub, b.t, b.style)}</div></div>`).join("");
     const addBar = `${blocks}<div class="a-addbar"><span>Add a section:</span><button type="button" class="a-add" data-badd="text">+ Write-up</button><button type="button" class="a-add" data-badd="photos">+ Photo carousel</button><button type="button" class="a-add" data-badd="quote">+ Quote</button></div>`;
     const intro = `<div class="a-f"><span class="a-lab">${esc(T.intro[0])}</span>${guide(T.intro[1], T.intro[2])}<textarea class="a-in a-p" data-af="intro" rows="3" placeholder="${ph}">${esc(d.intro || "")}</textarea></div>`;
     const quote = T.quote || T.free ? `<div class="a-f"><span class="a-lab">${esc(T.quoteLabel || "Quote")} <em>optional</em></span>${guide("A few words from someone who took part, and who said it.", "We saw how groups keep going on their own. — Rina, savings group leader")}
-        <textarea class="a-in a-q" data-af="quote" rows="2" placeholder="The quote, without quotation marks">${esc(d.quote || "")}</textarea><input class="a-in a-by" data-af="by" value="${esc(d.by || "")}" placeholder="Who said it" aria-label="Who said the quote"></div>` : "";
+        <textarea class="a-in a-q" data-af="quote" rows="2" placeholder="The quote, without quotation marks">${esc(d.quote || "")}</textarea><input class="a-in a-by" data-af="by" value="${esc(d.by || "")}" placeholder="Who said it" aria-label="Who said the quote"><div class="a-live" data-live="q:0" aria-live="polite">${liveQuote(d.quote, d.by)}</div></div>` : "";
     if (T.free) { const n = d.sections.length;
       return `<div class="a-body a-form">${intro}
         ${d.sections.map((x, i) => `<div class="a-f a-sec" data-si="${i}"><div class="a-sec-bar"><span class="a-lab">Section ${i + 1}</span><span class="a-sec-btns">
             <button type="button" data-sm="-1" ${i ? "" : "disabled"} aria-label="Move section up">↑</button><button type="button" data-sm="1" ${i < n - 1 ? "" : "disabled"} aria-label="Move section down">↓</button><button type="button" data-sdel>Remove</button></span></div>
           <input class="a-in a-h2" data-af="h" value="${esc(x.h || "")}" placeholder="Section heading" aria-label="Section ${i + 1} heading">${subIn(`data-af="sub"`, x.sub, `Section ${i + 1}`)}
-          <textarea class="a-in a-p" data-af="t" rows="3" placeholder="Write this section. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Section ${i + 1} text">${esc(x.t || "")}</textarea>${styleRow(`fs:${i}`, x.style)}</div>`).join("")}
+          <textarea class="a-in a-p" data-af="t" rows="3" placeholder="Write this section. Leave a blank line between paragraphs; start a line with “- ” for a bullet point." aria-label="Section ${i + 1} text">${esc(x.t || "")}</textarea>${styleRow(`fs:${i}`, x.style)}<div class="a-live" data-live="fs:${i}" aria-live="polite">${liveSec(x.h, x.sub, x.t, x.style)}</div></div>`).join("")}
         ${quote}${addBar}</div>`; }
     return `<div class="a-body a-form">${intro}
-      ${(T.secs || []).map(([k, h, what, ex]) => { const o = (d.ss || {})[k] || {}; return `<div class="a-f a-sec"><h2 class="a-fh">${esc(h)}</h2>${subIn(`data-af="ssub" data-k="${k}"`, o.sub, h)}${guide(what, ex)}<textarea class="a-in a-p" data-af="sec" data-k="${k}" rows="3" placeholder="${ph}" aria-label="${esc(h)}">${esc((d.s || {})[k] || "")}</textarea>${styleRow(`sec:${k}`, o.style)}</div>`; }).join("")}
+      ${(T.secs || []).map(([k, h, what, ex]) => { const o = (d.ss || {})[k] || {}; return `<div class="a-f a-sec"><h2 class="a-fh">${esc(h)}</h2>${subIn(`data-af="ssub" data-k="${k}"`, o.sub, h)}${guide(what, ex)}<textarea class="a-in a-p" data-af="sec" data-k="${k}" rows="3" placeholder="${ph}" aria-label="${esc(h)}">${esc((d.s || {})[k] || "")}</textarea>${styleRow(`sec:${k}`, o.style)}<div class="a-live" data-live="sec:${k}" aria-live="polite">${liveSec(h, o.sub, (d.s || {})[k], o.style)}</div></div>`; }).join("")}
       ${quote}${addBar}<p class="a-note">Every ${esc(st.art.tplName)} uses these same sections, so updates from all CWGs read the same way. Leave a section empty if it doesn't apply; it won't show.</p></div>`;
   }
   // P2P "from" and "to": a whole CWG, one or more territories, regions or countries, or anything typed in
@@ -5181,6 +5191,12 @@ function updateEditor(u, redraw) {
     else if (f.closest("[data-bi]")) { const b = d.blocks[+f.closest("[data-bi]").dataset.bi]; if (!b) return;
       if (k === "bcap") { const it = (b.items || [])[+f.dataset.ci]; if (it) it.cap = f.value; } else b[{ bh: "h", bsub: "sub", bt: "t", bq: "q", bby: "by" }[k]] = f.value; }
     else if (sec) d.sections[+sec.dataset.si][k] = f.value; else d[k] = f.value;
+    const lv = f.closest(".a-f") && f.closest(".a-f").querySelector(".a-live");
+    if (lv) { const [w, x] = lv.dataset.live.split(":"), T = tplOf(st.art.tpl);
+      if (w === "q") lv.innerHTML = liveQuote(d.quote, d.by);
+      else if (w === "sec") { const o = d.ss[x] || {}; lv.innerHTML = liveSec(((T.secs || []).find(z => z[0] === x) || [])[1], o.sub, d.s[x], o.style); }
+      else if (w === "fs") { const z = d.sections[+x] || {}; lv.innerHTML = liveSec(z.h, z.sub, z.t, z.style); }
+      else { const b = d.blocks[+x] || {}; lv.innerHTML = b.type === "quote" ? liveQuote(b.q, b.by) : liveSec(b.h, b.sub, b.t, b.style); } }
     keep(); });
   $("ue-file").addEventListener("pointerdown", e => {
     const im = e.target.closest("img[data-drag]"); if (!im) return; e.preventDefault();
