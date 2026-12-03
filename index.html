@@ -1148,7 +1148,9 @@
   .ro-bar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: var(--g3) 0 0; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, #005fc0 10%, var(--paper)); border: 1.5px solid #005fc0; }
   .ro-bar b { color: #005fc0; font-weight: 800; } .ro-bar span { font-size: 15px; color: var(--ink-2); }
   .xa-rows { display: grid; gap: 8px; margin-top: var(--g2); }
-  .xa-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 10px; align-items: end; }
+  .xa-row { display: grid; grid-template-columns: 90px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 10px; align-items: end; }
+  .xa-clear { padding: 9px 14px; } .xa-clear:disabled { opacity: .35; cursor: default; }
+  @media (max-width: 600px) { .xa-clear { justify-self: start; } }
   .xa-row label { display: grid; gap: 4px; } .xa-row label span { font-size: 13px; font-weight: 700; color: var(--ink-3); }
   .xa-row input { width: 100%; min-width: 0; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: var(--paper); color: var(--ink); }
   .xa-n { font-weight: 800; font-size: 14.5px; padding-bottom: 11px; }
@@ -5974,7 +5976,7 @@ async function accessEditor() {
   const st = a.settings || {}, ge = st.group_editors || {}, on = k => st[k] !== false;
   const xa = (k, i) => k === "admin" ? (a.mainAdmins || []).map(x => typeof x === "string" ? { email: x } : x)[i - 1] || {} : (a.extra || []).find(x => x.kind === k && x.slot === i) || {};
   const xaRow = (k, i, l) => `<div class="xa-row"><span class="xa-n">${l} ${i}</span>${nameInputs(`data-xa="${k}" data-xf="name"`, xa(k, i).name)}
-    <label><span>Email</span><input type="email" data-xa="${k}" data-xf="email" value="${esc(xa(k, i).email || "")}" placeholder="Empty slot" autocomplete="off"></label></div>`;
+    <label><span>Email</span><input type="email" data-xa="${k}" data-xf="email" value="${esc(xa(k, i).email || "")}" placeholder="Empty slot" autocomplete="off"></label><button type="button" class="btn sm xa-clear" title="Clear the name and email">Clear</button></div>`;
   const CWGS = [...new Set([...(data.territories || []).map(t => t.cwg), ...(a.leads || []).map(l => l.cwg)].filter(Boolean))].sort();
   const lead = c => (a.leads || []).find(l => l.cwg === c) || {};
   const roleOpts = [["all_leads", "All CWG leads"], ...(a.leads || []).map(l => [`lead:${l.cwg}`, `${l.cwg} CWG lead${l.name ? ` (now ${l.name})` : ""}`])];
@@ -5994,13 +5996,20 @@ async function accessEditor() {
     <h3 class="h3" style="margin-top:var(--g4)">CWG leads</h3>
     <p class="small">One lead per CWG, with their name and email. They choose their own PIN on the sign-in page (an admin approves it), manage their CWG and set its CWG PIN under PINs. To remove a lead, clear the email.</p>
     <div class="xa-rows">${CWGS.map(c => `<div class="xa-row" data-lead-row="${esc(c)}"><span class="xa-n">${esc(c)}</span>${nameInputs(`data-lf="name"`, lead(c).name)}
-      <label><span>Email</span><input type="email" data-lf="email" data-was="${esc(lead(c).email || "")}" value="${esc(lead(c).email || "")}" placeholder="No lead yet" autocomplete="off"></label></div>`).join("")}</div>`}
+      <label><span>Email</span><input type="email" data-lf="email" data-was="${esc(lead(c).email || "")}" value="${esc(lead(c).email || "")}" placeholder="No lead yet" autocomplete="off"></label><button type="button" class="btn sm xa-clear" title="Clear the name and email">Clear</button></div>`).join("")}</div>`}
     <h3 class="h3" style="margin-top:var(--g4)">Who can edit each ASLP Group page</h3>
     <p class="small">Besides admins. Group members listed on a page don't get access.</p>
     <table class="ge-table"><thead><tr><th>Group</th><th>Can edit its page and members</th></tr></thead><tbody>
       ${(data.groups || []).map(g => `<tr><td><b>${esc(g.short)}</b></td><td>${roleOpts.map(([r, l]) => `<label><input type="checkbox" data-ge="${esc(g.key)}" value="${esc(r)}" ${(ge[g.key] || []).includes(r) ? "checked" : ""}>${esc(l)}</label>`).join("")}</td></tr>`).join("")}
     </tbody></table>
     <div class="ed-actions"><button type="button" class="btn fill" id="ac-save">Save access</button><span class="ed-msg" id="ac-msg" role="status"></span></div>`;
+  // Clear empties a row's name and email; saving then removes that person's access
+  const clrState = r => { const b = r.querySelector(".xa-clear"); if (b) b.disabled = ![...r.querySelectorAll("input:not([type=hidden])")].some(i => i.value.trim()); };
+  box.querySelectorAll(".xa-row").forEach(clrState);
+  box.addEventListener("input", e => { const r = e.target.closest(".xa-row"); if (r) clrState(r); });
+  box.addEventListener("click", e => { const b = e.target.closest(".xa-clear"); if (!b) return; const r = b.closest(".xa-row");
+    r.querySelectorAll("input").forEach(i => { i.value = ""; if (i.type !== "hidden") i.dispatchEvent(new Event("input", { bubbles: true })); });
+    clrState(r); const m = $("ac-msg"); if (m) { m.className = "ed-msg"; m.textContent = "Cleared. Select Save access to remove their access."; } });
   $("ac-save").addEventListener("click", () => saveWith("ac-save", "ac-msg", () => {
     const groupsSel = {}; (data.groups || []).forEach(g => { groupsSel[g.key] = [...box.querySelectorAll(`[data-ge="${g.key}"]:checked`)].map(x => x.value); });
     const xrows = k => [...box.querySelectorAll(`.xa-row`)].map(r => ({ name: (r.querySelector(`[data-xa="${k}"][data-xf=name]`) || {}).value, email: (r.querySelector(`[data-xa="${k}"][data-xf=email]`) || {}).value }))
