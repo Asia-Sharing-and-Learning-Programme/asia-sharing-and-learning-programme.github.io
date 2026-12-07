@@ -80,6 +80,7 @@
 
   /* ---------- decoration layer: each cut-out shape is its own element ---------- */
   .decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  img.deco-off { visibility: hidden !important; }
   .el { position: absolute; display: block; height: auto; pointer-events: none; user-select: none; }
   .white .el, .el.white { filter: brightness(0) invert(1); }
   @media (max-width: 760px) { .el.hm { display: none; } .el { scale: .7; } }
@@ -335,13 +336,16 @@
   /* CWG page */
   .cwg-hero { position: relative; overflow: hidden; background: color-mix(in srgb, var(--cwg-a) 9%, var(--paper)); padding: var(--g6) 0; margin-top: var(--g4); }
   .cwg-hero .map-bg { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 56%; max-width: 820px; opacity: .32; pointer-events: none; }
-  .cwg-hero .wrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--g6); align-items: center; }
+  .cwg-hero .wrap { display: grid; grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: var(--g6); align-items: center; }
+  .cwg-hero .lv-cell { display: flex; align-items: center; gap: var(--g4); min-width: 0; } .cwg-hero .lv-cell h1 { flex: 0 1 340px; min-width: 0; margin: 0; }
+  .lv-deco { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--g3); position: relative; z-index: 1; } .lv-deco img { display: block; height: auto; }
+  @media (max-width: 560px) { .lv-deco { display: none; } }
   .cwg-hero .lv { width: 100%; display: block; }
   .cwg-hero .side { display: grid; gap: var(--g4); justify-items: end; align-self: end; }
   
   .lead-card { background: var(--paper); border-radius: 20px; padding: var(--g4); width: min(440px, 100%); border-left: 6px solid var(--cwg-a); }
   .lead-card .who { font-size: 14px; color: var(--ink-3); }
-  @media (max-width: 820px) { .cwg-hero .wrap { grid-template-columns: 1fr; gap: var(--g5); } .cwg-hero .lv { max-width: 230px; } .cwg-hero .side { justify-items: stretch; } .cwg-hero .map-bg { width: 150%; right: -60%; opacity: .5; } }
+  @media (max-width: 820px) { .cwg-hero .wrap { grid-template-columns: 1fr; gap: var(--g5); } .cwg-hero .lv { max-width: 230px; } .cwg-hero .lv-cell h1 { flex-basis: 230px; } .cwg-hero .side { justify-items: stretch; } .cwg-hero .map-bg { width: 150%; right: -60%; opacity: .5; } }
   .terr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: var(--g5); border-top: 2px solid var(--ink); margin-top: var(--g4); }
   .terr-row { display: block; text-decoration: none; padding: var(--g4) 0; border-bottom: 1px solid var(--line); }
   .terr-row .nm { font-size: 20px; font-weight: 750; letter-spacing: -.01em; line-height: 1.25; }
@@ -1739,6 +1743,7 @@
   /* brand graphics on every update page */
   .art .a-deco { position: absolute; pointer-events: none; z-index: 0; height: auto; }
   .art .a-deco.d1 { top: clamp(18px, 3.4cqi, 34px); left: 50%; width: clamp(34px, 7cqi, 56px); transform: translateX(-50%) rotate(-8deg); }
+  @container (max-width: 600px) { .art .a-deco.d2 { display: none; } }   /* the footer wraps there, and the shape would cover its text */
   .art .a-deco.d2 { left: 50%; bottom: 12px; width: auto; height: clamp(18px, 3.4cqi, 26px); max-width: 48px; object-fit: contain; transform: translateX(-50%) rotate(10deg); opacity: .95; z-index: 2; }
   .art .a-deco.d3-old { left: 1.5%; top: 52%; width: clamp(34px, 6cqi, 48px); transform: rotate(-14deg); opacity: .9; }
   /* shapes in the side margins, spaced down the page and clear of the text; a sticker on the main photo */
@@ -2195,8 +2200,9 @@ const CWG_SET = {
   "sasia-1": [["sas1-14", 0, 10, 22], ["sas1-17", 26, 34, 28], ["sas1-13", 60, 0, 20, 8], ["sas1-02", 20, 76, 36], ["sas1-18", 80, 46, 18]],
   "sasia-2": [["sas2-03", 0, 16, 24], ["sas2-02", 28, 0, 30], ["sas2-14", 62, 22, 22], ["sas2-09", 30, 58, 18, 12], ["sas2-13", 84, 6, 14, -6]],
 };
+// the CWG's shapes sit in their own column beside the logo, so they never cover the logo or the text
 const cwgDecor = c => { const s = CWG_SET[cwgKey(c)]; if (!s) return "";
-  return decor([el(s[0][0], "top:36px;left:34%", 70, 0, "hm"), el(s[2][0], "bottom:36px;left:40%", 56, 8, "hm"), el(s[3][0], "top:44%;left:40%", 40, -8, "hm")]); };
+  return `<div class="lv-deco" aria-hidden="true">${[[s[0][0], 64, 0], [s[3][0], 40, -8], [s[2][0], 52, 8]].map(([n, w, r]) => `<img src="brand/el/${n}.webp" alt="" loading="lazy" style="width:${w}px;${r ? `transform:rotate(${r}deg)` : ""}">`).join("")}</div>`; };
 const cwgCluster = c => { const s = CWG_SET[cwgKey(c)]; return s ? cluster(s.map(a => cl(...a))) : ""; };
 
 const STATUS = { not_started: ["Not started", "var(--s0)"], workshop: ["Consultation scheduled", "var(--s1)"], drafting: ["Drafting", "var(--s2)"], submitted: ["Submitted for approval", "var(--s3)"],
@@ -3165,8 +3171,8 @@ function pageCwg(cs) {
   pendingMaps.push(() => mountPins("map-cwg", ts), mountMiniNav, () => fillMiniUpdates("mini-up", u => upIn(u, "cwg", c), c, `#/updates/${cwgSlug(c)}`), () => fillMiniCal("mini-cal", () => calKeyOf(c), c));
   return `<div style="${cwgVars(c)}">
     ${crumbs([["Home", "#/"], ["Cluster Working Groups", "#/cwgs"], ...(z ? [[z.label, `#/zone/${z.key.toLowerCase()}`]] : []), [c]])}
-    <section class="cwg-hero">${a ? tintMap(a.map, a.ratio, "map-bg") : ""}${cwgDecor(c)}<div class="wrap">
-      <div>${a ? `<h1><img class="lv" src="${a.v}" alt="${esc(c)} Cluster Working Group"></h1>` : `<h1 class="h1">${esc(c)}</h1>`}</div>
+    <section class="cwg-hero">${a ? tintMap(a.map, a.ratio, "map-bg") : ""}<div class="wrap">
+      <div class="lv-cell">${a ? `<h1><img class="lv" src="${a.v}" alt="${esc(c)} Cluster Working Group"></h1>` : `<h1 class="h1">${esc(c)}</h1>`}${cwgDecor(c)}</div>
       <div class="side">${ts.length ? `<div class="hero-terrs"><span>Our territories and regions</span><div>${ts.map(t => `<button type="button" class="ht-chip" data-tgo="${esc(t.id)}">${esc(shortName(t.name))}</button>`).join("")}</div></div>` : ""}
         ${l ? `<div class="lead-card"><div class="who">CWG lead</div>${contactHtml({ name: l.name, role: [l.role, l.territory && terrName(l.territory)].filter(Boolean).join(", "), email: "" })}</div>` : ""}</div>
     </div></section>
@@ -7411,13 +7417,30 @@ function reveal(root) {
   requestAnimationFrame(() => requestAnimationFrame(check));
 }
 // ---- router ----
+// decorative shapes must never sit on words or logos: at any screen width, a shape that would touch text is hidden for that layout
+function decoGuard() {
+  const decos = [...document.querySelectorAll("#view .decor > img, #view .lv-deco > img, #view img.a-deco")];
+  decos.forEach(d => d.classList.remove("deco-off"));
+  const boxes = new Map();
+  const textBoxes = c => { if (boxes.has(c)) return boxes.get(c); const out = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), rg = document.createRange();
+    for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.nodeValue.trim()) continue; const pe = n.parentElement; if (!pe || pe.closest("[aria-hidden=true], .decor, .lv-deco")) continue;
+      rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 1 && r.height > 1) out.push(r); }
+    c.querySelectorAll("img:not([aria-hidden]), svg:not([aria-hidden])").forEach(i => { if (i.closest(".decor, .lv-deco, [aria-hidden=true]")) return; const r = i.getBoundingClientRect(); if (r.width > 1) out.push(r); });
+    boxes.set(c, out); return out; };
+  for (const d of decos) { const a = d.getBoundingClientRect(); if (a.width < 2) continue;
+    const host = d.closest(".decor, .lv-deco") ? d.closest(".decor, .lv-deco").parentElement : d.closest(".art") || d.parentElement;
+    const m = 6, hit = textBoxes(host).some(r => Math.min(a.right + m, r.right) - Math.max(a.left - m, r.left) > 0 && Math.min(a.bottom + m, r.bottom) - Math.max(a.top - m, r.top) > 0);
+    if (hit) d.classList.add("deco-off"); }
+}
+let decoT = 0; const decoSoon = (ms = 250) => { clearTimeout(decoT); decoT = setTimeout(decoGuard, ms); };
+addEventListener("resize", () => decoSoon(200));
 function route() {
   if (!data) return;
   maps.forEach(m => m.remove()); maps = []; pendingMaps = [];
   const [p, a] = (location.hash.replace(/^#\/?/, "") || "").split("/").filter(Boolean);
   const html = !p ? pageHome() : p === "about" ? pageAbout() : p === "history" ? (pendingMaps.push(watchYears), pageHistory()) : p === "cwgs" ? pageCwgs() : p === "zone" ? pageZone(a) : p === "cwg" ? pageCwg(a)
     : p === "territory" ? pageTerritory(a) : p === "groups" ? pageGroups() : p === "group" ? pageGroup(a) : p === "newsletter" ? pageNewsletter(a) : p === "updates" ? pageUpdates(a) : p === "programmatic" ? pageProgrammatic(a) : p === "activities" ? pageActivities() : p === "update" ? pageUpdate(a) : p === "console" ? pageConsole(a, (location.hash.replace(/^#\/?/, "").split("/")[2] || "")) : notFound();
-  $("view").innerHTML = html;
+  $("view").innerHTML = html; decoSoon(120); setTimeout(decoGuard, 900); setTimeout(decoGuard, 2200);
   document.body.classList.toggle("is-home", !p);
   pendingMaps.forEach(f => f()); pendingMaps = [];
   if (p === "console") mountSignin(); else reveal($("view"));
